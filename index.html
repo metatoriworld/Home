@@ -271,15 +271,23 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 .page.night::after{display:none}
 .page.night h2{color:#fff}.page.night .chap{color:var(--sun)}.page.night .sub,.page.night .note,.page.night .count{color:#aab6e8}
 .page.night .pfoot{border-color:#ffffff26;color:#aab6e8}.page.night .pfoot a{color:var(--sun)}
-.sky{position:relative;height:clamp(300px,52vw,440px);border-radius:18px;background:radial-gradient(90% 70% at 50% 100%,#2a3a8f55,#0000),#0a0f2c;overflow:hidden;margin-bottom:12px;box-shadow:inset 0 0 40px #0008}
-.sky .dot{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.35;animation:tw 5s ease-in-out infinite}
-.sky .st{position:absolute;transform:translate(-50%,-50%);background:none;border:0;padding:6px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#eef2ff;font:12px/1.3 "Gowun Dodum";min-width:44px;min-height:44px}
-.sky .st svg{display:block}
-.sky .st.main svg{width:34px;height:34px;filter:drop-shadow(0 0 8px #ffc93c) drop-shadow(0 0 18px #ffc93c88)}
-.sky .st.bg svg{width:20px;height:20px;opacity:.5;animation:tw 3.4s ease-in-out infinite}
-.sky .st.bg span{opacity:.55}
-.sky .st span{white-space:nowrap;text-shadow:0 1px 4px #000}
-.sky .st:hover svg,.sky .st:focus-visible svg{opacity:1;transform:scale(1.15)}
+/* 밤하늘: 동화책 모빌처럼 실에 매달린 별 */
+.sky{position:relative;height:clamp(320px,56vw,440px);border-radius:22px;overflow:hidden;margin-bottom:14px;
+  background:radial-gradient(70% 50% at 50% 110%,#3a4aa055,#0000),linear-gradient(180deg,#142060,#1c2a78 70%,#24348a);
+  box-shadow:inset 0 0 0 3px #fffaf0,inset 0 0 0 7px #142060,inset 0 0 0 8.5px #ffc93c88,0 10px 28px #0007}
+.sky .deco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sky .moon{position:absolute;left:16px;bottom:14px;width:clamp(44px,9vw,64px);height:auto;pointer-events:none;filter:drop-shadow(0 0 14px #ffe7a366)}
+.sky .rod{position:absolute;left:6%;right:6%;top:16px;height:6px;border-radius:6px;background:#c8955a;box-shadow:0 2px 0 #8a5a2b}
+.hang{position:absolute;top:19px;transform:translateX(-50%);transform-origin:50% 0;display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0 8px 6px;color:#fffaf0;cursor:pointer;animation:sway 4.6s ease-in-out infinite}
+.hang .th{width:2px;background:#fffaf0aa}
+.hang.bg .th{background:none;border-left:2px dashed #fffaf066}
+.hang svg{display:block;margin-top:-3px;overflow:visible}
+.hang.main svg{width:52px;height:52px;filter:drop-shadow(0 0 10px #ffc93c99)}
+.hang.bg svg{width:38px;height:38px}
+.hang .tag{margin-top:4px;font:12.5px/1.2 "Jua";padding:4px 9px;border-radius:6px;background:#fffaf0;color:var(--ink);box-shadow:0 2px 0 #0003;white-space:nowrap;transform:rotate(-3deg)}
+.hang.bg .tag{background:#fffaf0aa;color:#4b5590}
+.hang:hover svg,.hang:focus-visible svg{transform:scale(1.12)}
+@keyframes sway{0%,100%{transform:translateX(-50%) rotate(-3deg)}50%{transform:translateX(-50%) rotate(3deg)}}
 .legend{display:flex;gap:18px;flex-wrap:wrap;font:13px "Gowun Dodum";color:#aab6e8;margin-bottom:24px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 .lm{background:var(--sun);box-shadow:0 0 8px var(--sun)}.lb{background:#c9d3f5;opacity:.5}
@@ -331,7 +339,6 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 .page.skin .big2{background:#ffffff1f}.page.skin .big2 button{color:#eef2ff}.page.skin .big2 button[aria-pressed=true]{color:var(--night)}
 .page.skin .dform{background:#fffaf0f2}
 .page.skin .notices li{border-color:#ffffff26;text-shadow:0 1px 6px #0b1030}.page.skin .notices time{color:var(--sun)}
-.page.skin .sky{background:#0a0f2ccc}
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
@@ -435,12 +442,11 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
   <h2>꿈의 밤하늘</h2>
   <p class="sub">또렷하게 빛나는 별은 이야기를 들어 준 사람이 있는 드림 별, 희미하게 깜빡이는 별은 아직 아무도 이야기를 들어 주지 못한 스토리 별이에요. 별을 눌러 보세요.</p>
   <div class="sky" id="sky"></div>
-  <div class="legend"><span><i class="lm"></i>드림 별</span><span><i class="lb"></i>스토리 별 · 들어 줄 사람을 기다려요</span></div>
+  <div class="legend"><span><i class="lm"></i>드림 별 · 이야기를 들어 준 사람이 있어요</span><span><i class="lb"></i>스토리 별 · 들어 줄 사람을 기다려요</span></div>
   <div class="tools">
     <div class="seg" id="kindSeg" role="group" aria-label="별 종류">
       <button data-k="all" aria-pressed="true">전체</button><button data-k="main" aria-pressed="false">드림 별</button><button data-k="bg" aria-pressed="false">스토리 별</button>
     </div>
-    <input id="q" type="search" placeholder="꿈 제목이나 마음으로 찾기" aria-label="꿈 찾기">
     <span class="count" id="count"></span>
   </div>
   <div class="grid" id="grid"></div>
@@ -660,19 +666,31 @@ const STAR = 'M12 1l2.8 7.6L22 12l-7.2 3.2L12 23l-2.8-7.8L2 12l7.2-3.4z';
 
 /* 밤하늘 */
 const sky = document.getElementById('sky');
+const PSTAR = 'M12 2.2c.5 0 .9.3 1.1.7l2.3 4.7 5.2.8c1 .1 1.3 1.3.6 2l-3.8 3.7.9 5.2c.2 1-.8 1.7-1.7 1.2L12 18l-4.6 2.5c-.9.5-1.9-.2-1.7-1.2l.9-5.2-3.8-3.7c-.7-.7-.3-1.9.6-2l5.2-.8 2.3-4.7c.2-.4.6-.7 1.1-.7z';
 function drawSky(){
-  const dots = Array.from({length:70},(_,i)=>`<i class="dot" style="left:${(i*37.7)%100}%;top:${(i*61.3)%100}%;animation-delay:${(i%9)*.5}s"></i>`).join('');
-  const stars = dreams.filter(d => !isLit(d)).sort(order2).map(d => {
-    const x = d.kind === 'bg' ? 8 + (d.no * 37 + 19) % 84 : 14 + (d.no * 29) % 72, y = d.kind === 'bg' ? 12 + (d.no * 53 + 31) % 76 : 20 + (d.no * 41) % 60;
-    const label = isBg(d) ? code(d) : `${code(d)} · ${esc(d.owner || '')}`;
-    return `<button class="st ${isBg(d)?'bg':'main'} card-open" data-key="${keyOf(d)}" style="left:${x}%;top:${y}%" aria-label="${code(d)} ${esc(d.title)} · ${isBg(d)?'이야기를 기다리는 스토리 별':'드림 별'}"><svg viewBox="0 0 24 24"><path d="${STAR}" fill="${isBg(d)?'#c9d3f5':'#ffc93c'}"/></svg><span>${label}</span></button>`;
+  const deco = `<svg class="deco" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    ${Array.from({length:34},(_,i)=>`<circle cx="${(i*47.3)%400}" cy="${40+(i*71.7)%220}" r="${i%5?1.1:1.8}" fill="#fffaf0" opacity="${i%3?.35:.6}"/>`).join('')}
+    <path d="M-10 300c20-26 52-30 74-16c12-22 48-26 64-4c20-18 52-12 60 10c16-14 40-10 48 4c22-20 58-16 70 4c18-14 48-10 60 4c14-6 28-2 34 4v10H-10z" fill="#fffaf0" opacity=".13"/>
+    <path d="M-10 300c26-16 60-18 82-4c16-14 46-12 58 4c22-12 50-10 62 4c20-14 52-12 66 2c18-10 44-10 56 2c16-8 40-6 56 4v8H-10z" fill="#fffaf0" opacity=".1"/>
+  </svg><div class="rod"></div><svg class="moon" viewBox="0 0 60 60" aria-hidden="true"><path d="M44 46a22 22 0 1 1-24-36a18 18 0 1 0 24 36z" fill="#ffe7a3" stroke="#fffaf0" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="30" r="2" fill="#e9c46a"/><circle cx="30" cy="42" r="1.4" fill="#e9c46a"/></svg>`;
+  const list = dreams.filter(d => !isLit(d)).sort(order2);
+  const n = list.length;
+  const stars = list.map((d, i) => {
+    const x = 18 + (n === 1 ? 32 : i * 64 / (n - 1));
+    const len = 40 + ((i * 53 + d.no * 29) % 110);
+    const bg = isBg(d);
+    const star = bg
+      ? `<svg viewBox="0 0 24 24"><path d="${PSTAR}" fill="#c9d3f5" fill-opacity=".25" stroke="#c9d3f5" stroke-width="1.4" stroke-dasharray="2.2 2" stroke-linejoin="round"/></svg>`
+      : `<svg viewBox="0 0 24 24"><path d="${PSTAR}" fill="#ffc93c" stroke="#fffaf0" stroke-width="1.4" stroke-linejoin="round"/><circle cx="9.6" cy="11" r=".9" fill="#5a3a10"/><circle cx="14.4" cy="11" r=".9" fill="#5a3a10"/><path d="M10.4 13.6q1.6 1.3 3.2 0" stroke="#5a3a10" stroke-width=".9" fill="none" stroke-linecap="round"/></svg>`;
+    const tag = bg ? code(d) : `${code(d)} · ${esc(d.owner || '')}`;
+    return `<button class="hang ${bg?'bg':'main'} card-open" data-key="${keyOf(d)}" style="left:${x}%;animation-delay:-${(i*1.3).toFixed(1)}s" aria-label="${code(d)} ${esc(d.title)} · ${bg?'이야기를 기다리는 스토리 별':'드림 별'}"><span class="th" style="height:${len}px"></span>${star}<span class="tag">${tag}</span></button>`;
   }).join('');
-  sky.innerHTML = dots + stars;
+  sky.innerHTML = deco + stars;
 }
 drawSky();
 
 /* 별 목록 */
-const grid = document.getElementById('grid'), q = document.getElementById('q'), count = document.getElementById('count');
+const grid = document.getElementById('grid'), count = document.getElementById('count');
 let kindF = 'all';
 const card = d => `
     <button class="card card-open" data-key="${keyOf(d)}">
@@ -680,12 +698,11 @@ const card = d => `
       <div class="m"><span class="chip ${isBg(d)?'bg':'main'}">${isBg(d)?'스토리 별 · 이야기를 기다려요':isLit(d)?'드림 별 ' + code(mainOf(d)) + '이 되었어요':'드림 별 · ' + esc(d.owner||'')}</span><div class="no"><i></i>${code(d)}</div><h3>${esc(d.title)}</h3><p>${esc(d.mind)} 마음으로 남은 꿈</p></div>
     </button>`;
 function render(){
-  const t = q.value.trim();
+  const t = '';
   const list = dreams.filter(d => (kindF==='all' || d.kind===kindF) && (!t || (d.title + d.mind + d.line + d.tags.join('')).includes(t))).sort(order2);
   count.textContent = `${list.length}개의 별`;
   grid.innerHTML = list.length ? list.map(card).join('') : '<p class="empty">찾는 별이 아직 없어요.</p>';
 }
-q.addEventListener('input', render);
 document.getElementById('kindSeg').addEventListener('click', e => {
   const b = e.target.closest('button'); if(!b) return;
   kindF = b.dataset.k;
