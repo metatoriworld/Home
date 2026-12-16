@@ -225,7 +225,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 @media(max-width:560px){.pg{padding:22px 20px;font-size:16px;min-height:60vh}.bhead h3{font-size:16px}}
 
 /* 인트로 */
-.intro{position:fixed;inset:0;z-index:60;overflow-y:auto;background:linear-gradient(180deg,#0b10304d 0%,#0b103099 35%,#0b103099 62%,#0b103033 85%,#0b10301a 100%),url(intro-sky.webp) center bottom/cover no-repeat,#0b1030;color:#eef2ff;display:flex;flex-direction:column;align-items:center;justify-content:safe center;padding:64px 26px calc(40px + env(safe-area-inset-bottom));text-align:center}
+.intro{position:fixed;inset:0;z-index:60;overflow-y:auto;background:linear-gradient(180deg,#0b10304d 0%,#0b103099 35%,#0b103099 62%,#0b103033 85%,#0b10301a 100%),url(bg-intro.webp) center bottom/cover no-repeat,#0b1030;color:#eef2ff;display:flex;flex-direction:column;align-items:center;justify-content:safe center;padding:64px 26px calc(40px + env(safe-area-inset-bottom));text-align:center}
 .intro[hidden]{display:none}
 .ichap{font-family:"Jua";color:var(--sun);letter-spacing:.06em;font-size:15px;margin-bottom:22px}
 .itext{max-width:30em;text-shadow:0 1px 8px #0b1030,0 0 2px #0b1030;font-size:clamp(16px,4.2vw,20px);line-height:1.9;margin:0 0 28px}
@@ -310,6 +310,24 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 .toast.on{opacity:1}
 @media(max-width:760px){.fab{right:14px;bottom:calc(96px + env(safe-area-inset-bottom))}.fab a{width:44px;height:44px}.fab svg{width:21px;height:21px}.toast{bottom:calc(160px + env(safe-area-inset-bottom))}}
 
+/* 장마다 움직이는 그림 스킨 */
+.page.skin{color:#eef2ff;background-color:#0b1030;background-repeat:no-repeat;background-position:center bottom;background-size:cover;
+  box-shadow:inset 26px 0 30px -22px #0008,5px 5px 0 #e9dfc8,10px 10px 0 #d8cbad,14px 16px 40px #0008}
+.page.skin::after{display:none}
+#home.skin{background-image:linear-gradient(180deg,#0b10308c,#0b1030a6 45%,#0b103066 80%,#0b103000),url(bg-tori.webp)}
+#gallery.skin{background-image:linear-gradient(180deg,#0b103066,#0b1030b3 30%,#0b1030b3 80%,#0b103040),url(bg-sky.webp)}
+#join.skin{background-image:linear-gradient(180deg,#0b103080,#0b1030b8 35%,#0b1030b8 82%,#0b103033),url(bg-join.webp)}
+#news.skin{background-image:linear-gradient(180deg,#0b103066,#0b1030a6 40%,#0b103080 80%,#0b103000),url(bg-news.webp)}
+#home.skin .frame::before,#home.skin .frame::after{background:#141b47}
+.page.skin h2{color:#fff}.page.skin .chap{color:var(--sun)}.page.skin .sub,.page.skin .note,.page.skin .count{color:#c9d3f5}
+.page.skin .pfoot{border-color:#ffffff26;color:#c9d3f5}.page.skin .pfoot a{color:var(--sun)}
+.page.skin .lead,.page.skin .steps span{color:#eef2ff;text-shadow:0 1px 6px #0b1030}
+.page.skin .steps b{border-color:var(--sun);color:var(--sun)}
+.page.skin .big2{background:#ffffff1f}.page.skin .big2 button{color:#eef2ff}.page.skin .big2 button[aria-pressed=true]{color:var(--night)}
+.page.skin .dform{background:#fffaf0f2}
+.page.skin .notices li{border-color:#ffffff26;text-shadow:0 1px 6px #0b1030}.page.skin .notices time{color:var(--sun)}
+.page.skin .sky{background:#0a0f2ccc}
+
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* 휴대폰: 장을 옆으로 이어 붙여 드림북처럼 밀어서 넘김 */
@@ -351,7 +369,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 
 <main>
 <!-- 첫 번째 이야기: 메타토리 -->
-<div class="page cover" id="home"><div class="frame">
+<div class="page cover skin" id="home"><div class="frame">
   <div class="kicker">첫 번째 이야기</div>
   <h1>메타토리</h1>
   <p class="tag">별 보는 걸 가장 좋아하는 작은 곰</p>
@@ -407,7 +425,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 </section>
 
 <!-- 세 번째 이야기: 꿈의 밤하늘 -->
-<section class="page night" id="gallery">
+<section class="page night skin" id="gallery">
   <div class="chap">세 번째 이야기</div>
   <h2>꿈의 밤하늘</h2>
   <p class="sub">또렷하게 빛나는 별은 이야기를 들어 준 사람이 있는 드림 별, 희미하게 깜빡이는 별은 아직 아무도 이야기를 들어 주지 못한 스토리 별이에요. 별을 눌러 보세요.</p>
@@ -425,7 +443,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 </section>
 
 <!-- 네 번째 이야기: 신청하기 -->
-<section class="page join" id="join">
+<section class="page join skin" id="join">
   <figure><img src="tori-wave.webp" alt=""></figure>
   <div class="chap">네 번째 이야기</div>
   <h2>별에게 닿는 두 가지 길</h2>
@@ -493,7 +511,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 </section>
 
 <!-- 소식 -->
-<section class="page" id="news">
+<section class="page skin" id="news">
   <div class="chap">덧붙이는 장</div>
   <h2>소식</h2>
   <p class="sub">메타토리 월드의 새 소식과 이벤트를 알려 드려요.</p>
