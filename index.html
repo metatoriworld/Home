@@ -229,11 +229,11 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 .intro[hidden]{display:none}
 .ichap{font-family:"Jua";color:var(--sun);letter-spacing:.06em;font-size:15px;margin-bottom:22px}
 .itext{max-width:30em;font-size:clamp(16px,4.2vw,20px);line-height:1.9;margin:0 0 28px}
-.itext p{margin:0 0 14px;opacity:0;animation:ifade 1s ease forwards}
+.itext p{margin:0 0 14px;animation:ifade 1s ease both}
 .itext p:nth-child(2){animation-delay:.5s}.itext p:nth-child(3){animation-delay:1s}.itext p:nth-child(4){animation-delay:1.5s}.itext p:nth-child(5){animation-delay:2s}
 .itext .hl{font-family:"Jua";color:var(--sun);font-size:1.3em;margin-top:6px}
-@keyframes ifade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-#iStart{flex:none;opacity:0;animation:ifade 1s ease 2.4s forwards}
+@keyframes ifade{from{opacity:0;transform:translateY(8px)}}
+#iStart{flex:none;animation:ifade 1s ease 2.4s both}
 
 /* 첫 번째 이야기 */
 .story{max-width:30em;margin:0 auto 22px;font-size:17px;line-height:2}
@@ -826,7 +826,7 @@ function closeIntro(){
 document.getElementById('iStart').addEventListener('click', closeIntro);
 intro.addEventListener('keydown', e => { if(e.key === 'Escape') closeIntro(); });
 let seen = false; try{ seen = sessionStorage.getItem('mtIntro') === '1'; }catch(e){}
-if(!seen && (!location.hash || location.hash === '#home')) openIntro();
+if(!location.hash) openIntro();  /* 주소로 처음 들어오면 언제나 프롤로그부터 */
 
 /* 오른쪽 아래 바로가기 */
 const toast = document.getElementById('toast'); let toT;
