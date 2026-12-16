@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>메타토리 월드</title>
-<meta name="claude:search" content="메타토리 월드 공식 홈페이지 시안입니다. 세계관 프롤로그가 인트로로 한 장면씩 흐르고, 들어가면 동화책처럼 메타토리 소개, 두 가지 별(이야기를 들어 준 사람이 있는 드림 별과 아직 이야기를 기다리는 스토리 별) 이야기, 밤하늘 갤러리가 이어집니다. 스토리 별의 토리는 검은 그림자로 숨어 있고, 꿈 남기기와 별 데려가기 신청서가 있습니다. 파란 곰 캐릭터와 노란 별빛의 밤하늘 사이트입니다.">
+<meta name="claude:search" content="메타토리 월드 공식 홈페이지 시안입니다. 세계관 프롤로그가 인트로로 한 장면씩 흐르고, 들어가면 동화책처럼 메타토리 소개, 두 가지 별(이야기를 들어 준 사람이 있는 드림 별과 아직 이야기를 기다리는 스토리 별) 이야기, 밤하늘 갤러리가 이어집니다. 스토리 별의 토리는 검은 그림자로 숨어 있고, 꿈 남기기와 별 데려가기 신청서가 있습니다. 파란 아기 박쥐 캐릭터와 노란 별빛의 밤하늘 사이트입니다.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
@@ -271,23 +271,23 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 .page.night::after{display:none}
 .page.night h2{color:#fff}.page.night .chap{color:var(--sun)}.page.night .sub,.page.night .note,.page.night .count{color:#aab6e8}
 .page.night .pfoot{border-color:#ffffff26;color:#aab6e8}.page.night .pfoot a{color:var(--sun)}
-/* 밤하늘: 동화책 모빌처럼 실에 매달린 별 */
+/* 밤하늘: 동화책처럼 둥실 떠 있는 별 */
 .sky{position:relative;height:clamp(320px,56vw,440px);border-radius:22px;overflow:hidden;margin-bottom:14px;
   background:radial-gradient(70% 50% at 50% 110%,#3a4aa055,#0000),linear-gradient(180deg,#142060,#1c2a78 70%,#24348a);
   box-shadow:inset 0 0 0 3px #fffaf0,inset 0 0 0 7px #142060,inset 0 0 0 8.5px #ffc93c88,0 10px 28px #0007}
 .sky .deco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .sky .moon{position:absolute;left:16px;bottom:14px;width:clamp(44px,9vw,64px);height:auto;pointer-events:none;filter:drop-shadow(0 0 14px #ffe7a366)}
 .sky .rod{position:absolute;left:6%;right:6%;top:16px;height:6px;border-radius:6px;background:#c8955a;box-shadow:0 2px 0 #8a5a2b}
-.hang{position:absolute;top:19px;transform:translateX(-50%);transform-origin:50% 0;display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0 8px 6px;color:#fffaf0;cursor:pointer;animation:sway 4.6s ease-in-out infinite}
+.hang{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0 8px 6px;color:#fffaf0;cursor:pointer;animation:float 5s ease-in-out infinite}
 .hang .th{width:2px;background:#fffaf0aa}
 .hang.bg .th{background:none;border-left:2px dashed #fffaf066}
-.hang svg{display:block;margin-top:-3px;overflow:visible}
+.hang svg{display:block;overflow:visible}
 .hang.main svg{width:52px;height:52px;filter:drop-shadow(0 0 10px #ffc93c99)}
 .hang.bg svg{width:38px;height:38px}
 .hang .tag{margin-top:4px;font:12.5px/1.2 "Jua";padding:4px 9px;border-radius:6px;background:#fffaf0;color:var(--ink);box-shadow:0 2px 0 #0003;white-space:nowrap;transform:rotate(-3deg)}
 .hang.bg .tag{background:#fffaf0aa;color:#4b5590}
 .hang:hover svg,.hang:focus-visible svg{transform:scale(1.12)}
-@keyframes sway{0%,100%{transform:translateX(-50%) rotate(-3deg)}50%{transform:translateX(-50%) rotate(3deg)}}
+@keyframes float{0%,100%{transform:translateX(-50%) translateY(0) rotate(-2deg)}50%{transform:translateX(-50%) translateY(-8px) rotate(2deg)}}
 .legend{display:flex;gap:18px;flex-wrap:wrap;font:13px "Gowun Dodum";color:#aab6e8;margin-bottom:24px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 .lm{background:var(--sun);box-shadow:0 0 8px var(--sun)}.lb{background:#c9d3f5;opacity:.5}
@@ -384,8 +384,8 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 <div class="page cover skin" id="home"><div class="frame">
   <div class="kicker">첫 번째 이야기</div>
   <h1>메타토리</h1>
-  <p class="tag">별 보는 걸 가장 좋아하는 작은 곰</p>
-  <img src="tori-wave.webp" alt="두 손을 흔드는 파란 곰 캐릭터 메타토리">
+  <p class="tag">별 보는 걸 가장 좋아하는 아기 박쥐</p>
+  <img src="tori-wave.webp" alt="두 손을 흔드는 파란 아기 박쥐 캐릭터 메타토리">
   <div class="story">
     <p>밤하늘 너머 메타토리 월드에는 메타토리가 살아요.</p>
     <p>메타토리는 밤마다 별을 올려다보는 게 가장 좋아요.</p>
@@ -672,18 +672,18 @@ function drawSky(){
     ${Array.from({length:34},(_,i)=>`<circle cx="${(i*47.3)%400}" cy="${40+(i*71.7)%220}" r="${i%5?1.1:1.8}" fill="#fffaf0" opacity="${i%3?.35:.6}"/>`).join('')}
     <path d="M-10 300c20-26 52-30 74-16c12-22 48-26 64-4c20-18 52-12 60 10c16-14 40-10 48 4c22-20 58-16 70 4c18-14 48-10 60 4c14-6 28-2 34 4v10H-10z" fill="#fffaf0" opacity=".13"/>
     <path d="M-10 300c26-16 60-18 82-4c16-14 46-12 58 4c22-12 50-10 62 4c20-14 52-12 66 2c18-10 44-10 56 2c16-8 40-6 56 4v8H-10z" fill="#fffaf0" opacity=".1"/>
-  </svg><div class="rod"></div><svg class="moon" viewBox="0 0 60 60" aria-hidden="true"><path d="M44 46a22 22 0 1 1-24-36a18 18 0 1 0 24 36z" fill="#ffe7a3" stroke="#fffaf0" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="30" r="2" fill="#e9c46a"/><circle cx="30" cy="42" r="1.4" fill="#e9c46a"/></svg>`;
+  </svg><svg class="moon" viewBox="0 0 60 60" aria-hidden="true"><path d="M44 46a22 22 0 1 1-24-36a18 18 0 1 0 24 36z" fill="#ffe7a3" stroke="#fffaf0" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="30" r="2" fill="#e9c46a"/><circle cx="30" cy="42" r="1.4" fill="#e9c46a"/></svg>`;
   const list = dreams.filter(d => !isLit(d)).sort(order2);
   const n = list.length;
   const stars = list.map((d, i) => {
     const x = 18 + (n === 1 ? 32 : i * 64 / (n - 1));
-    const len = 40 + ((i * 53 + d.no * 29) % 110);
+    const len = 12 + ((i * 41 + d.no * 23) % 48);  /* 세로 위치(%) */
     const bg = isBg(d);
     const star = bg
       ? `<svg viewBox="0 0 24 24"><path d="${PSTAR}" fill="#c9d3f5" fill-opacity=".25" stroke="#c9d3f5" stroke-width="1.4" stroke-dasharray="2.2 2" stroke-linejoin="round"/></svg>`
       : `<svg viewBox="0 0 24 24"><path d="${PSTAR}" fill="#ffc93c" stroke="#fffaf0" stroke-width="1.4" stroke-linejoin="round"/><circle cx="9.6" cy="11" r=".9" fill="#5a3a10"/><circle cx="14.4" cy="11" r=".9" fill="#5a3a10"/><path d="M10.4 13.6q1.6 1.3 3.2 0" stroke="#5a3a10" stroke-width=".9" fill="none" stroke-linecap="round"/></svg>`;
     const tag = bg ? code(d) : `${code(d)} · ${esc(d.owner || '')}`;
-    return `<button class="hang ${bg?'bg':'main'} card-open" data-key="${keyOf(d)}" style="left:${x}%;animation-delay:-${(i*1.3).toFixed(1)}s" aria-label="${code(d)} ${esc(d.title)} · ${bg?'이야기를 기다리는 스토리 별':'드림 별'}"><span class="th" style="height:${len}px"></span>${star}<span class="tag">${tag}</span></button>`;
+    return `<button class="hang ${bg?'bg':'main'} card-open" data-key="${keyOf(d)}" style="left:${x}%;top:${len}%;animation-delay:-${(i*1.3).toFixed(1)}s" aria-label="${code(d)} ${esc(d.title)} · ${bg?'이야기를 기다리는 스토리 별':'드림 별'}">${star}<span class="tag">${tag}</span></button>`;
   }).join('');
   sky.innerHTML = deco + stars;
 }
