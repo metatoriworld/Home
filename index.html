@@ -320,7 +320,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 .slot{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#fff4cf;opacity:.35;box-shadow:0 0 6px #fff4cf}
 .mlabel b{color:var(--sun);font-weight:normal;margin-left:4px}
 .mpanel.many .hang .tag{font-size:10.5px;padding:2px 6px;opacity:0;transition:opacity .2s}
-.mpanel.many .hang:hover .tag,.mpanel.many .hang:focus-visible .tag,.mpanel.many .hang:last-of-type .tag{opacity:1}
+.mpanel.many .hang:hover .tag,.mpanel.many .hang:focus-visible .tag,.mpanel.many .hang.newest .tag{opacity:1}
 .mpanel.many .hang.main .si{width:34px}.mpanel.many .hang.bg .si{width:26px}
 .mpanel.many .hang.main{margin-top:-17px}.mpanel.many .hang.bg{margin-top:-13px}
 .hang{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0 8px 6px;color:#fffaf0;cursor:pointer;animation:drift 5s ease-in-out infinite}
@@ -767,10 +767,11 @@ const CONSTELLATIONS = [
 const STAR_COUNT_DEFAULT = 17;
 /* 별자리 모양: 17개 자리 (가로 %, 세로 %). 왼쪽 아래 달 자리는 비워 둠 */
 const SHAPE = [[20,30],[32,24],[44,28],[54,37],[64,29],[76,24],[87,32],[83,45],[71,49],[60,45],[49,53],[39,61],[48,70],[60,65],[72,70],[84,63],[90,73]];
+function seedRand(str){ let h = 2166136261; for(const ch of str){ h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296; }
 function drawSky(){
-  /* 들려진 순서대로 자리 주기 (스토리 별이 드림 별이 되면 원래 자리 그대로) */
-  const ordered = dreams.filter(d => !(d.kind === 'main' && d.story)).sort((a, b) => (a.date||'').localeCompare(b.date||'') || order2(a, b));
-  const shown = ordered.map(d => isLit(d) ? mainOf(d) : d);
+  /* 별자리는 드림 별만 D 번호 순서대로 채워요. 스토리 별은 그 주변에 떠 있어요 */
+  const shown = dreams.filter(d => d.kind === 'main').sort((a, b) => a.no - b.no);
+  const waiting = dreams.filter(isBg).sort((a, b) => a.no - b.no);
   const panels = []; let i = 0, c = 0;
   while(i < shown.length || c === 0){
     const cfg = CONSTELLATIONS[c] || {name: `${c + 1}번째`, size: STAR_COUNT_DEFAULT};
@@ -778,19 +779,36 @@ function drawSky(){
     i += cfg.size; c++;
   }
   sky.innerHTML = panels.map(({cfg, idx, list}) => {
-    const n = cfg.size, slotOf = new Map(list.map((d, k) => [d, k]));
+    const n = cfg.size, last = idx === panels.length - 1;
+    const pos = new Map(list.map((d, k) => [d, {x: SHAPE[k][0], y: SHAPE[k][1]}]));
+    if(last){  /* 스토리 별: 드림 별 곁에 흩어 두기 */
+      const anchors = list.length ? list.map(d => pos.get(d)) : [{x: 55, y: 45}];
+      const taken = [...pos.values(), ...SHAPE.slice(list.length, n).map(([x, y]) => ({x, y}))];
+      waiting.forEach((d, k) => {
+        const rnd = seedRand(keyOf(d)), a0 = anchors[k % anchors.length];
+        let best = null, bestD = -1;
+        for(let t = 0; t < 40; t++){
+          const ang = rnd() * Math.PI * 2, r = 9 + rnd() * 7;
+          const p = {x: Math.min(93, Math.max(8, a0.x + Math.cos(ang) * r)), y: Math.min(80, Math.max(20, a0.y + Math.sin(ang) * r * 1.3))};
+          if(p.x < 32 && p.y > 50) continue;
+          const dm = taken.reduce((m, q) => Math.min(m, Math.hypot((p.x - q.x) * 1.4, p.y - q.y)), 999);
+          if(dm > bestD){ bestD = dm; best = p; } if(dm > 12) break;
+        }
+        pos.set(d, best); taken.push(best);
+      });
+    }
+    const members = last ? [...list, ...waiting] : list;
     const segs = [];
     for(let k = 1; k < n; k++){ const on = k < list.length; segs.push(`<line class="${on ? 'on' : ''}" x1="${SHAPE[k-1][0]}" y1="${SHAPE[k-1][1]}" x2="${SHAPE[k][0]}" y2="${SHAPE[k][1]}"/>`); }
     const empties = SHAPE.slice(list.length, n).map(([x, y]) => `<i class="slot" style="left:${x}%;top:${y}%"></i>`).join('');
-    const stars = list.map((d, i) => {
-      const [px, py] = SHAPE[slotOf.get(d)], p = {x: px, y: py};
+    const stars = members.map((d, i) => {
+      const p = pos.get(d);
     const bg = isBg(d);
     const star = bg ? `<img class="si" src="star-story.png" alt="">`
       : (c => `<svg class="si tint" style="--c:${c}" viewBox="0 0 256 254" aria-hidden="true"><defs><filter id="tf-${keyOf(d)}" color-interpolation-filters="sRGB"><feFlood flood-color="${c}"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in2="SourceGraphic" mode="multiply"/></filter></defs><image href="star-dream-base.png" width="256" height="254" filter="url(#tf-${keyOf(d)})"/></svg>`)(pastel((d.tori && d.tori.hex) || '#ffc93c'));  /* 드림 별은 토리 몸 색으로 빛나요 */
     const tag = (bg || !d.owner) ? code(d) : `${code(d)} · ${esc(d.owner)}`;
-    return `<button class="hang ${bg?'bg':'main'} card-open" data-key="${keyOf(d)}" style="left:${p.x}%;top:${p.y}%;animation-delay:-${(i*1.3).toFixed(1)}s" aria-label="${code(d)} ${esc(d.title)} · ${bg?'이야기를 기다리는 스토리 별':'드림 별'}">${star}<span class="tag">${tag}</span></button>`;
+    return `<button class="hang ${bg?'bg':'main'}${!bg && i === list.length - 1 ? ' newest' : ''} card-open" data-key="${keyOf(d)}" style="left:${p.x}%;top:${p.y}%;animation-delay:-${(i*1.3).toFixed(1)}s" aria-label="${code(d)} ${esc(d.title)} · ${bg?'이야기를 기다리는 스토리 별':'드림 별'}">${star}<span class="tag">${tag}</span></button>`;
     }).join('');
-    const last = idx === panels.length - 1;
     return `<div class="mpanel many"><span class="mlabel">${last ? '이번 별자리' : `${idx + 1}번째 별자리`} · ${esc(cfg.name)}자리 <b>${list.length} / ${n}</b></span><svg class="cline" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${segs.join('')}</svg>${empties}${stars}</div>`;
   }).join('');
   requestAnimationFrame(() => { sky.scrollLeft = sky.scrollWidth; });  /* 지금 채우는 별자리부터 */
