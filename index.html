@@ -305,7 +305,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 .sky .deco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .sky .moon{position:absolute;left:16px;bottom:14px;width:clamp(44px,9vw,64px);height:auto;pointer-events:none;filter:drop-shadow(0 0 14px #ffe7a366)}
 .sky .rod{position:absolute;left:6%;right:6%;top:16px;height:6px;border-radius:6px;background:#c8955a;box-shadow:0 2px 0 #8a5a2b}
-.hang{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0 8px 6px;color:#fffaf0;cursor:pointer;animation:float 5s ease-in-out infinite}
+.hang{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0 8px 6px;color:#fffaf0;cursor:pointer;animation:drift 5s ease-in-out infinite}
 .hang .th{width:2px;background:#fffaf0aa}
 .hang.bg .th{background:none;border-left:2px dashed #fffaf066}
 .hang svg{display:block;overflow:visible}
@@ -314,7 +314,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 .hang .tag{margin-top:4px;font:12.5px/1.2 "Jua";padding:4px 9px;border-radius:6px;background:#fffaf0;color:var(--ink);box-shadow:0 2px 0 #0003;white-space:nowrap;transform:rotate(-3deg)}
 .hang.bg .tag{background:#fffaf0aa;color:#4b5590}
 .hang:hover svg,.hang:focus-visible svg{transform:scale(1.12)}
-@keyframes float{0%,100%{transform:translateX(-50%) translateY(0) rotate(-2deg)}50%{transform:translateX(-50%) translateY(-8px) rotate(2deg)}}
+@keyframes drift{0%,100%{transform:translateX(-50%) translateY(0) rotate(-2deg)}50%{transform:translateX(-50%) translateY(-8px) rotate(2deg)}}
 .legend{display:flex;gap:18px;flex-wrap:wrap;font:13px "Gowun Dodum";color:#aab6e8;margin-bottom:24px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 .lm{background:var(--sun);box-shadow:0 0 8px var(--sun)}.lb{background:#c9d3f5;opacity:.5}
@@ -364,7 +364,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 .page.skin .lead,.page.skin .steps span{color:#eef2ff;text-shadow:0 1px 6px #0b1030}
 .page.skin .steps b{border-color:var(--sun);color:var(--sun)}
 .page.skin .big2{background:#ffffff1f}.page.skin .big2 button{color:#eef2ff}.page.skin .big2 button[aria-pressed=true]{color:var(--night)}
-.page.skin .dform{background:#fffaf0f2}
+.page.skin .dform{background:#fffaf0f2;color:var(--ink);text-shadow:none}
 .page.skin .notices li{border-color:#ffffff26;text-shadow:0 1px 6px #0b1030}.page.skin .notices time{color:var(--sun)}
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -377,10 +377,47 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
   main.strip>.page{display:block;flex:0 0 calc(100% - 24px);margin:4px 12px 14px;min-height:0;overflow-y:auto;scroll-snap-align:center;scroll-snap-stop:always;animation:none!important}
   main.strip~footer{display:none}
 }
+
+/* ===== 반응형 다듬기: 답답함 줄이기 ===== */
+/* 휴대폰: 페이지를 화면 끝까지, 바로가기 버튼은 위쪽 머리줄로 */
+@media(max-width:760px){
+  .bar{justify-content:flex-start;padding:10px 16px}
+  main.strip>.page{flex:0 0 100%;margin:0;border-radius:0;box-shadow:none!important;padding:26px 22px 34px;background-image:none}
+  main.strip>.page::after{display:none}
+  .page.cover{padding:22px 20px 30px}
+  .frame{border:0;padding:6px 0 0}
+  .frame::before,.frame::after{display:none}
+  .cover img{aspect-ratio:1;object-fit:cover;width:min(210px,56%);margin:18px auto 18px;border-width:5px;box-shadow:0 0 0 8px #ffffff14,0 12px 28px #0007}
+  .story{font-size:16.5px;line-height:1.95}
+  .fab{top:calc(6px + env(safe-area-inset-top));bottom:auto!important;right:10px;flex-direction:row;gap:6px}
+  .fab a,.fab button{width:36px!important;height:36px!important;box-shadow:none!important}
+  .fab svg{width:18px!important;height:18px!important}
+  .join figure{display:none}
+}
+/* 컴퓨터: 넓게 쓰고, 두 칸으로 나누기 */
+@media(min-width:761px){
+  .bar{max-width:1240px}
+  main{max-width:1240px;padding:16px 28px 70px}
+  .page{padding:64px 80px 40px 96px;font-size:18px}
+  .page .sub{max-width:44em}
+}
+@media(min-width:1000px){
+  #home .frame{display:grid;grid-template-columns:minmax(280px,400px) 1fr;column-gap:64px;align-items:center;text-align:left;padding:48px 56px 44px}
+  #home .frame>*{grid-column:2}
+  #home .frame>img{grid-column:1;grid-row:1 / span 8;width:100%;margin:0}
+  #home .story{margin:14px 0 18px;max-width:none}
+  #home .me{margin:0 0 22px}
+  #home .btns{justify-content:flex-start}
+  #home .again{justify-self:start}
+  .fpanel{display:grid;grid-template-columns:minmax(260px,.8fr) 1.2fr;gap:44px;align-items:start}
+  .fpanel .steps{position:sticky;top:20px;margin:0}
+  .kinds{gap:28px}
+  .sky{height:460px}
+}
 </style>
 </head>
 <body>
-<div class="stars" id="stars"></div>
+<div class="stars" id="twinkle"></div>
 
 <header><div class="bar">
   <a class="brand" href="#home"><i></i>METATORI WORLD</a>
@@ -673,7 +710,7 @@ const order2 = (a,b) => (a.kind === b.kind ? a.no - b.no : a.kind === 'main' ? -
 
 
 /* 별 배경 */
-const st = document.getElementById('stars');
+const st = document.getElementById('twinkle');
 st.innerHTML = Array.from({length:90},(_,i)=>`<b class="${i%9?'':'g'}" style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${(Math.random()*4).toFixed(2)}s"></b>`).join('');
 
 /* 별 그림: 드림 별은 주인의 토리, 스토리 별은 그림자 */
