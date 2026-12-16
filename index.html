@@ -229,11 +229,18 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 .intro[hidden]{display:none}
 .ichap{font-family:"Jua";color:var(--sun);letter-spacing:.06em;font-size:15px;margin-bottom:22px}
 .itext{max-width:30em;font-size:clamp(16px,4.2vw,20px);line-height:1.9;margin:0 0 28px}
-.itext p{margin:0 0 14px;animation:ifade 1s ease both}
-.itext p:nth-child(2){animation-delay:.5s}.itext p:nth-child(3){animation-delay:1s}.itext p:nth-child(4){animation-delay:1.5s}.itext p:nth-child(5){animation-delay:2s}
+.itext p{margin:0 0 14px}
+.intro.ianim .itext p.drop,.intro.ianim .itext p.rise,.intro.ianim #iStart{opacity:0}
+.intro.ianim .itext p.drop.on{animation:idrop .9s cubic-bezier(.2,.7,.2,1) both!important}
+.intro.ianim .itext p.rise.on{animation:irise 1.1s cubic-bezier(.2,.7,.2,1) both!important}
+.intro.ianim #iStart.on{animation:ifade .8s ease both!important}
+.itext .tw.typing::after{content:"";display:inline-block;width:2px;height:1.05em;background:var(--sun);margin-left:2px;vertical-align:-2px;animation:blink .8s steps(1) infinite!important}
+@keyframes idrop{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+@keyframes irise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes blink{50%{opacity:0}}
 .itext .hl{font-family:"Jua";color:var(--sun);font-size:1.3em;margin-top:6px}
 @keyframes ifade{from{opacity:0;transform:translateY(8px)}}
-#iStart{flex:none;animation:ifade 1s ease 2.4s both}
+#iStart{flex:none}
 
 /* 첫 번째 이야기 */
 .story{max-width:30em;margin:0 auto 22px;font-size:17px;line-height:2}
@@ -333,11 +340,11 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="프롤로그 · 보이지 않는 꿈" hidden>
   <div class="ichap">프롤로그 · 보이지 않는 꿈</div>
   <div class="itext" id="itext">
-    <p>사람은 누구나 마음속에 꿈을 품고 살아갑니다.</p>
-    <p>하지만 시간이 흐르면서<br>우리는 많은 꿈을 잊고 살아갑니다.</p>
-    <p>그렇다면 우리가 잊어버린 꿈들은<br>어디로 가는 걸까요?</p>
-    <p>밤하늘 너머에는 아주 특별한 세계가 있습니다.<br>그곳에 도착한 꿈은 하나의 별이 되고,<br>우리는 그 별에서 전해오는 이야기를 드림북에 담습니다.</p>
-    <p class="hl">그곳의 이름은 메타토리 월드.</p>
+    <p class="drop">사람은 누구나 마음속에 꿈을 품고 살아갑니다.</p>
+    <p class="drop">하지만 시간이 흐르면서<br>우리는 많은 꿈을 잊고 살아갑니다.</p>
+    <p class="drop">그렇다면 우리가 잊어버린 꿈들은<br>어디로 가는 걸까요?</p>
+    <p class="tw" id="itw" aria-label="밤하늘 너머에는 아주 특별한 세계가 있습니다. 그곳에 도착한 꿈은 하나의 별이 되고, 우리는 그 별에서 전해오는 이야기를 드림북에 담습니다.">밤하늘 너머에는 아주 특별한 세계가 있습니다.<br>그곳에 도착한 꿈은 하나의 별이 되고,<br>우리는 그 별에서 전해오는 이야기를 드림북에 담습니다.</p>
+    <p class="hl rise">그곳의 이름은 메타토리 월드.</p>
   </div>
   <button class="btn y" id="iStart">이야기 시작</button>
 </div>
@@ -817,9 +824,37 @@ mainEl.addEventListener('touchend', e => {
 
 /* 인트로: 세계관 */
 const intro = document.getElementById('intro');
-function openIntro(){ intro.hidden = false; document.body.style.overflow = 'hidden'; }
+/* 인트로 연출: 위에서 아래로 → 타자 치듯 → 아래에서 위로 */
+const itw = document.getElementById('itw'), TW = itw.innerHTML.split('<br>');
+let iTimers = [];
+const later = (fn, ms) => iTimers.push(setTimeout(fn, ms));
+function showAll(){
+  iTimers.forEach(clearTimeout); iTimers = [];
+  intro.classList.remove('ianim'); itw.classList.remove('typing'); itw.innerHTML = TW.join('<br>');
+}
+function playIntro(){
+  showAll(); intro.classList.add('ianim');
+  intro.querySelectorAll('.on').forEach(x => x.classList.remove('on'));
+  const drops = intro.querySelectorAll('p.drop');
+  drops.forEach((p, i) => later(() => p.classList.add('on'), 300 + i * 650));
+  let t = 300 + drops.length * 650 + 500;
+  itw.style.minHeight = itw.offsetHeight + 'px';  /* 글자가 늘어나도 화면이 흔들리지 않게 */
+  itw.innerHTML = ''; itw.classList.add('typing');
+  const spans = TW.map(() => document.createElement('span'));
+  spans.forEach((sp, i) => { itw.appendChild(sp); if(i < spans.length - 1) itw.appendChild(document.createElement('br')); });
+  TW.forEach((line, li) => {
+    [...line].forEach(ch => { later(() => { spans[li].textContent += ch; }, t); t += ch === ' ' ? 40 : 70; });
+    t += 380;
+  });
+  later(() => itw.classList.remove('typing'), t);
+  later(() => intro.querySelector('p.rise').classList.add('on'), t + 200);
+  later(() => document.getElementById('iStart').classList.add('on'), t + 1300);
+  later(showAll, t + 2300);
+}
+intro.addEventListener('click', e => { if(!e.target.closest('#iStart') && intro.classList.contains('ianim')) showAll(); });
+function openIntro(){ intro.hidden = false; document.body.style.overflow = 'hidden'; playIntro(); }
 function closeIntro(){
-  intro.hidden = true; document.body.style.overflow = '';
+  showAll(); intro.hidden = true; document.body.style.overflow = '';
   try{ sessionStorage.setItem('mtIntro', '1'); }catch(e){}
   if(location.hash !== '#home'){ location.hash = 'home'; }
 }
