@@ -225,10 +225,10 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 @media(max-width:560px){.pg{padding:22px 20px;font-size:16px;min-height:60vh}.bhead h3{font-size:16px}}
 
 /* 인트로 */
-.intro{position:fixed;inset:0;z-index:60;overflow-y:auto;background:radial-gradient(120% 90% at 50% 30%,#22307e,#0b1030 70%);color:#eef2ff;display:flex;flex-direction:column;align-items:center;justify-content:safe center;padding:64px 26px calc(40px + env(safe-area-inset-bottom));text-align:center}
+.intro{position:fixed;inset:0;z-index:60;overflow-y:auto;background:linear-gradient(180deg,#0b10304d 0%,#0b103099 35%,#0b103099 62%,#0b103033 85%,#0b10301a 100%),url(intro-sky.webp) center bottom/cover no-repeat,#0b1030;color:#eef2ff;display:flex;flex-direction:column;align-items:center;justify-content:safe center;padding:64px 26px calc(40px + env(safe-area-inset-bottom));text-align:center}
 .intro[hidden]{display:none}
 .ichap{font-family:"Jua";color:var(--sun);letter-spacing:.06em;font-size:15px;margin-bottom:22px}
-.itext{max-width:30em;font-size:clamp(16px,4.2vw,20px);line-height:1.9;margin:0 0 28px}
+.itext{max-width:30em;text-shadow:0 1px 8px #0b1030,0 0 2px #0b1030;font-size:clamp(16px,4.2vw,20px);line-height:1.9;margin:0 0 28px}
 .itext p{margin:0 0 14px}
 .intro.ianim .itext p.drop,.intro.ianim .itext p.rise,.intro.ianim #iStart{opacity:0}
 .intro.ianim .itext p.drop.on{animation:idrop .9s cubic-bezier(.2,.7,.2,1) both!important}
