@@ -319,8 +319,8 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 .cline line.on{stroke-opacity:.6}
 .slot{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#fff4cf;opacity:.35;box-shadow:0 0 6px #fff4cf}
 .mlabel b{color:var(--sun);font-weight:normal;margin-left:4px}
-.mpanel.many .hang .tag{font-size:10.5px;padding:2px 6px;opacity:0;transition:opacity .2s}
-.mpanel.many .hang:hover .tag,.mpanel.many .hang:focus-visible .tag,.mpanel.many .hang.newest .tag{opacity:1}
+.mpanel.many .hang .tag{font-size:10.5px;padding:2px 6px;margin-top:2px}
+.mpanel.many .hang.bg .tag{font-size:9.5px;padding:1px 5px}
 .mpanel.many .hang.main .si{width:34px}.mpanel.many .hang.bg .si{width:26px}
 .mpanel.many .hang.main{margin-top:-17px}.mpanel.many .hang.bg{margin-top:-13px}
 .hang{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0 8px 6px;color:#fffaf0;cursor:pointer;animation:drift 5s ease-in-out infinite}
@@ -783,16 +783,16 @@ function drawSky(){
     const pos = new Map(list.map((d, k) => [d, {x: SHAPE[k][0], y: SHAPE[k][1]}]));
     if(last){  /* 스토리 별: 드림 별 곁에 흩어 두기 */
       const anchors = list.length ? list.map(d => pos.get(d)) : [{x: 55, y: 45}];
-      const taken = [...pos.values(), ...SHAPE.slice(list.length, n).map(([x, y]) => ({x, y}))];
+      const taken = [...pos.values(), ...[...pos.values()].map(p => ({x: p.x, y: p.y + 9})), ...SHAPE.slice(list.length, n).map(([x, y]) => ({x, y}))];
       waiting.forEach((d, k) => {
         const rnd = seedRand(keyOf(d)), a0 = anchors[k % anchors.length];
         let best = null, bestD = -1;
         for(let t = 0; t < 40; t++){
-          const ang = rnd() * Math.PI * 2, r = 9 + rnd() * 7;
+          const ang = rnd() * Math.PI * 2, r = 11 + rnd() * 8;
           const p = {x: Math.min(93, Math.max(8, a0.x + Math.cos(ang) * r)), y: Math.min(80, Math.max(20, a0.y + Math.sin(ang) * r * 1.3))};
           if(p.x < 32 && p.y > 50) continue;
           const dm = taken.reduce((m, q) => Math.min(m, Math.hypot((p.x - q.x) * 1.4, p.y - q.y)), 999);
-          if(dm > bestD){ bestD = dm; best = p; } if(dm > 12) break;
+          if(dm > bestD){ bestD = dm; best = p; } if(dm > 14) break;
         }
         pos.set(d, best); taken.push(best);
       });
