@@ -462,6 +462,8 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
   #home .btns{justify-content:center!important}
   #home .cover h1,#home h1{font-size:clamp(60px,8vw,88px)}
 }
+.bhead .blink{margin-left:auto;margin-right:8px;border:0;border-radius:999px;background:#ffffff1f;color:inherit;font:13px "Jua";min-height:36px;padding:0 14px;cursor:pointer}
+.bhead .blink:hover{background:var(--sun);color:var(--night)}
 </style>
 </head>
 <body>
@@ -678,7 +680,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 
 <dialog id="book" aria-label="드림북">
   <div class="bk">
-    <div class="bhead"><h3 id="bTitle"></h3><button class="x" id="bClose" aria-label="드림북 닫기">×</button></div>
+    <div class="bhead"><h3 id="bTitle"></h3><button class="blink" id="bLink" aria-label="이 드림북 바로가기 링크 복사">링크 복사</button><button class="x" id="bClose" aria-label="드림북 닫기">×</button></div>
     <div class="pages" id="pages" tabindex="0"></div>
     <div class="bnav"><button id="prev">이전</button><span id="pno"></span><button id="next">다음</button></div>
   </div>
@@ -945,12 +947,25 @@ function pagesOf(d){
 function pageIndex(){ return Math.round(pages.scrollLeft / (pages.clientWidth + 16)); }
 function upd(){ pno.textContent = `${pageIndex()+1} / ${pages.children.length}`; }
 function go(n){ const el = pages.children[Math.max(0, Math.min(pages.children.length-1, n))]; if(el) pages.scrollTo({left: el.offsetLeft - pages.offsetLeft, behavior:'smooth'}); }
-document.getElementById('vBook').onclick = () => {
-  view.close();
-  document.getElementById('bTitle').textContent = '드림북 · ' + cur.title;
-  pages.innerHTML = pagesOf(cur).join('');
-  book.showModal(); pages.scrollLeft = 0; upd(); pages.focus();
+/* 드림북 바로가기 링크: 사이트주소/#book-D001 (스토리 별은 #book-S001) */
+const SITE_URL = 'https://metatoriworld.github.io/Home/';
+const linkCode = d => (d.kind === 'bg' ? 'S' : 'D') + String(d.no).padStart(3,'0');
+const bookLink = d => (/github\.io$/.test(location.hostname) ? location.origin + location.pathname : SITE_URL) + '#book-' + linkCode(d);
+function openBookFor(d){
+  cur = d;
+  if(view.open) view.close();
+  document.getElementById('bTitle').textContent = '드림북 · ' + d.title;
+  pages.innerHTML = pagesOf(d).join('');
+  if(!book.open) book.showModal();
+  pages.scrollLeft = 0; upd(); pages.focus();
+}
+document.getElementById('vBook').onclick = () => openBookFor(cur);
+document.getElementById('bLink').onclick = async () => {
+  const url = bookLink(cur);
+  try{ await navigator.clipboard.writeText(url); say2('드림북 링크를 복사했어요'); }
+  catch(e){ prompt('이 링크를 복사해 주세요', url); }
 };
+book.addEventListener('close', () => { if(/^#book-/i.test(location.hash)) history.replaceState(null, '', '#gallery'); });
 pages.addEventListener('scroll', upd);
 document.getElementById('prev').onclick = () => go(pageIndex()-1);
 document.getElementById('next').onclick = () => go(pageIndex()+1);
@@ -1025,6 +1040,14 @@ strip.addEventListener('change', () => { relayout(); route(); });
 window.addEventListener('resize', () => { clearTimeout(swT); swT = setTimeout(relayout, 150); });
 function route(){
   let id = location.hash.slice(1);
+  const bm = id.match(/^book-([DS])(\d+)$/i);
+  if(bm){
+    const kind = bm[1].toUpperCase() === 'D' ? 'main' : 'bg', no = +bm[2];
+    let d = dreams.find(x => x.kind === kind && x.no === no);
+    if(d && isLit(d)) d = mainOf(d);
+    id = 'gallery';
+    if(d) setTimeout(() => openBookFor(d), 350);
+  }
   if(id === 'world'){ openIntro(); history.replaceState(null, '', '#home'); id = 'home'; }
   if(!order.includes(id)) id = 'home';
   const idx = order.indexOf(id);
