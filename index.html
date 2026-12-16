@@ -440,6 +440,28 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
   .mpanel.many .hang.main .si{width:48px}.mpanel.many .hang.bg .si{width:36px}
   .mpanel.many .hang.main{margin-top:-24px}.mpanel.many .hang.bg{margin-top:-18px}
 }
+
+/* 컴퓨터·태블릿: 메타토리 장이 아래로 휑하지 않게 가운데로 모으고 크게 */
+@media(min-width:761px){
+  #home.page.on{display:flex;flex-direction:column;justify-content:center}
+  #home .frame{width:100%;background:radial-gradient(120% 100% at 50% 50%,#0b10308c,#0b103033 70%,#0000);backdrop-filter:blur(1px)}
+}
+@media(min-width:1000px){
+  #home .frame{grid-template-columns:minmax(300px,440px) 1fr;padding:64px 64px 56px}
+  #home .cover h1,#home h1{font-size:clamp(54px,5vw,76px)}
+  #home .story{font-size:18.5px;line-height:2.05}
+  #home .tag{font-size:19px}
+}
+@media(min-width:761px) and (min-aspect-ratio:1/1){#home.page.on{min-height:calc(100vh - 120px)}}
+@media(min-width:761px) and (max-aspect-ratio:1/1){
+  #home.page.on{min-height:calc(100vh - 150px)}
+  #home .frame{display:block!important;text-align:center!important;padding:56px 48px 52px!important}
+  #home .frame>img{width:min(380px,48%)!important;margin:28px auto 30px!important}
+  #home .story{font-size:20px;line-height:2.1;margin:0 auto 26px!important;max-width:32em}
+  #home .me{margin:0 auto 28px!important;font-size:16px}
+  #home .btns{justify-content:center!important}
+  #home .cover h1,#home h1{font-size:clamp(60px,8vw,88px)}
+}
 </style>
 </head>
 <body>
