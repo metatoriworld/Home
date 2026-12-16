@@ -225,17 +225,15 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 @media(max-width:560px){.pg{padding:22px 20px;font-size:16px;min-height:60vh}.bhead h3{font-size:16px}}
 
 /* 인트로 */
-.intro{position:fixed;inset:0;z-index:60;background:radial-gradient(120% 90% at 50% 30%,#22307e,#0b1030 70%);color:#eef2ff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 26px calc(40px + env(safe-area-inset-bottom));text-align:center;cursor:pointer}
+.intro{position:fixed;inset:0;z-index:60;overflow-y:auto;background:radial-gradient(120% 90% at 50% 30%,#22307e,#0b1030 70%);color:#eef2ff;display:flex;flex-direction:column;align-items:center;justify-content:safe center;padding:64px 26px calc(40px + env(safe-area-inset-bottom));text-align:center}
 .intro[hidden]{display:none}
-.ichap{font-family:"Jua";color:var(--sun);letter-spacing:.06em;font-size:15px;position:absolute;top:calc(26px + env(safe-area-inset-top))}
-.itext{max-width:30em;font-size:clamp(19px,4.6vw,24px);line-height:2;margin:0;white-space:pre-line;min-height:8em;display:flex;align-items:center;justify-content:center}
-.itext.show{animation:ifade 1.1s ease both}
-.itext .hl{font-family:"Jua";color:var(--sun);font-size:1.2em}
-@keyframes ifade{from{opacity:0;transform:translateY(10px)}}
-.idots{display:flex;gap:7px;margin:26px 0 22px}
-.idots i{width:7px;height:7px;border-radius:50%;background:#ffffff40}.idots i.on{background:var(--sun)}
-.ibtns{display:flex;gap:12px;align-items:center}
-.iskip{background:none;border:0;color:#9fb0ee;min-height:48px;padding:0 16px;font-size:15px}
+.ichap{font-family:"Jua";color:var(--sun);letter-spacing:.06em;font-size:15px;margin-bottom:22px}
+.itext{max-width:30em;font-size:clamp(16px,4.2vw,20px);line-height:1.9;margin:0 0 28px}
+.itext p{margin:0 0 14px;opacity:0;animation:ifade 1s ease forwards}
+.itext p:nth-child(2){animation-delay:.5s}.itext p:nth-child(3){animation-delay:1s}.itext p:nth-child(4){animation-delay:1.5s}.itext p:nth-child(5){animation-delay:2s}
+.itext .hl{font-family:"Jua";color:var(--sun);font-size:1.3em;margin-top:6px}
+@keyframes ifade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#iStart{flex:none;opacity:0;animation:ifade 1s ease 2.4s forwards}
 
 /* 첫 번째 이야기 */
 .story{max-width:30em;margin:0 auto 22px;font-size:17px;line-height:2}
@@ -334,12 +332,14 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 <!-- 인트로: 세계관 -->
 <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="프롤로그 · 보이지 않는 꿈" hidden>
   <div class="ichap">프롤로그 · 보이지 않는 꿈</div>
-  <p class="itext" id="itext" aria-live="polite"></p>
-  <div class="idots" id="idots" aria-hidden="true"></div>
-  <div class="ibtns">
-    <button class="iskip" id="iSkip">건너뛰기</button>
-    <button class="btn y" id="iNext">다음</button>
+  <div class="itext" id="itext">
+    <p>사람은 누구나 마음속에 꿈을 품고 살아갑니다.</p>
+    <p>하지만 시간이 흐르면서<br>우리는 많은 꿈을 잊고 살아갑니다.</p>
+    <p>그렇다면 우리가 잊어버린 꿈들은<br>어디로 가는 걸까요?</p>
+    <p>밤하늘 너머에는 아주 특별한 세계가 있습니다.<br>그곳에 도착한 꿈은 하나의 별이 되고,<br>우리는 그 별에서 전해오는 이야기를 드림북에 담습니다.</p>
+    <p class="hl">그곳의 이름은 메타토리 월드.</p>
   </div>
+  <button class="btn y" id="iStart">이야기 시작</button>
 </div>
 
 <main>
@@ -816,39 +816,14 @@ mainEl.addEventListener('touchend', e => {
 
 
 /* 인트로: 세계관 */
-const SCENES = [
-  '사람은 누구나\n마음속에 꿈을 품고 살아갑니다.',
-  '어린 시절 밤하늘을 올려다보며 상상했던 꿈,\n사랑하는 사람과 함께하고 싶었던 순간,\n언젠가는 꼭 이루고 싶었던 소망.',
-  '하지만 시간이 흐르면서\n우리는 많은 꿈을 잊고 살아갑니다.',
-  '그렇다면 우리가 잊어버린 꿈들은\n어디로 가는 걸까요?',
-  '우리가 볼 수 없는 먼 곳, 밤하늘 너머에는\n아주 특별한 세계가 있습니다.',
-  '그곳에 꿈이 도착하면,\n그 꿈을 품었던 마음은 작은 메타토리로 태어나고\n메타토리가 살아가는 작은 세상은\n밤하늘을 수놓는 하나의 별이 됩니다.',
-  '우리는 그 별에서 전해오는 이야기를\n한 권의 드림북에 담습니다.',
-  '<span class="hl">그곳의 이름은 메타토리 월드.</span>\n이제부터 우리가 미처 보지 못했던\n꿈의 이야기가 시작됩니다.'
-];
-const intro = document.getElementById('intro'), itext = document.getElementById('itext'), idots = document.getElementById('idots'), iNext = document.getElementById('iNext');
-let sc = 0, iT = null;
-idots.innerHTML = SCENES.map(() => '<i></i>').join('');
-function showScene(n){
-  sc = n; clearTimeout(iT);
-  itext.classList.remove('show'); void itext.offsetWidth;
-  itext.innerHTML = SCENES[n]; itext.classList.add('show');
-  idots.querySelectorAll('i').forEach((d,i) => d.classList.toggle('on', i === n));
-  const lastOne = n === SCENES.length - 1;
-  iNext.textContent = lastOne ? '이야기 시작' : '다음';
-  if(!lastOne) iT = setTimeout(() => showScene(n + 1), 4200);
-}
-function openIntro(){ intro.hidden = false; document.body.style.overflow = 'hidden'; showScene(0); iNext.focus(); }
+const intro = document.getElementById('intro');
+function openIntro(){ intro.hidden = false; document.body.style.overflow = 'hidden'; }
 function closeIntro(){
-  clearTimeout(iT); intro.hidden = true; document.body.style.overflow = '';
+  intro.hidden = true; document.body.style.overflow = '';
   try{ sessionStorage.setItem('mtIntro', '1'); }catch(e){}
   if(location.hash !== '#home'){ location.hash = 'home'; }
 }
-intro.addEventListener('click', e => {
-  if(e.target.closest('#iSkip')) return closeIntro();
-  if(sc === SCENES.length - 1){ if(e.target.closest('#iNext')) closeIntro(); return; }
-  showScene(sc + 1);
-});
+document.getElementById('iStart').addEventListener('click', closeIntro);
 intro.addEventListener('keydown', e => { if(e.key === 'Escape') closeIntro(); });
 let seen = false; try{ seen = sessionStorage.getItem('mtIntro') === '1'; }catch(e){}
 if(!seen && (!location.hash || location.hash === '#home')) openIntro();
