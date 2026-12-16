@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>메타토리 월드</title>
-<meta name="claude:search" content="메타토리 월드 공식 홈페이지 시안입니다. 세계관 프롤로그가 인트로로 한 장면씩 흐르고, 들어가면 동화책처럼 메타토리 소개, 두 가지 별(이야기를 들어 준 사람이 있는 메인 별과 아직 이야기를 기다리는 배경 별) 이야기, 밤하늘 갤러리가 이어집니다. 배경 별의 토리는 검은 그림자로 숨어 있고, 꿈 남기기와 별 데려가기 신청서가 있습니다. 파란 곰 캐릭터와 노란 별빛의 밤하늘 사이트입니다.">
+<meta name="claude:search" content="메타토리 월드 공식 홈페이지 시안입니다. 세계관 프롤로그가 인트로로 한 장면씩 흐르고, 들어가면 동화책처럼 메타토리 소개, 두 가지 별(이야기를 들어 준 사람이 있는 드림 별과 아직 이야기를 기다리는 스토리 별) 이야기, 밤하늘 갤러리가 이어집니다. 스토리 별의 토리는 검은 그림자로 숨어 있고, 꿈 남기기와 별 데려가기 신청서가 있습니다. 파란 곰 캐릭터와 노란 별빛의 밤하늘 사이트입니다.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
@@ -373,12 +373,12 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
   <div class="kinds">
     <div class="kind main">
       <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26" fill="#ffc93c33"/><path d="M30 8l5.5 15.5L51 30l-15.5 5.5L30 52l-5.5-16.5L9 30l15.5-6.5z" fill="#ffc93c"/></svg>
-      <h3>메인 별</h3>
+      <h3>드림 별</h3>
       <p>누군가 들려준 꿈이에요. 메타토리가 그 이야기를 들어 주면, 꿈은 들려준 사람의 이름을 달고 또렷하게 빛나요. 꿈을 들려준 사람은 그 꿈의 드림북을 받아요.</p>
     </div>
     <div class="kind bg">
       <svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 18l3.4 8.6L42 30l-8.6 3.4L30 42l-3.4-8.6L18 30l8.6-3.4z" fill="#c9d3f5" opacity=".55"/></svg>
-      <h3>배경 별</h3>
+      <h3>스토리 별</h3>
       <p>아직 아무도 이야기를 들어 주지 못한 별이에요. 희미하게 깜빡이며, 자신의 이야기를 들어 줄 누군가를 기다려요. 이야기는 누구나 읽을 수 있지만, 그 꿈의 마음은 아직 토리로 태어나지 못하고 검은 그림자로 남아 있어요.</p>
       <img class="shadow" src="tori-shadow.webp" alt="모습을 드러내지 않은 토리의 검은 그림자">
     </div>
@@ -391,9 +391,9 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
   </div>
   <h3 class="h3">별에 불을 켜는 사람</h3>
   <div class="prose">
-    <p>배경 별은 아직 그 순간을 맞지 못한 별이에요.</p>
+    <p>스토리 별은 아직 그 순간을 맞지 못한 별이에요.</p>
     <p>누군가 그 이야기를 들어 주면, 꿈속에 잠들어 있던 마음이<br>새로운 토리로 태어나 그림자 속에서 처음 모습을 드러내요.</p>
-    <p>별은 다시 반짝이기 시작하고,<br>이야기를 들어 준 사람의 이름을 단 메인 별이 됩니다.</p>
+    <p>별은 다시 반짝이기 시작하고,<br>이야기를 들어 준 사람의 이름을 단 드림 별이 됩니다.</p>
     <p class="end">어쩌면 오늘 밤, 당신을 기다리는 별이 있을지도 몰라요.</p>
   </div>
   <div class="btns"><a class="btn b" href="#gallery">밤하늘 보러 가기</a></div>
@@ -403,12 +403,12 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 <section class="page night" id="gallery">
   <div class="chap">세 번째 이야기</div>
   <h2>꿈의 밤하늘</h2>
-  <p class="sub">또렷하게 빛나는 별은 이야기를 들어 준 사람이 있는 메인 별, 희미하게 깜빡이는 별은 아직 아무도 이야기를 들어 주지 못한 배경 별이에요. 별을 눌러 보세요.</p>
+  <p class="sub">또렷하게 빛나는 별은 이야기를 들어 준 사람이 있는 드림 별, 희미하게 깜빡이는 별은 아직 아무도 이야기를 들어 주지 못한 스토리 별이에요. 별을 눌러 보세요.</p>
   <div class="sky" id="sky"></div>
-  <div class="legend"><span><i class="lm"></i>메인 별</span><span><i class="lb"></i>배경 별 · 들어 줄 사람을 기다려요</span></div>
+  <div class="legend"><span><i class="lm"></i>드림 별</span><span><i class="lb"></i>스토리 별 · 들어 줄 사람을 기다려요</span></div>
   <div class="tools">
     <div class="seg" id="kindSeg" role="group" aria-label="별 종류">
-      <button data-k="all" aria-pressed="true">전체</button><button data-k="main" aria-pressed="false">메인 별</button><button data-k="bg" aria-pressed="false">배경 별</button>
+      <button data-k="all" aria-pressed="true">전체</button><button data-k="main" aria-pressed="false">드림 별</button><button data-k="bg" aria-pressed="false">스토리 별</button>
     </div>
     <input id="q" type="search" placeholder="꿈 제목이나 마음으로 찾기" aria-label="꿈 찾기">
     <span class="count" id="count"></span>
@@ -422,7 +422,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
   <figure><img src="tori-wave.webp" alt=""></figure>
   <div class="chap">네 번째 이야기</div>
   <h2>별에게 닿는 두 가지 길</h2>
-  <p class="lead">당신의 꿈을 들려주면 밤하늘에 새로운 메인 별이 생겨요. 마음에 닿은 배경 별이 있다면, 그 이야기를 들어 주고 별에 다시 불을 켜 줄 수도 있어요.</p>
+  <p class="lead">당신의 꿈을 들려주면 밤하늘에 새로운 드림 별이 생겨요. 마음에 닿은 스토리 별이 있다면, 그 이야기를 들어 주고 별에 다시 불을 켜 줄 수도 있어요.</p>
   <div class="seg big2" id="joinSeg" role="group" aria-label="신청 종류">
     <button data-f="dream" aria-pressed="true">꿈 남기기</button><button data-f="adopt" aria-pressed="false">별 데려가기</button>
   </div>
@@ -431,7 +431,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
   <ol class="steps">
     <li><b>1</b><span>꿈 이야기를 자유롭게 적고, 끌리는 색 세 가지를 골라요</span></li>
     <li><b>2</b><span>메타토리가 그 꿈을 일곱 장면의 이야기로 그리고, 꿈의 마음은 새로운 토리로 태어나요</span></li>
-    <li><b>3</b><span>꿈은 별 번호를 받고, 당신의 이름을 단 메인 별이 돼요</span></li>
+    <li><b>3</b><span>꿈은 별 번호를 받고, 당신의 이름을 단 드림 별이 돼요</span></li>
     <li><b>4</b><span>꿈을 들려준 분께 드림북을 드려요</span></li>
   </ol>
   <form class="dform" id="dform" novalidate>
@@ -459,7 +459,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 
   <div class="fpanel" id="pAdopt" hidden>
   <ol class="steps">
-    <li><b>1</b><span>밤하늘에서 마음에 닿은 배경 별을 골라요</span></li>
+    <li><b>1</b><span>밤하늘에서 마음에 닿은 스토리 별을 골라요</span></li>
     <li><b>2</b><span>별 데려가기 신청서를 남겨요</span></li>
     <li><b>3</b><span>메타토리 월드가 확인하고 적어 주신 곳으로 연락드려요</span></li>
     <li><b>4</b><span>별에 이름이 새겨지고, 꿈의 마음이 새로운 토리로 태어나 처음 모습을 드러내요</span></li>
@@ -543,7 +543,7 @@ const notices = [
   ['12.15', '메타토리 월드 홈페이지가 문을 열었어요.'],
   ['12.15', '첫 번째 꿈 이야기 〈불이 꺼지지 않는 간이역〉을 공개합니다.'],
   ['12.16', '꿈 신청 폼을 준비하고 있어요. 조금만 기다려 주세요.'],
-  ['12.16', '밤하늘이 열렸어요. 아직 아무도 들어 주지 못한 배경 별의 이야기를 읽어 보세요.']
+  ['12.16', '밤하늘이 열렸어요. 아직 아무도 들어 주지 못한 스토리 별의 이야기를 읽어 보세요.']
 ];
 
 const dreams = [
@@ -597,8 +597,8 @@ const dreams = [
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num = n => 'No.' + String(n).padStart(3,'0');
-/* 별 번호: 메인 별과 배경 별은 번호를 따로 매겨요 (메인 M.001 · 배경 B.001) */
-const code = d => (d.kind === 'bg' ? 'B.' : 'M.') + String(d.no).padStart(3,'0');
+/* 별 번호: 드림 별과 스토리 별은 번호를 따로 매겨요 (드림 별 D.001 · 스토리 별 S.001) */
+const code = d => (d.kind === 'bg' ? 'S.' : 'D.') + String(d.no).padStart(3,'0');
 const keyOf = d => d.kind + '-' + d.no;
 const byKey = k => dreams.find(d => keyOf(d) === k);
 const order2 = (a,b) => (a.kind === b.kind ? a.no - b.no : a.kind === 'main' ? -1 : 1);
@@ -608,11 +608,11 @@ const order2 = (a,b) => (a.kind === b.kind ? a.no - b.no : a.kind === 'main' ? -
 const st = document.getElementById('stars');
 st.innerHTML = Array.from({length:90},(_,i)=>`<b class="${i%9?'':'g'}" style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${(Math.random()*4).toFixed(2)}s"></b>`).join('');
 
-/* 별 그림: 메인 별은 주인의 토리, 배경 별은 그림자 */
+/* 별 그림: 드림 별은 주인의 토리, 스토리 별은 그림자 */
 const SHADOW = 'tori-shadow.webp';
-/* 배경 별이 이야기를 들어 줄 사람을 만나면:
-   dreams에 {no:다음 메인 번호, kind:'main', story:배경 별 번호, owner:'이름'} 한 줄만 더하면 돼요.
-   배경 별은 지우지 않고 그대로 두면, "M.00x가 되었어요"로 남아요. */
+/* 스토리 별이 이야기를 들어 줄 사람을 만나면:
+   dreams에 {no:다음 메인 번호, kind:'main', story:스토리 별 번호, owner:'이름'} 한 줄만 더하면 돼요.
+   스토리 별은 지우지 않고 그대로 두면, "드림 별 D.00x가 되었어요"로 남아요. */
 dreams.filter(d => d.kind === 'main' && d.story).forEach(m => {
   const b = dreams.find(x => x.kind === 'bg' && x.no === m.story); if(!b) return;
   for(const k in b) if(!(k in m)) m[k] = b[k];
@@ -633,7 +633,7 @@ function drawSky(){
   const stars = dreams.filter(d => !isLit(d)).sort(order2).map(d => {
     const x = d.kind === 'bg' ? 8 + (d.no * 37 + 19) % 84 : 14 + (d.no * 29) % 72, y = d.kind === 'bg' ? 12 + (d.no * 53 + 31) % 76 : 20 + (d.no * 41) % 60;
     const label = isBg(d) ? code(d) : `${code(d)} · ${esc(d.owner || '')}`;
-    return `<button class="st ${isBg(d)?'bg':'main'} card-open" data-key="${keyOf(d)}" style="left:${x}%;top:${y}%" aria-label="${code(d)} ${esc(d.title)} · ${isBg(d)?'이야기를 기다리는 배경 별':'메인 별'}"><svg viewBox="0 0 24 24"><path d="${STAR}" fill="${isBg(d)?'#c9d3f5':'#ffc93c'}"/></svg><span>${label}</span></button>`;
+    return `<button class="st ${isBg(d)?'bg':'main'} card-open" data-key="${keyOf(d)}" style="left:${x}%;top:${y}%" aria-label="${code(d)} ${esc(d.title)} · ${isBg(d)?'이야기를 기다리는 스토리 별':'드림 별'}"><svg viewBox="0 0 24 24"><path d="${STAR}" fill="${isBg(d)?'#c9d3f5':'#ffc93c'}"/></svg><span>${label}</span></button>`;
   }).join('');
   sky.innerHTML = dots + stars;
 }
@@ -645,7 +645,7 @@ let kindF = 'all';
 const card = d => `
     <button class="card card-open" data-key="${keyOf(d)}">
       ${art(d,'simg')}
-      <div class="m"><span class="chip ${isBg(d)?'bg':'main'}">${isBg(d)?'배경 별 · 이야기를 기다려요':isLit(d)?'메인 별 ' + code(mainOf(d)) + '이 되었어요':'메인 별 · ' + esc(d.owner||'')}</span><div class="no"><i></i>${code(d)}</div><h3>${esc(d.title)}</h3><p>${esc(d.mind)} 마음으로 남은 꿈</p></div>
+      <div class="m"><span class="chip ${isBg(d)?'bg':'main'}">${isBg(d)?'스토리 별 · 이야기를 기다려요':isLit(d)?'드림 별 ' + code(mainOf(d)) + '이 되었어요':'드림 별 · ' + esc(d.owner||'')}</span><div class="no"><i></i>${code(d)}</div><h3>${esc(d.title)}</h3><p>${esc(d.mind)} 마음으로 남은 꿈</p></div>
     </button>`;
 function render(){
   const t = q.value.trim();
@@ -668,7 +668,7 @@ document.addEventListener('click', e => {
   const c = e.target.closest('.card-open'); if(!c) return;
   cur = byKey(c.dataset.key); if(isLit(cur)) cur = mainOf(cur);
   document.getElementById('viewArt').innerHTML = isBg(cur) ? art(cur,'simg') : `<img src="${esc(cur.img)}" alt="${esc(cur.tori.name)}">`;
-  document.getElementById('vNo').innerHTML = '<i></i>' + code(cur) + (isBg(cur) ? ' · 이야기를 기다리는 배경 별' : ' · ' + esc(cur.owner||'') + '의 메인 별' + (cur.story ? ` · 배경 별 B.${String(cur.story).padStart(3,'0')}에서 왔어요` : ''));
+  document.getElementById('vNo').innerHTML = '<i></i>' + code(cur) + (isBg(cur) ? ' · 이야기를 기다리는 스토리 별' : ' · ' + esc(cur.owner||'') + '의 드림 별' + (cur.story ? ` · 스토리 별 S.${String(cur.story).padStart(3,'0')}에서 왔어요` : ''));
   document.getElementById('vTitle').textContent = cur.title;
   document.getElementById('vLine').textContent = cur.line;
   document.getElementById('vTags').innerHTML = [...cur.tags, isBg(cur) ? '토리는 아직 그림자' : cur.mind + ' 마음'].map(x=>`<span>${esc(x)}</span>`).join('');
@@ -682,7 +682,7 @@ const book = document.getElementById('book'), pages = document.getElementById('p
 function pagesOf(d){
   const bg = isBg(d), p = [];
   const cov = bg ? `<div class="sbox"><img src="${SHADOW}" alt=""></div>` : `<img class="pimg" src="${esc(d.img)}" alt="">`;
-  p.push(`<div class="pg cover">${cov}<div class="k">${bg?'배경 별':'메인 별'} ${code(d)}</div><h4>${esc(d.title)}</h4><p>METATORI WORLD DREAM BOOK</p></div>`);
+  p.push(`<div class="pg cover">${cov}<div class="k">${bg?'스토리 별':'드림 별'} ${code(d)}</div><h4>${esc(d.title)}</h4><p>METATORI WORLD DREAM BOOK</p></div>`);
   p.push(`<div class="pg center"><div class="k">${bg?'별이 들려주는 꿈':d.story?'당신이 들어 준 꿈':'당신이 들려준 꿈'}</div><p class="big">“${esc(d.line)}”</p></div>`);
   d.eps.forEach((e,i) => p.push(`<div class="pg"><div class="k">${i+1}화</div><h4>${esc(e[0])}</h4><p>${esc(e[1])}</p></div>`));
   p.push(`<div class="pg center"><p class="big">${esc(d.quote)}</p><p style="margin-top:28px">이 꿈은 ${esc(d.mind)} 마음으로 남았습니다.</p></div>`);
@@ -694,15 +694,15 @@ function pagesOf(d){
     <div class="lyrics">${esc(d.ost.lyrics)}</div></div>`);
   if(bg){
     p.push(`<div class="pg center"><div class="k">아직 태어나지 않은 토리</div><div class="sbox"><img src="${SHADOW}" alt="아직 모습을 드러내지 않은 토리의 그림자"></div><h4>아직 그림자 속에 있어요</h4><p>이 꿈의 마음은\n아직 그림자 속에 잠들어 있어요.\n누군가 이 이야기를 들어 주는 날,\n그 마음이 새로운 토리로 태어납니다.</p></div>`);
-    p.push(`<div class="pg cover"><h4>이 별에 불을 켜 주세요</h4><p>배경 별 ${code(d)}은 아직 아무도 이야기를 들어 주지 못한 별이에요.\n이 이야기를 들어 주면, 꿈에 잠들어 있던 마음이 새로운 토리로 태어나고\n별은 다시 반짝이며 당신의 이름을 단 메인 별이 됩니다.</p><p style="margin-top:22px"><a class="btn y" href="#join" data-adopt="${keyOf(d)}">이 별 데려가기 신청</a></p></div>`);
+    p.push(`<div class="pg cover"><h4>이 별에 불을 켜 주세요</h4><p>스토리 별 ${code(d)}은 아직 아무도 이야기를 들어 주지 못한 별이에요.\n이 이야기를 들어 주면, 꿈에 잠들어 있던 마음이 새로운 토리로 태어나고\n별은 다시 반짝이며 당신의 이름을 단 드림 별이 됩니다.</p><p style="margin-top:22px"><a class="btn y" href="#join" data-adopt="${keyOf(d)}">이 별 데려가기 신청</a></p></div>`);
     return p;
   }
   p.push(`<div class="pg center"><div class="k">이 꿈의 마음에서 태어난 토리</div><img class="pimg" src="${esc(d.img)}" alt="${esc(d.tori.name)}"><h4>${esc(d.tori.name)}</h4><p>${esc(d.tori.desc)}</p><p style="margin-top:14px;color:#8a7fb0;font-size:15px">${d.story?'이 이야기를 들어 준 순간':'꿈을 들려준 순간'}, 이 꿈에 담긴 ${esc(d.mind)} 마음이 새로운 토리로 태어났어요.</p></div>`);
   p.push(`<div class="pg center"><div class="k">토리 프로필</div><h4>${esc(d.tori.name)}</h4><dl class="prof">
-    <dt>별 번호</dt><dd>메인 별 ${code(d)}${d.story ? ` (배경 별 B.${String(d.story).padStart(3,'0')}에서)` : ''}</dd><dt>별의 주인</dt><dd>${esc(d.owner||'')}</dd><dt>남은 마음</dt><dd>${esc(d.mind)} 마음</dd>
+    <dt>별 번호</dt><dd>드림 별 ${code(d)}${d.story ? ` (스토리 별 S.${String(d.story).padStart(3,'0')}에서)` : ''}</dd><dt>별의 주인</dt><dd>${esc(d.owner||'')}</dd><dt>남은 마음</dt><dd>${esc(d.mind)} 마음</dd>
     <dt>모습</dt><dd>${esc(d.tori.color)}</dd><dt>안대 그림</dt><dd>${esc(d.tori.mark)}</dd><dt>함께하는 것</dt><dd>${esc(d.tori.item)}</dd>
     <dt>꿈의 풍경</dt><dd>${esc(d.tags.join(' · '))}</dd></dl></div>`);
-  p.push(`<div class="pg center"><div class="k">메타토리 월드</div><p>사람들이 잊어버린 꿈은 밤하늘 너머 아주 특별한 세계에 닿습니다.\n그 꿈을 품었던 마음은 작은 토리로 태어나고,\n토리가 사는 작은 세상은 밤하늘의 별 하나가 됩니다.\n\n${d.story ? `당신이 들어 준 이야기는\n배경 별 B.${String(d.story).padStart(3,'0')}에서 메인 별 ${code(d)}이 되었습니다.` : `당신의 꿈은 메인 별 ${code(d)}이 되었습니다.`}</p></div>`);
+  p.push(`<div class="pg center"><div class="k">메타토리 월드</div><p>사람들이 잊어버린 꿈은 밤하늘 너머 아주 특별한 세계에 닿습니다.\n그 꿈을 품었던 마음은 작은 토리로 태어나고,\n토리가 사는 작은 세상은 밤하늘의 별 하나가 됩니다.\n\n${d.story ? `당신이 들어 준 이야기는\n스토리 별 S.${String(d.story).padStart(3,'0')}에서 드림 별 ${code(d)}이 되었습니다.` : `당신의 꿈은 드림 별 ${code(d)}이 되었습니다.`}</p></div>`);
   p.push(`<div class="pg cover"><h4>고맙습니다</h4><p>${d.story ? '이 별의 이야기를 들어 주셔서 고맙습니다.\n희미하던 별이, 당신 덕분에 다시 반짝입니다.' : '당신의 꿈을 들려주셔서 고맙습니다.\n이 꿈은 사라지지 않고, 별이 되어 반짝일 거예요.'}\n\n당신의 다음 꿈 이야기도 기대됩니다.</p></div>`);
   return p;
 }
@@ -871,7 +871,7 @@ function showForm(f){
 }
 joinSeg.addEventListener('click', e => { const b = e.target.closest('button'); if(b) showForm(b.dataset.f); });
 const aStar = document.getElementById('aStar');
-aStar.innerHTML = '<option value="">밤하늘의 배경 별 중에서 골라 주세요</option>' +
+aStar.innerHTML = '<option value="">밤하늘의 스토리 별 중에서 골라 주세요</option>' +
   dreams.filter(isBg).sort(order2).map(d => `<option value="${keyOf(d)}">${code(d)} · ${esc(d.title)}</option>`).join('');
 function openAdopt(no){ showForm('adopt'); aStar.value = String(no); location.hash = 'join'; }
 
