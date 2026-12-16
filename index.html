@@ -303,12 +303,17 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 
 /* 오른쪽 아래 바로가기 */
 .fab{position:fixed;right:18px;bottom:22px;z-index:40;display:flex;flex-direction:column;gap:10px}
-.fab a{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:#fffaf0;color:var(--night);box-shadow:0 6px 18px #0006}
-.fab a:first-child{background:linear-gradient(45deg,#f9a03f,#e1306c 55%,#833ab4);color:#fff}
+.fab a,.fab button{border:0;padding:0;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:#fffaf0;color:var(--night);box-shadow:0 6px 18px #0006}
+.fab #fabMusic{background:#10163c;color:#9aa6d8;box-shadow:0 6px 18px #0006,inset 0 0 0 1.5px #ffffff33}
+.fab #fabMusic[aria-pressed=true]{background:var(--sun);color:var(--night)}
+.fab #fabMusic[aria-pressed=true] .off{display:none}
+.fab #fabMusic[aria-pressed=true] svg{animation:bob 1.6s ease-in-out infinite!important}
+@keyframes bob{50%{transform:translateY(-2px) rotate(-6deg)}}
+.fab #fabInsta{background:linear-gradient(45deg,#f9a03f,#e1306c 55%,#833ab4);color:#fff}
 .fab svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);z-index:70;margin:0;background:#10163c;color:#fff;font:14px "Gowun Dodum";padding:10px 18px;border-radius:999px;box-shadow:0 8px 24px #0007;opacity:0;pointer-events:none;transition:opacity .3s}
 .toast.on{opacity:1}
-@media(max-width:760px){.fab{right:14px;bottom:calc(96px + env(safe-area-inset-bottom))}.fab a{width:44px;height:44px}.fab svg{width:21px;height:21px}.toast{bottom:calc(160px + env(safe-area-inset-bottom))}}
+@media(max-width:760px){.fab{right:14px;bottom:calc(96px + env(safe-area-inset-bottom))}.fab a,.fab button{width:44px;height:44px}.fab svg{width:21px;height:21px}.toast{bottom:calc(160px + env(safe-area-inset-bottom))}}
 
 /* 장마다 움직이는 그림 스킨 */
 .page.skin{color:#eef2ff;background-color:#0b1030;background-repeat:no-repeat;background-position:center bottom;background-size:cover;
@@ -522,7 +527,9 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 <footer>METATORI WORLD · 꿈은 이야기가 되고, 이야기는 별이 됩니다.</footer>
 
 <!-- 오른쪽 아래 바로가기 -->
+<audio id="bgm" src="bgm.mp3" loop preload="none"></audio>
 <div class="fab" aria-label="바로가기">
+  <button id="fabMusic" aria-label="배경음악 켜기" aria-pressed="false" title="배경음악 · 별이 되는 꿈"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="off" d="M3 3l18 18"/></svg></button>
   <a id="fabInsta" href="#" aria-label="메타토리 월드 인스타그램" title="인스타그램"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
   <a id="fabComm" href="#" aria-label="메타토리 월드 커뮤니티" title="커뮤니티"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></a>
 </div>
@@ -757,7 +764,7 @@ pages.addEventListener('click', async e => {
     const pl = btn.closest('.player'), src = pl.dataset.src;
     if(!src){ pl.querySelector('.ptime').textContent = '노래가 아직 준비 중이에요'; return; }
     if(curPlayer !== pl){ audio.src = src; curPlayer = pl; }
-    try{ if(audio.paused){ await audio.play(); setIcon(pl, true); } else { audio.pause(); setIcon(pl, false); } }
+    try{ if(audio.paused){ document.getElementById('bgm').pause(); await audio.play(); setIcon(pl, true); } else { audio.pause(); setIcon(pl, false); } }
     catch(err){ pl.querySelector('.ptime').textContent = '재생할 수 없어요'; }
     return;
   }
@@ -772,7 +779,7 @@ audio.addEventListener('timeupdate', () => {
   curPlayer.querySelector('.ptime').textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration);
 });
 audio.addEventListener('ended', () => curPlayer && setIcon(curPlayer, false));
-book.addEventListener('close', () => { audio.pause(); if(curPlayer) setIcon(curPlayer, false); curPlayer = null; });
+book.addEventListener('close', () => { audio.pause(); if(curPlayer) setIcon(curPlayer, false); curPlayer = null; if(typeof bgmWant !== 'undefined' && bgmWant) bgm.play().catch(()=>{}); });
 
 /* 소식 */
 const noticeRow = n => `<li><time>${esc(n[0])}</time><span>${esc(n[1])}</span></li>`;
@@ -876,7 +883,20 @@ function closeIntro(){
   try{ sessionStorage.setItem('mtIntro', '1'); }catch(e){}
   if(location.hash !== '#home'){ location.hash = 'home'; }
 }
-document.getElementById('iStart').addEventListener('click', closeIntro);
+document.getElementById('iStart').addEventListener('click', () => { closeIntro(); bgmOn(); });
+
+/* 배경음악 · 별이 되는 꿈: 이야기 시작을 누르면 흘러나오고, 오른쪽 아래 음표로 켜고 꺼요 */
+const bgm = document.getElementById('bgm'), fabMusic = document.getElementById('fabMusic');
+let bgmWant = false, fadeT = null;
+function bgmIcon(){ fabMusic.setAttribute('aria-pressed', bgmWant); fabMusic.setAttribute('aria-label', bgmWant ? '배경음악 끄기' : '배경음악 켜기'); }
+function bgmOn(){
+  bgmWant = true; bgmIcon(); bgm.volume = 0; clearInterval(fadeT);
+  bgm.play().then(() => { fadeT = setInterval(() => { bgm.volume = Math.min(.55, bgm.volume + .03); if(bgm.volume >= .55) clearInterval(fadeT); }, 120); })
+    .catch(() => { bgmWant = false; bgmIcon(); });
+}
+function bgmOff(){ bgmWant = false; bgmIcon(); clearInterval(fadeT); bgm.pause(); }
+fabMusic.addEventListener('click', () => bgmWant ? bgmOff() : bgmOn());
+document.addEventListener('visibilitychange', () => { if(document.hidden) bgm.pause(); else if(bgmWant && !(typeof audio !== 'undefined' && !audio.paused)) bgm.play().catch(()=>{}); });
 intro.addEventListener('keydown', e => { if(e.key === 'Escape') closeIntro(); });
 let seen = false; try{ seen = sessionStorage.getItem('mtIntro') === '1'; }catch(e){}
 if(!location.hash) openIntro();  /* 주소로 처음 들어오면 언제나 프롤로그부터 */
