@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>메타토리 월드</title>
-<meta name="claude:search" content="메타토리 월드 공식 홈페이지 시안으로, 사이트 전체가 한 권의 동화책처럼 표지와 차례, 종이 페이지로 이루어져 있고, 갤러리에는 꿈에서 태어난 곰 캐릭터 그림이 걸려 있습니다. 사람들의 꿈 이야기를 별 번호 순서로 모은 갤러리를 넘겨 보고, 그림을 누르면 그 꿈의 드림북을 한 장씩 펼쳐 볼 수 있습니다. 밤하늘 위에 펼쳐진 그림책, 파란 곰 캐릭터, 노란 별빛으로 꾸민 아카이브 사이트입니다.">
+<meta name="claude:search" content="메타토리 월드 공식 홈페이지 시안입니다. 세계관 프롤로그가 인트로로 한 장면씩 흐르고, 들어가면 동화책처럼 메타토리 소개, 두 가지 별(이야기를 들어 준 사람이 있는 메인 별과 아직 이야기를 기다리는 배경 별) 이야기, 밤하늘 갤러리가 이어집니다. 배경 별의 토리는 검은 그림자로 숨어 있고, 꿈 남기기와 별 데려가기 신청서가 있습니다. 파란 곰 캐릭터와 노란 별빛의 밤하늘 사이트입니다.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
@@ -19,7 +19,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;min-height:100vh;background:radial-gradient(120% 80% at 50% 0,var(--night2),var(--night) 65%) fixed;color:var(--ink);font:17px/1.75 "Gowun Batang",serif;overflow-x:clip}
+body{margin:0;min-height:100vh;background:radial-gradient(120% 80% at 50% 0,var(--night2),var(--night) 65%) fixed;color:var(--ink);font:17px/1.75 "Gowun Batang",serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
 h1,h2,h3,h4,.brand,button,.btn,.hand{font-family:"Jua","Gowun Dodum",sans-serif;font-weight:400}
 a{color:inherit}
 button{cursor:pointer;font-size:16px}
@@ -224,6 +224,87 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 .bnav button{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:#ffffff22;color:#fff}
 @media(max-width:560px){.pg{padding:22px 20px;font-size:16px;min-height:60vh}.bhead h3{font-size:16px}}
 
+/* 인트로 */
+.intro{position:fixed;inset:0;z-index:60;background:radial-gradient(120% 90% at 50% 30%,#22307e,#0b1030 70%);color:#eef2ff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 26px calc(40px + env(safe-area-inset-bottom));text-align:center;cursor:pointer}
+.intro[hidden]{display:none}
+.ichap{font-family:"Jua";color:var(--sun);letter-spacing:.06em;font-size:15px;position:absolute;top:calc(26px + env(safe-area-inset-top))}
+.itext{max-width:30em;font-size:clamp(19px,4.6vw,24px);line-height:2;margin:0;white-space:pre-line;min-height:8em;display:flex;align-items:center;justify-content:center}
+.itext.show{animation:ifade 1.1s ease both}
+.itext .hl{font-family:"Jua";color:var(--sun);font-size:1.2em}
+@keyframes ifade{from{opacity:0;transform:translateY(10px)}}
+.idots{display:flex;gap:7px;margin:26px 0 22px}
+.idots i{width:7px;height:7px;border-radius:50%;background:#ffffff40}.idots i.on{background:var(--sun)}
+.ibtns{display:flex;gap:12px;align-items:center}
+.iskip{background:none;border:0;color:#9fb0ee;min-height:48px;padding:0 16px;font-size:15px}
+
+/* 첫 번째 이야기 */
+.story{max-width:30em;margin:0 auto 22px;font-size:17px;line-height:2}
+.story p{margin:0 0 10px}
+.story .hl{font-family:"Jua";color:var(--sun);font-size:19px}
+.me{max-width:420px;margin:0 auto 26px;display:grid;grid-template-columns:6.2em 1fr;gap:6px 12px;text-align:left;font:15px/1.6 "Gowun Dodum";background:#ffffff12;border-radius:14px;padding:14px 16px}
+.me dt{color:var(--sun);font-family:"Jua"}.me dd{margin:0;color:#dfe6ff}
+.again{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;color:#9fb0ee;font:14px "Gowun Dodum"}
+
+/* 두 가지 별 */
+.kinds{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:34px}
+.kind{border-radius:18px;padding:22px 20px;color:#eef2ff;font-family:"Gowun Dodum";font-size:15.5px;line-height:1.8}
+.kind svg{width:60px;height:60px;display:block;margin-bottom:6px}
+.kind h3{margin:0 0 6px;font-size:22px}
+.kind p{margin:0}
+.kind.main{background:linear-gradient(160deg,#2c3fa8,#18215a)}
+.kind.main h3{color:var(--sun)}
+.kind.bg{background:linear-gradient(160deg,#1c2350,#10142e)}
+.kind.bg h3{color:#c9d3f5}
+.kind.bg svg{animation:tw 3s ease-in-out infinite}
+.kind .shadow{display:block;width:84px;margin:14px auto 0;filter:drop-shadow(0 0 10px #8fa2ff66)}
+.h3{font-size:26px;text-align:center;margin:0 0 16px;color:var(--ink)}
+#stars .btns{margin-top:10px}
+@media(max-width:560px){.kinds{grid-template-columns:1fr}}
+
+/* 밤하늘 */
+.page.night{background:radial-gradient(120% 80% at 50% 0,#22307e,#0f1538 70%);color:#eef2ff;box-shadow:inset 26px 0 30px -22px #0008,5px 5px 0 #e9dfc8,10px 10px 0 #d8cbad,14px 16px 40px #0008}
+.page.night::after{display:none}
+.page.night h2{color:#fff}.page.night .chap{color:var(--sun)}.page.night .sub,.page.night .note,.page.night .count{color:#aab6e8}
+.page.night .pfoot{border-color:#ffffff26;color:#aab6e8}.page.night .pfoot a{color:var(--sun)}
+.sky{position:relative;height:clamp(300px,52vw,440px);border-radius:18px;background:radial-gradient(90% 70% at 50% 100%,#2a3a8f55,#0000),#0a0f2c;overflow:hidden;margin-bottom:12px;box-shadow:inset 0 0 40px #0008}
+.sky .dot{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.35;animation:tw 5s ease-in-out infinite}
+.sky .st{position:absolute;transform:translate(-50%,-50%);background:none;border:0;padding:6px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#eef2ff;font:12px/1.3 "Gowun Dodum";min-width:44px;min-height:44px}
+.sky .st svg{display:block}
+.sky .st.main svg{width:34px;height:34px;filter:drop-shadow(0 0 8px #ffc93c) drop-shadow(0 0 18px #ffc93c88)}
+.sky .st.bg svg{width:20px;height:20px;opacity:.5;animation:tw 3.4s ease-in-out infinite}
+.sky .st.bg span{opacity:.55}
+.sky .st span{white-space:nowrap;text-shadow:0 1px 4px #000}
+.sky .st:hover svg,.sky .st:focus-visible svg{opacity:1;transform:scale(1.15)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font:13px "Gowun Dodum";color:#aab6e8;margin-bottom:24px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.lm{background:var(--sun);box-shadow:0 0 8px var(--sun)}.lb{background:#c9d3f5;opacity:.5}
+.seg{display:inline-flex;background:#ffffff14;border-radius:999px;padding:4px;gap:2px}
+.seg button{border:0;background:none;color:inherit;min-height:40px;padding:0 14px;border-radius:999px;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--sun);color:var(--night)}
+.card .chip{display:inline-block;font:11.5px "Jua";padding:2px 8px;border-radius:999px;margin-bottom:3px}
+.card .chip.main{background:#fff4cf;color:#8a5a00}.card .chip.bg{background:#e8ecfa;color:#4b5590}
+.card .simg{display:grid;place-items:center;aspect-ratio:1;background:radial-gradient(circle at 50% 40%,#2a3a8f,#0f1538)}
+.card .simg img{width:56%;height:auto;aspect-ratio:auto;background:none;filter:drop-shadow(0 0 12px #8fa2ff88)}
+.view .simg{display:grid;place-items:center;height:min(46vh,360px);background:radial-gradient(circle at 50% 40%,#2a3a8f,#0f1538)}
+.view .simg img{width:auto;height:min(240px,32vh);max-height:none;background:none;filter:drop-shadow(0 0 16px #8fa2ff99)}
+.pg .sbox{width:min(240px,100%);aspect-ratio:1;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#2a3a8f,#0f1538)}
+.pg .sbox img{width:58%;filter:drop-shadow(0 0 14px #8fa2ff99)}
+
+/* 신청하기 */
+.big2{background:var(--paper2);margin:0 0 24px}
+.big2 button{min-height:46px;padding:0 20px;font-size:16px;color:var(--ink)}
+.dform select{width:100%;font:16px "Gowun Dodum";padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);min-height:48px}
+.fpanel[hidden]{display:none}
+
+/* 오른쪽 아래 바로가기 */
+.fab{position:fixed;right:18px;bottom:22px;z-index:40;display:flex;flex-direction:column;gap:10px}
+.fab a{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:#fffaf0;color:var(--night);box-shadow:0 6px 18px #0006}
+.fab a:first-child{background:linear-gradient(45deg,#f9a03f,#e1306c 55%,#833ab4);color:#fff}
+.fab svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);z-index:70;margin:0;background:#10163c;color:#fff;font:14px "Gowun Dodum";padding:10px 18px;border-radius:999px;box-shadow:0 8px 24px #0007;opacity:0;pointer-events:none;transition:opacity .3s}
+.toast.on{opacity:1}
+@media(max-width:760px){.fab{right:14px;bottom:calc(96px + env(safe-area-inset-bottom))}.fab a{width:44px;height:44px}.fab svg{width:21px;height:21px}.toast{bottom:calc(160px + env(safe-area-inset-bottom))}}
+
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* 휴대폰: 장을 옆으로 이어 붙여 드림북처럼 밀어서 넘김 */
@@ -242,83 +323,119 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 <header><div class="bar">
   <a class="brand" href="#home"><i></i>METATORI WORLD</a>
   <nav>
-    <a href="#home" data-p="home">표지</a>
-    <a href="#world" data-p="world">프롤로그</a>
-    <a href="#gallery" data-p="gallery">꿈 갤러리</a>
+    <a href="#home" data-p="home">메타토리</a>
+    <a href="#stars" data-p="stars">두 가지 별</a>
+    <a href="#gallery" data-p="gallery">밤하늘</a>
     <a href="#news" data-p="news">소식</a>
-    <a class="cta" href="#join" data-p="join">꿈 남기기</a>
+    <a class="cta" href="#join" data-p="join">신청하기</a>
   </nav>
 </div></header>
 
+<!-- 인트로: 세계관 -->
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="프롤로그 · 보이지 않는 꿈" hidden>
+  <div class="ichap">프롤로그 · 보이지 않는 꿈</div>
+  <p class="itext" id="itext" aria-live="polite"></p>
+  <div class="idots" id="idots" aria-hidden="true"></div>
+  <div class="ibtns">
+    <button class="iskip" id="iSkip">건너뛰기</button>
+    <button class="btn y" id="iNext">다음</button>
+  </div>
+</div>
+
 <main>
-<!-- 표지 -->
+<!-- 첫 번째 이야기: 메타토리 -->
 <div class="page cover" id="home"><div class="frame">
-  <div class="kicker">꿈을 모으는 그림책</div>
-  <h1>메타토리 월드</h1>
-  <p class="tag">보이지 않는 꿈이 사라지지 않도록</p>
+  <div class="kicker">첫 번째 이야기</div>
+  <h1>메타토리</h1>
+  <p class="tag">별 보는 걸 가장 좋아하는 작은 곰</p>
   <img src="tori-wave.webp" alt="두 손을 흔드는 파란 곰 캐릭터 메타토리">
-  <p class="meaning">메타(가상 세계) + 스토리의 ‘토리’ — 가상 세계를 이야기하다</p>
-  <h3 class="toch">차례</h3>
-  <ol class="toc">
-    <li><a href="#world">프롤로그 · 보이지 않는 꿈<span>1</span></a></li>
-    <li><a href="#gallery">꿈 갤러리<span>2</span></a></li>
-    <li><a href="#join">꿈 남기기<span>3</span></a></li>
-    <li><a href="#news">소식<span>4</span></a></li>
-  </ol>
-  <div class="btns"><a class="btn y" href="#world">책 펼치기</a></div>
+  <div class="story">
+    <p>밤하늘 너머 메타토리 월드에는 메타토리가 살아요.</p>
+    <p>메타토리는 밤마다 별을 올려다보는 게 가장 좋아요.</p>
+    <p>그런데 어느 밤, 빛이 아주 희미해진 별 하나가 눈에 들어왔어요.</p>
+    <p>메타토리는 그 별로 날아가, 가만히 이야기를 들어 주었어요.</p>
+    <p class="hl">이야기가 끝나자, 희미하던 별이 다시 반짝이기 시작했어요.</p>
+  </div>
+  <dl class="me">
+    <dt>이름</dt><dd>메타토리 · 메타(가상 세계)와 스토리의 ‘토리’</dd>
+    <dt>좋아하는 것</dt><dd>밤하늘의 별 보기</dd>
+    <dt>하는 일</dt><dd>희미해진 별을 찾아가 이야기를 들어 주기</dd>
+  </dl>
+  <div class="btns"><a class="btn y" href="#stars">다음 이야기 · 두 가지 별</a></div>
+  <a class="again" href="#world">프롤로그 다시 보기</a>
 </div></div>
 
-<!-- 프롤로그 -->
-<section class="page" id="world">
-  <div class="chap">프롤로그</div>
-  <h2>보이지 않는 꿈</h2>
-  <p class="sub">꿈이 머무는 곳</p>
-  <svg class="vign" viewBox="0 0 180 40" aria-hidden="true"><path d="M10 20h60M110 20h60" stroke="#e0d3b4" stroke-width="2"/><path d="M90 6l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#ffc93c"/></svg>
-  <div class="prose">
-    <p>사람은 누구나 마음속에 꿈을 품고 살아갑니다.</p>
-    <p>어린 시절 밤하늘을 올려다보며 상상했던 꿈,<br>사랑하는 사람과 함께하고 싶었던 순간,<br>언젠가는 꼭 이루고 싶었던 소망.</p>
-    <p>하지만 시간이 흐르면서 우리는 많은 꿈을 잊고 살아갑니다.</p>
-    <p class="hl">그렇다면 우리가 잊어버린 꿈들은 어디로 가는 걸까요?</p>
-    <p>아무도 모르는 곳으로 사라지는 걸까요?</p>
-    <p>우리가 볼 수 없는 먼 곳, 밤하늘 너머에는 아주 특별한 세계가 있습니다.</p>
-    <p>그곳에 꿈이 도착하면, 그 꿈을 품었던 마음은 작은 메타토리로 태어납니다.</p>
-    <p>그리고 메타토리가 살아가는 작은 세상은 밤하늘을 수놓는 하나의 별이 됩니다.</p>
-    <p>별마다 서로 다른 풍경이 있고, 서로 다른 시간과 이야기가 흐릅니다.</p>
-    <p>우리는 그 별에서 전해오는 이야기를 한 권의 드림북에 담습니다.</p>
-    <p>어쩌면 당신이 오래전에 잊어버린 꿈도 그곳에서 자신만의 하루를 살아가고 있을지 모릅니다.</p>
-    <p>그리고 오늘, 고요한 밤하늘 너머로 또 하나의 꿈이 도착했습니다.</p>
-    <p class="hl">그곳의 이름은 메타토리 월드.</p>
-    <p class="end">이제부터 우리가 미처 보지 못했던 꿈의 이야기가 시작됩니다.</p>
+<!-- 두 번째 이야기: 두 가지 별 -->
+<section class="page" id="stars">
+  <div class="chap">두 번째 이야기</div>
+  <h2>두 가지 별</h2>
+  <p class="sub">메타토리가 올려다보는 밤하늘에는 두 가지 빛이 있어요.</p>
+  <div class="kinds">
+    <div class="kind main">
+      <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26" fill="#ffc93c33"/><path d="M30 8l5.5 15.5L51 30l-15.5 5.5L30 52l-5.5-16.5L9 30l15.5-6.5z" fill="#ffc93c"/></svg>
+      <h3>메인 별</h3>
+      <p>누군가 들려준 꿈이에요. 메타토리가 그 이야기를 들어 주면, 꿈은 들려준 사람의 이름을 달고 또렷하게 빛나요. 꿈을 들려준 사람은 그 꿈의 드림북을 받아요.</p>
+    </div>
+    <div class="kind bg">
+      <svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 18l3.4 8.6L42 30l-8.6 3.4L30 42l-3.4-8.6L18 30l8.6-3.4z" fill="#c9d3f5" opacity=".55"/></svg>
+      <h3>배경 별</h3>
+      <p>아직 아무도 이야기를 들어 주지 못한 별이에요. 희미하게 깜빡이며, 자신의 이야기를 들어 줄 누군가를 기다려요. 이야기는 누구나 읽을 수 있지만, 그 꿈의 마음은 아직 토리로 태어나지 못하고 검은 그림자로 남아 있어요.</p>
+      <img class="shadow" src="tori-shadow.webp" alt="모습을 드러내지 않은 토리의 검은 그림자">
+    </div>
   </div>
+  <h3 class="h3">꿈의 마음, 토리</h3>
+  <div class="prose">
+    <p>꿈은 누군가에게 들려질 때 비로소 깨어나요.</p>
+    <p>꿈을 들려주고, 그 이야기를 들어 주는 순간<br>꿈속에 담겨 있던 마음이 새로운 토리로 태어나요.</p>
+    <p>기다림이 담긴 꿈에서는 기다려 주는 토리가,<br>놓지 않는 마음이 담긴 꿈에서는 놓지 않는 토리가.<br>그래서 별마다 서로 다른 토리가 살고 있어요.</p>
+  </div>
+  <h3 class="h3">별에 불을 켜는 사람</h3>
+  <div class="prose">
+    <p>배경 별은 아직 그 순간을 맞지 못한 별이에요.</p>
+    <p>누군가 그 이야기를 들어 주면, 꿈속에 잠들어 있던 마음이<br>새로운 토리로 태어나 그림자 속에서 처음 모습을 드러내요.</p>
+    <p>별은 다시 반짝이기 시작하고,<br>이야기를 들어 준 사람의 이름을 단 메인 별이 됩니다.</p>
+    <p class="end">어쩌면 오늘 밤, 당신을 기다리는 별이 있을지도 몰라요.</p>
+  </div>
+  <div class="btns"><a class="btn b" href="#gallery">밤하늘 보러 가기</a></div>
 </section>
 
-<!-- 꿈 갤러리 -->
-<section class="page" id="gallery">
-  <div class="chap">첫 번째 장</div>
-  <h2>꿈 갤러리</h2>
-  <p class="sub">별 번호 순서대로 붙여 둔 꿈 그림들이에요. 그림을 누르면 그 꿈의 드림북을 펼쳐 볼 수 있어요.</p>
+<!-- 세 번째 이야기: 꿈의 밤하늘 -->
+<section class="page night" id="gallery">
+  <div class="chap">세 번째 이야기</div>
+  <h2>꿈의 밤하늘</h2>
+  <p class="sub">또렷하게 빛나는 별은 이야기를 들어 준 사람이 있는 메인 별, 희미하게 깜빡이는 별은 아직 아무도 이야기를 들어 주지 못한 배경 별이에요. 별을 눌러 보세요.</p>
+  <div class="sky" id="sky"></div>
+  <div class="legend"><span><i class="lm"></i>메인 별</span><span><i class="lb"></i>배경 별 · 들어 줄 사람을 기다려요</span></div>
   <div class="tools">
-    <input id="q" type="search" placeholder="꿈 제목이나 마음으로 찾기 (예: 기다려 주는)" aria-label="꿈 찾기">
+    <div class="seg" id="kindSeg" role="group" aria-label="별 종류">
+      <button data-k="all" aria-pressed="true">전체</button><button data-k="main" aria-pressed="false">메인 별</button><button data-k="bg" aria-pressed="false">배경 별</button>
+    </div>
+    <input id="q" type="search" placeholder="꿈 제목이나 마음으로 찾기" aria-label="꿈 찾기">
     <span class="count" id="count"></span>
   </div>
   <div class="grid" id="grid"></div>
-  <p class="note">지금 보이는 세 편은 샘플 꿈 이야기예요. 실제로 받은 꿈이 들어오면 이 자리에 차례로 쌓입니다.</p>
+  <p class="note">지금 떠 있는 별은 샘플이에요. 실제 꿈이 들어오면 밤하늘에 차례로 늘어납니다.</p>
 </section>
 
-<!-- 꿈 남기기 -->
+<!-- 네 번째 이야기: 신청하기 -->
 <section class="page join" id="join">
   <figure><img src="tori-wave.webp" alt=""></figure>
-  <div class="chap">두 번째 장</div>
-  <h2>당신의 꿈을 들려주세요</h2>
-  <p class="lead">잠 속에서 만난 장면도, 오래 품어 온 소망도 좋아요. 편하게 적어 주시면 그 꿈을 한 편의 이야기로 만들어, 감사의 마음을 담아 드림북 한 권으로 돌려드립니다.</p>
+  <div class="chap">네 번째 이야기</div>
+  <h2>별에게 닿는 두 가지 길</h2>
+  <p class="lead">당신의 꿈을 들려주면 밤하늘에 새로운 메인 별이 생겨요. 마음에 닿은 배경 별이 있다면, 그 이야기를 들어 주고 별에 다시 불을 켜 줄 수도 있어요.</p>
+  <div class="seg big2" id="joinSeg" role="group" aria-label="신청 종류">
+    <button data-f="dream" aria-pressed="true">꿈 남기기</button><button data-f="adopt" aria-pressed="false">별 데려가기</button>
+  </div>
+
+  <div class="fpanel" id="pDream">
   <ol class="steps">
     <li><b>1</b><span>꿈 이야기를 자유롭게 적고, 끌리는 색 세 가지를 골라요</span></li>
-    <li><b>2</b><span>하루에 한 편, 꿈을 골라 일곱 장면의 이야기로 그려요</span></li>
-    <li><b>3</b><span>이야기는 인스타그램에 올라가고, 꿈은 별 번호를 받아요</span></li>
-    <li><b>4</b><span>꿈을 들려준 분께 드림북을 드리고, 갤러리에도 남겨 둬요</span></li>
+    <li><b>2</b><span>메타토리가 그 꿈을 일곱 장면의 이야기로 그리고, 꿈의 마음은 새로운 토리로 태어나요</span></li>
+    <li><b>3</b><span>꿈은 별 번호를 받고, 당신의 이름을 단 메인 별이 돼요</span></li>
+    <li><b>4</b><span>꿈을 들려준 분께 드림북을 드려요</span></li>
   </ol>
   <form class="dform" id="dform" novalidate>
-    <h3>꿈 남기기</h3>
+    <h3>꿈 남기기 신청서</h3>
     <label for="fDream">꿈 이야기</label>
     <textarea id="fDream" name="dream" rows="6" maxlength="2000" placeholder="기억나는 장면, 느낌, 단어 몇 개도 괜찮아요. 편하게 적어 주세요." required></textarea>
     <span class="hint" id="dreamCount">0 / 2000</span>
@@ -329,21 +446,48 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
     <span class="hint" id="colorCount">0 / 3 선택</span>
 
     <div class="two">
-      <div><label for="fName">이름 또는 닉네임</label><input id="fName" name="name" maxlength="40" placeholder="드림북에 적힐 이름" required></div>
+      <div><label for="fName">이름 또는 닉네임</label><input id="fName" name="name" maxlength="40" placeholder="별과 드림북에 적힐 이름" required></div>
       <div><label for="fContact">드림북 받을 곳</label><input id="fContact" name="contact" maxlength="80" placeholder="인스타그램 아이디 또는 이메일" required></div>
     </div>
 
-    <label class="check"><input type="checkbox" id="fAgree" required> <span>제 꿈이 이야기와 그림으로 만들어져 인스타그램과 메타토리 월드 갤러리에 공개되는 것에 동의해요.</span></label>
+    <label class="check"><input type="checkbox" id="fAgree" required> <span>제 꿈이 이야기와 그림으로 만들어져 인스타그램과 메타토리 월드 밤하늘에 공개되는 것에 동의해요.</span></label>
 
     <button class="btn y" type="submit" id="fSend">꿈 보내기</button>
     <p class="fmsg" id="fMsg" role="status"></p>
   </form>
-  <div class="btns" style="margin-top:22px"><a class="btn g" id="instaBtn" href="#join">인스타그램에서 이야기 보기</a></div>
+  </div>
+
+  <div class="fpanel" id="pAdopt" hidden>
+  <ol class="steps">
+    <li><b>1</b><span>밤하늘에서 마음에 닿은 배경 별을 골라요</span></li>
+    <li><b>2</b><span>별 데려가기 신청서를 남겨요</span></li>
+    <li><b>3</b><span>메타토리 월드가 확인하고 적어 주신 곳으로 연락드려요</span></li>
+    <li><b>4</b><span>별에 이름이 새겨지고, 꿈의 마음이 새로운 토리로 태어나 처음 모습을 드러내요</span></li>
+  </ol>
+  <form class="dform" id="aform" novalidate>
+    <h3>별 데려가기 신청서</h3>
+    <label for="aStar">데려가고 싶은 별</label>
+    <select id="aStar" required></select>
+
+    <div class="two">
+      <div><label for="aName">별에 새길 이름</label><input id="aName" maxlength="40" placeholder="이름 또는 닉네임" required></div>
+      <div><label for="aContact">연락받을 곳</label><input id="aContact" maxlength="80" placeholder="인스타그램 아이디 또는 이메일" required></div>
+    </div>
+
+    <label for="aMsg">이 별에게 남기고 싶은 말 (선택)</label>
+    <textarea id="aMsg" rows="3" maxlength="500" placeholder="이 이야기가 마음에 닿은 이유를 적어 주셔도 좋아요."></textarea>
+
+    <label class="check"><input type="checkbox" id="aAgree" required> <span>신청을 확인하고 연락드리기 위해 이름과 연락처를 받는 것에 동의해요.</span></label>
+
+    <button class="btn y" type="submit" id="aSend">신청 보내기</button>
+    <p class="fmsg" id="aMsgOut" role="status"></p>
+  </form>
+  </div>
 </section>
 
 <!-- 소식 -->
 <section class="page" id="news">
-  <div class="chap">세 번째 장</div>
+  <div class="chap">덧붙이는 장</div>
   <h2>소식</h2>
   <p class="sub">메타토리 월드의 새 소식과 이벤트를 알려 드려요.</p>
   <ul class="notices" id="notices"></ul>
@@ -352,11 +496,18 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 
 <footer>METATORI WORLD · 꿈은 이야기가 되고, 이야기는 별이 됩니다.</footer>
 
+<!-- 오른쪽 아래 바로가기 -->
+<div class="fab" aria-label="바로가기">
+  <a id="fabInsta" href="#" aria-label="메타토리 월드 인스타그램" title="인스타그램"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
+  <a id="fabComm" href="#" aria-label="메타토리 월드 커뮤니티" title="커뮤니티"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></a>
+</div>
+<p class="toast" id="toast" role="status"></p>
+
 <nav class="tabs" aria-label="하단 메뉴">
-  <a href="#home" data-p="home"><svg viewBox="0 0 24 24"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M4 16a4 4 0 0 1 4-4h12"/></svg>표지</a>
-  <a href="#gallery" data-p="gallery"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>갤러리</a>
-  <a href="#join" class="mid" data-p="join"><span><svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.9L22 12l-7.4 3.1L12 22l-2.6-6.9L2 12l7.4-3.1z"/></svg></span><em>꿈 남기기</em></a>
-  <a href="#world" data-p="world"><svg viewBox="0 0 24 24"><path d="M20 15.5A8 8 0 1 1 8.5 4a6.5 6.5 0 0 0 11.5 11.5z"/></svg>프롤로그</a>
+  <a href="#home" data-p="home"><svg viewBox="0 0 24 24"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M4 16a4 4 0 0 1 4-4h12"/></svg>메타토리</a>
+  <a href="#stars" data-p="stars"><svg viewBox="0 0 24 24"><path d="M20 15.5A8 8 0 1 1 8.5 4a6.5 6.5 0 0 0 11.5 11.5z"/></svg>두 가지 별</a>
+  <a href="#join" class="mid" data-p="join"><span><svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.9L22 12l-7.4 3.1L12 22l-2.6-6.9L2 12l7.4-3.1z"/></svg></span><em>신청하기</em></a>
+  <a href="#gallery" data-p="gallery"><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="1.5"/><circle cx="17" cy="5" r="1"/><path d="M12 9l1.5 3.5L17 14l-3.5 1.5L12 19l-1.5-3.5L7 14l3.5-1.5z"/><circle cx="19" cy="18" r="1"/></svg>밤하늘</a>
   <a href="#news" data-p="news"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>소식</a>
 </nav>
 
@@ -385,16 +536,18 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 {
 /* 운영할 때 여기만 바꾸면 돼요 */
 const SHEET_URL = '';     // 구글 스프레드시트 접수 주소 (Apps Script 웹 앱 주소)
-const INSTA_URL = '';     // 인스타그램 주소
+const INSTA_URL = '';     // 인스타그램 주소 (오른쪽 아래 인스타 아이콘)
+const COMMUNITY_URL = ''; // 커뮤니티 주소 (오른쪽 아래 말풍선 아이콘)
 
 const notices = [
   ['12.15', '메타토리 월드 홈페이지가 문을 열었어요.'],
   ['12.15', '첫 번째 꿈 이야기 〈불이 꺼지지 않는 간이역〉을 공개합니다.'],
-  ['12.16', '꿈 신청 폼을 준비하고 있어요. 조금만 기다려 주세요.']
+  ['12.16', '꿈 신청 폼을 준비하고 있어요. 조금만 기다려 주세요.'],
+  ['12.16', '밤하늘이 열렸어요. 아직 아무도 들어 주지 못한 배경 별의 이야기를 읽어 보세요.']
 ];
 
 const dreams = [
- {no:1, img:'tori-racing.webp', title:'불이 꺼지지 않는 간이역', mind:'기다려 주는',
+ {no:1, kind:'main', owner:'샘플', img:'tori-racing.webp', title:'불이 꺼지지 않는 간이역', mind:'기다려 주는',
   line:'비 오는 밤, 불이 꺼지지 않는 작은 간이역에서 누군가 나를 기다리고 있었다.',
   tags:['가을','저녁','비'],
   quote:'불을 켜 두는 사람이 있는 한, 어떤 밤도 길을 잃지 않는다.',
@@ -409,7 +562,7 @@ const dreams = [
    ['기다림의 주인','아이는 기억해 냈다.\n비 오는 밤이면 누군가 이 역에 나와 있었다는 것을.\n늦은 기차에서 내리는 아이가 젖지 않도록,\n마른 우산을 품에 안고, 불을 켜 둔 채.\n기차가 늦어도, 오지 않는 날에도.\n그 기다림 덕분에, 아이는 한 번도 혼자 빗속을 걷지 않았다.'],
    ['9시 8분','똑딱.\n멈춰 있던 시계가 한 칸 움직였다.\n멀리서 기차 불빛이 다가오고, 빗소리가 잦아들었다.\n아이는 우산을 곱게 접어 의자 위에 다시 놓았다.\n다음에 이 역에 도착할 누군가가 젖지 않도록.\n대합실의 불은 오늘도 꺼지지 않았다.']
   ]},
- {no:2, img:'tori-xmas.webp', title:'하늘 끝까지 이어진 빨간 실', mind:'놓지 않는',
+ {no:2, kind:'bg', img:'tori-xmas.webp', title:'하늘 끝까지 이어진 빨간 실', mind:'놓지 않는',
   line:'눈 내리는 새벽, 구름 속까지 이어진 빨간 실을 따라 걸었다.',
   tags:['겨울','새벽','눈'],
   quote:'놓지 않은 마음은, 언젠가 하늘 끝에 닿는다.',
@@ -424,7 +577,7 @@ const dreams = [
    ['두 개의 그림자','연 꼬리에는 색이 다른 리본들이 줄지어 매달려 있었다.\n리본이 하나씩 바람에 흔들릴 때마다\n눈 위에 그림자가 비쳤다.\n커다란 그림자 하나, 작은 그림자 하나.\n커다란 손이 작은 손을 감싸고, 함께 실을 잡고 있었다.\n아이는 그 손의 온기를 알고 있었다.'],
    ['다시, 한 번','바람이 잦아들었다.\n아이는 나무에 걸린 실을 조심스레 풀어\n두 손으로 꼭 쥐었다.\n그리고 하늘을 향해 실을 당겼다.\n하늘 저편에서도, 한 번.\n빨간 연이 구름 위로 높이 떠올랐고, 눈이 그쳤다.']
   ]},
- {no:3, img:'tori-jungle.webp', title:'피지 않는 화분', mind:'믿어 주는',
+ {no:3, kind:'bg', img:'tori-jungle.webp', title:'피지 않는 화분', mind:'믿어 주는',
   line:'꽃이 가득한 봄, 내 창가의 화분만 아무것도 피우지 않았다.',
   tags:['봄','아침','맑음'],
   quote:'꽃보다 먼저 피어나는 것은, 끝까지 믿어 주는 손길이다.',
@@ -449,34 +602,60 @@ const num = n => 'No.' + String(n).padStart(3,'0');
 const st = document.getElementById('stars');
 st.innerHTML = Array.from({length:90},(_,i)=>`<b class="${i%9?'':'g'}" style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${(Math.random()*4).toFixed(2)}s"></b>`).join('');
 
-/* 갤러리 */
+/* 별 그림: 메인 별은 주인의 토리, 배경 별은 그림자 */
+const SHADOW = 'tori-shadow.webp';
+const isBg = d => d.kind === 'bg';
+const art = (d, cls) => isBg(d)
+  ? `<div class="${cls}"><img src="${SHADOW}" alt="아직 모습을 드러내지 않은 토리의 그림자"></div>`
+  : `<img src="${esc(d.img)}" alt="${esc(d.tori.name)}" loading="lazy">`;
+const STAR = 'M12 1l2.8 7.6L22 12l-7.2 3.2L12 23l-2.8-7.8L2 12l7.2-3.4z';
+
+/* 밤하늘 */
+const sky = document.getElementById('sky');
+function drawSky(){
+  const dots = Array.from({length:70},(_,i)=>`<i class="dot" style="left:${(i*37.7)%100}%;top:${(i*61.3)%100}%;animation-delay:${(i%9)*.5}s"></i>`).join('');
+  const stars = [...dreams].sort((a,b)=>a.no-b.no).map(d => {
+    const x = 12 + (d.no * 29) % 76, y = 18 + (d.no * 41) % 62;
+    const label = isBg(d) ? num(d.no) : `${num(d.no)} · ${esc(d.owner || '')}`;
+    return `<button class="st ${isBg(d)?'bg':'main'} card-open" data-no="${d.no}" style="left:${x}%;top:${y}%" aria-label="${num(d.no)} ${esc(d.title)} · ${isBg(d)?'이야기를 기다리는 배경 별':'메인 별'}"><svg viewBox="0 0 24 24"><path d="${STAR}" fill="${isBg(d)?'#c9d3f5':'#ffc93c'}"/></svg><span>${label}</span></button>`;
+  }).join('');
+  sky.innerHTML = dots + stars;
+}
+drawSky();
+
+/* 별 목록 */
 const grid = document.getElementById('grid'), q = document.getElementById('q'), count = document.getElementById('count');
+let kindF = 'all';
 const card = d => `
-    <button class="card" data-no="${d.no}">
-      <img src="${esc(d.img)}" alt="${esc(d.tori.name)}" loading="lazy">
-      <div class="m"><div class="no"><i></i>${num(d.no)}</div><h3>${esc(d.title)}</h3><p>${esc(d.mind)} 마음으로 남은 꿈</p></div>
+    <button class="card card-open" data-no="${d.no}">
+      ${art(d,'simg')}
+      <div class="m"><span class="chip ${isBg(d)?'bg':'main'}">${isBg(d)?'배경 별 · 이야기를 기다려요':'메인 별 · ' + esc(d.owner||'')}</span><div class="no"><i></i>${num(d.no)}</div><h3>${esc(d.title)}</h3><p>${esc(d.mind)} 마음으로 남은 꿈</p></div>
     </button>`;
 function render(){
   const t = q.value.trim();
-  const list = dreams.filter(d => !t || (d.title + d.mind + d.line + d.tags.join('')).includes(t)).sort((a,b)=>a.no-b.no);
-  count.textContent = `${list.length}개의 꿈`;
-  grid.innerHTML = list.length ? list.map(card).join('') : '<p class="empty">찾는 꿈이 아직 없어요.</p>';
+  const list = dreams.filter(d => (kindF==='all' || d.kind===kindF) && (!t || (d.title + d.mind + d.line + d.tags.join('')).includes(t))).sort((a,b)=>a.no-b.no);
+  count.textContent = `${list.length}개의 별`;
+  grid.innerHTML = list.length ? list.map(card).join('') : '<p class="empty">찾는 별이 아직 없어요.</p>';
 }
-/* 홈: 최근 꿈 (별 번호가 큰 순서로 4개) */
-
 q.addEventListener('input', render);
+document.getElementById('kindSeg').addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  kindF = b.dataset.k;
+  e.currentTarget.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  render();
+});
 render();
 
 /* 자세히 보기 */
 const view = document.getElementById('view'); let cur = null;
 document.addEventListener('click', e => {
-  const c = e.target.closest('.card'); if(!c) return;
+  const c = e.target.closest('.card-open'); if(!c) return;
   cur = dreams.find(d => d.no == c.dataset.no);
-  document.getElementById('viewArt').innerHTML = `<img src="${esc(cur.img)}" alt="${esc(cur.tori.name)}">`;
-  document.getElementById('vNo').innerHTML = '<i></i>' + num(cur.no) + ' 번째 별';
+  document.getElementById('viewArt').innerHTML = isBg(cur) ? art(cur,'simg') : `<img src="${esc(cur.img)}" alt="${esc(cur.tori.name)}">`;
+  document.getElementById('vNo').innerHTML = '<i></i>' + num(cur.no) + (isBg(cur) ? ' · 이야기를 기다리는 배경 별' : ' · ' + esc(cur.owner||'') + '의 메인 별');
   document.getElementById('vTitle').textContent = cur.title;
   document.getElementById('vLine').textContent = cur.line;
-  document.getElementById('vTags').innerHTML = [...cur.tags, cur.mind + ' 마음'].map(x=>`<span>${esc(x)}</span>`).join('');
+  document.getElementById('vTags').innerHTML = [...cur.tags, isBg(cur) ? '토리는 아직 그림자' : cur.mind + ' 마음'].map(x=>`<span>${esc(x)}</span>`).join('');
   view.showModal();
 });
 document.getElementById('vClose').onclick = () => view.close();
@@ -485,9 +664,10 @@ view.addEventListener('click', e => { if(e.target === view) view.close(); });
 /* 드림북 */
 const book = document.getElementById('book'), pages = document.getElementById('pages'), pno = document.getElementById('pno');
 function pagesOf(d){
-  const p = [];
-  p.push(`<div class="pg cover"><img class="pimg" src="${esc(d.img)}" alt=""><div class="k">${num(d.no)} 번째 별</div><h4>${esc(d.title)}</h4><p>METATORI WORLD DREAM BOOK</p></div>`);
-  p.push(`<div class="pg center"><div class="k">당신이 들려준 꿈</div><p class="big">“${esc(d.line)}”</p></div>`);
+  const bg = isBg(d), p = [];
+  const cov = bg ? `<div class="sbox"><img src="${SHADOW}" alt=""></div>` : `<img class="pimg" src="${esc(d.img)}" alt="">`;
+  p.push(`<div class="pg cover">${cov}<div class="k">${num(d.no)} 번째 별${bg?' · 배경 별':''}</div><h4>${esc(d.title)}</h4><p>METATORI WORLD DREAM BOOK</p></div>`);
+  p.push(`<div class="pg center"><div class="k">${bg?'별이 들려주는 꿈':'당신이 들려준 꿈'}</div><p class="big">“${esc(d.line)}”</p></div>`);
   d.eps.forEach((e,i) => p.push(`<div class="pg"><div class="k">${i+1}화</div><h4>${esc(e[0])}</h4><p>${esc(e[1])}</p></div>`));
   p.push(`<div class="pg center"><p class="big">${esc(d.quote)}</p><p style="margin-top:28px">이 꿈은 ${esc(d.mind)} 마음으로 남았습니다.</p></div>`);
   p.push(`<div class="pg ostpg"><div class="k">이 꿈의 노래 · OST</div><h4>${esc(d.ost.title)}</h4><p class="odesc">${esc(d.ost.desc)}</p>
@@ -496,12 +676,17 @@ function pagesOf(d){
       <div class="ptrack"><div class="pbar"><i></i></div><span class="ptime">${d.ost.audio ? '0:00' : '노래 준비 중'}</span></div>
     </div>
     <div class="lyrics">${esc(d.ost.lyrics)}</div></div>`);
-  p.push(`<div class="pg center"><div class="k">이 마음에서 태어난 토리</div><img class="pimg" src="${esc(d.img)}" alt="${esc(d.tori.name)}"><h4>${esc(d.tori.name)}</h4><p>${esc(d.tori.desc)}</p></div>`);
+  if(bg){
+    p.push(`<div class="pg center"><div class="k">아직 태어나지 않은 토리</div><div class="sbox"><img src="${SHADOW}" alt="아직 모습을 드러내지 않은 토리의 그림자"></div><h4>아직 그림자 속에 있어요</h4><p>이 꿈의 마음은\n아직 그림자 속에 잠들어 있어요.\n누군가 이 이야기를 들어 주는 날,\n그 마음이 새로운 토리로 태어납니다.</p></div>`);
+    p.push(`<div class="pg cover"><h4>이 별에 불을 켜 주세요</h4><p>${num(d.no)} 번째 별은 아직 아무도 이야기를 들어 주지 못한 별이에요.\n이 이야기를 들어 주면, 꿈에 잠들어 있던 마음이 새로운 토리로 태어나고\n별은 다시 반짝이며 당신의 이름을 단 메인 별이 됩니다.</p><p style="margin-top:22px"><a class="btn y" href="#join" data-adopt="${d.no}">이 별 데려가기 신청</a></p></div>`);
+    return p;
+  }
+  p.push(`<div class="pg center"><div class="k">이 꿈의 마음에서 태어난 토리</div><img class="pimg" src="${esc(d.img)}" alt="${esc(d.tori.name)}"><h4>${esc(d.tori.name)}</h4><p>${esc(d.tori.desc)}</p><p style="margin-top:14px;color:#8a7fb0;font-size:15px">꿈을 들려준 순간, 이 꿈에 담긴 ${esc(d.mind)} 마음이 새로운 토리로 태어났어요.</p></div>`);
   p.push(`<div class="pg center"><div class="k">토리 프로필</div><h4>${esc(d.tori.name)}</h4><dl class="prof">
-    <dt>별 번호</dt><dd>${num(d.no)}</dd><dt>남은 마음</dt><dd>${esc(d.mind)} 마음</dd>
+    <dt>별 번호</dt><dd>${num(d.no)}</dd><dt>별의 주인</dt><dd>${esc(d.owner||'')}</dd><dt>남은 마음</dt><dd>${esc(d.mind)} 마음</dd>
     <dt>모습</dt><dd>${esc(d.tori.color)}</dd><dt>안대 그림</dt><dd>${esc(d.tori.mark)}</dd><dt>함께하는 것</dt><dd>${esc(d.tori.item)}</dd>
     <dt>꿈의 풍경</dt><dd>${esc(d.tags.join(' · '))}</dd></dl></div>`);
-  p.push(`<div class="pg center"><div class="k">메타토리 월드</div><p>사람들이 잊어버린 꿈은 밤하늘 너머 아주 특별한 세계에 닿습니다.\n그 꿈을 품었던 마음은 작은 토리로 태어나고,\n토리가 사는 작은 세상은 밤하늘의 별 하나가 됩니다.\n\n당신의 꿈은 ${num(d.no)} 번째 별이 되었습니다.</p></div>`);
+  p.push(`<div class="pg center"><div class="k">메타토리 월드</div><p>사람들이 잊어버린 꿈은 밤하늘 너머 아주 특별한 세계에 닿습니다.\n그 꿈을 품었던 마음은 작은 토리로 태어나고,\n토리가 사는 작은 세상은 밤하늘의 별 하나가 됩니다.\n\n당신의 꿈은 ${num(d.no)} 번째 메인 별이 되었습니다.</p></div>`);
   p.push(`<div class="pg cover"><h4>고맙습니다</h4><p>당신의 꿈을 들려주셔서 고맙습니다.\n이 꿈은 사라지지 않고, 별이 되어 반짝일 거예요.\n\n당신의 다음 꿈 이야기도 기대됩니다.</p></div>`);
   return p;
 }
@@ -519,6 +704,7 @@ document.getElementById('prev').onclick = () => go(pageIndex()-1);
 document.getElementById('next').onclick = () => go(pageIndex()+1);
 book.addEventListener('keydown', e => { if(e.key==='ArrowRight'){e.preventDefault();go(pageIndex()+1)} if(e.key==='ArrowLeft'){e.preventDefault();go(pageIndex()-1)} });
 document.getElementById('bClose').onclick = () => book.close();
+pages.addEventListener('click', e => { const a = e.target.closest('[data-adopt]'); if(!a) return; e.preventDefault(); book.close(); openAdopt(a.dataset.adopt); });
 
 /* OST 플레이어 */
 const audio = new Audio(); let curPlayer = null;
@@ -553,8 +739,8 @@ document.getElementById('notices').innerHTML = [...notices].reverse().map(notice
 
 
 /* 동화책 넘기기: 주소의 #이름으로 장을 바꿔요 */
-const order = ['home','world','gallery','join','news'];
-const names = {home:'표지', world:'프롤로그', gallery:'꿈 갤러리', join:'꿈 남기기', news:'소식'};
+const order = ['home','stars','gallery','join','news'];
+const names = {home:'메타토리', stars:'두 가지 별', gallery:'꿈의 밤하늘', join:'신청하기', news:'소식'};
 const pagesAll = order.map(id => document.getElementById(id));
 const links = [...document.querySelectorAll('[data-p]')];
 pagesAll.forEach((p, i) => {
@@ -563,7 +749,7 @@ pagesAll.forEach((p, i) => {
   p.insertAdjacentHTML('beforeend', `<div class="pfoot">
     <a href="#${prev}">‹ ${names[prev]}</a>
     <span>— ${i} —</span>
-    ${next ? `<a href="#${next}">${names[next]} ›</a>` : '<a href="#home">표지로 ›</a>'}
+    ${next ? `<a href="#${next}">${names[next]} ›</a>` : '<a href="#home">처음으로 ›</a>'}
   </div>`);
 });
 let last = 0, firstRoute = true, fromSwipe = false;
@@ -586,6 +772,7 @@ strip.addEventListener('change', () => { relayout(); route(); });
 window.addEventListener('resize', () => { clearTimeout(swT); swT = setTimeout(relayout, 150); });
 function route(){
   let id = location.hash.slice(1);
+  if(id === 'world'){ openIntro(); history.replaceState(null, '', '#home'); id = 'home'; }
   if(!order.includes(id)) id = 'home';
   const idx = order.indexOf(id);
   pagesAll.forEach(p => { p.classList.remove('on','back'); });
@@ -612,10 +799,68 @@ mainEl.addEventListener('touchend', e => {
 });
 
 
+/* 인트로: 세계관 */
+const SCENES = [
+  '사람은 누구나\n마음속에 꿈을 품고 살아갑니다.',
+  '어린 시절 밤하늘을 올려다보며 상상했던 꿈,\n사랑하는 사람과 함께하고 싶었던 순간,\n언젠가는 꼭 이루고 싶었던 소망.',
+  '하지만 시간이 흐르면서\n우리는 많은 꿈을 잊고 살아갑니다.',
+  '그렇다면 우리가 잊어버린 꿈들은\n어디로 가는 걸까요?',
+  '우리가 볼 수 없는 먼 곳, 밤하늘 너머에는\n아주 특별한 세계가 있습니다.',
+  '그곳에 꿈이 도착하면,\n그 꿈을 품었던 마음은 작은 메타토리로 태어나고\n메타토리가 살아가는 작은 세상은\n밤하늘을 수놓는 하나의 별이 됩니다.',
+  '우리는 그 별에서 전해오는 이야기를\n한 권의 드림북에 담습니다.',
+  '<span class="hl">그곳의 이름은 메타토리 월드.</span>\n이제부터 우리가 미처 보지 못했던\n꿈의 이야기가 시작됩니다.'
+];
+const intro = document.getElementById('intro'), itext = document.getElementById('itext'), idots = document.getElementById('idots'), iNext = document.getElementById('iNext');
+let sc = 0, iT = null;
+idots.innerHTML = SCENES.map(() => '<i></i>').join('');
+function showScene(n){
+  sc = n; clearTimeout(iT);
+  itext.classList.remove('show'); void itext.offsetWidth;
+  itext.innerHTML = SCENES[n]; itext.classList.add('show');
+  idots.querySelectorAll('i').forEach((d,i) => d.classList.toggle('on', i === n));
+  const lastOne = n === SCENES.length - 1;
+  iNext.textContent = lastOne ? '이야기 시작' : '다음';
+  if(!lastOne) iT = setTimeout(() => showScene(n + 1), 4200);
+}
+function openIntro(){ intro.hidden = false; document.body.style.overflow = 'hidden'; showScene(0); iNext.focus(); }
+function closeIntro(){
+  clearTimeout(iT); intro.hidden = true; document.body.style.overflow = '';
+  try{ sessionStorage.setItem('mtIntro', '1'); }catch(e){}
+  if(location.hash !== '#home'){ location.hash = 'home'; }
+}
+intro.addEventListener('click', e => {
+  if(e.target.closest('#iSkip')) return closeIntro();
+  if(sc === SCENES.length - 1){ if(e.target.closest('#iNext')) closeIntro(); return; }
+  showScene(sc + 1);
+});
+intro.addEventListener('keydown', e => { if(e.key === 'Escape') closeIntro(); });
+let seen = false; try{ seen = sessionStorage.getItem('mtIntro') === '1'; }catch(e){}
+if(!seen && (!location.hash || location.hash === '#home')) openIntro();
+
+/* 오른쪽 아래 바로가기 */
+const toast = document.getElementById('toast'); let toT;
+const say2 = t => { toast.textContent = t; toast.classList.add('on'); clearTimeout(toT); toT = setTimeout(() => toast.classList.remove('on'), 2200); };
+[['fabInsta', INSTA_URL, '인스타그램은 곧 열려요'], ['fabComm', COMMUNITY_URL, '커뮤니티는 곧 열려요']].forEach(([id, url, msg]) => {
+  const a = document.getElementById(id);
+  if(url){ a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
+  else a.addEventListener('click', e => { e.preventDefault(); say2(msg); });
+});
+
+/* 신청하기: 꿈 남기기 / 별 데려가기 */
+const joinSeg = document.getElementById('joinSeg');
+function showForm(f){
+  joinSeg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
+  document.getElementById('pDream').hidden = f !== 'dream';
+  document.getElementById('pAdopt').hidden = f !== 'adopt';
+}
+joinSeg.addEventListener('click', e => { const b = e.target.closest('button'); if(b) showForm(b.dataset.f); });
+const aStar = document.getElementById('aStar');
+aStar.innerHTML = '<option value="">밤하늘의 배경 별 중에서 골라 주세요</option>' +
+  dreams.filter(isBg).sort((a,b)=>a.no-b.no).map(d => `<option value="${d.no}">${num(d.no)} · ${esc(d.title)}</option>`).join('');
+function openAdopt(no){ showForm('adopt'); aStar.value = String(no); location.hash = 'join'; }
+
 route();
 
-/* 링크 연결 */
-if(INSTA_URL){ document.getElementById('instaBtn').href = INSTA_URL; }
 
 /* 꿈 남기기 폼 */
 const COLORS = [['빨강','#e53935'],['주황','#fb8c00'],['노랑','#fdd835'],['초록','#43a047'],['파랑','#1e88e5'],['보라','#8e24aa'],['흰색','#ffffff'],['검정','#212121']];
@@ -648,7 +893,7 @@ document.getElementById('dform').addEventListener('submit', async e => {
   if(!SHEET_URL) return say('아직 접수 주소가 연결되지 않아서 꿈이 저장되지 않았어요. 스프레드시트를 연결하면 바로 받을 수 있어요.');
   const btn = document.getElementById('fSend'); btn.disabled = true; btn.textContent = '보내는 중…';
   try{
-    const body = new URLSearchParams({dream: fDream.value.trim(), colors: picked.join(', '), name, contact});
+    const body = new URLSearchParams({type:'꿈 남기기', dream: fDream.value.trim(), colors: picked.join(', '), name, contact});
     await fetch(SHEET_URL, {method:'POST', mode:'no-cors', body});
     say('꿈이 도착했어요. 들려주셔서 고맙습니다. 이야기가 완성되면 드림북으로 전해 드릴게요.', true);
     e.target.reset(); picked.length = 0; drawColors(); document.getElementById('dreamCount').textContent = '0 / 2000';
@@ -657,6 +902,28 @@ document.getElementById('dform').addEventListener('submit', async e => {
   }finally{ btn.disabled = false; btn.textContent = '꿈 보내기'; }
 });
 drawColors();
+
+/* 별 데려가기 신청서 */
+const aOut = document.getElementById('aMsgOut');
+const sayA = (t, ok) => { aOut.textContent = t; aOut.className = 'fmsg ' + (ok ? 'ok' : 'err'); };
+document.getElementById('aform').addEventListener('submit', async e => {
+  e.preventDefault();
+  const no = aStar.value, name = document.getElementById('aName').value.trim(), contact = document.getElementById('aContact').value.trim();
+  if(!no) return sayA('데려가고 싶은 별을 골라 주세요.');
+  if(!name || !contact) return sayA('별에 새길 이름과 연락받을 곳을 적어 주세요.');
+  if(!document.getElementById('aAgree').checked) return sayA('동의에 체크해 주세요.');
+  if(!SHEET_URL) return sayA('아직 접수 주소가 연결되지 않아서 신청이 저장되지 않았어요. 스프레드시트를 연결하면 바로 받을 수 있어요.');
+  const d = dreams.find(x => x.no == no);
+  const btn = document.getElementById('aSend'); btn.disabled = true; btn.textContent = '보내는 중…';
+  try{
+    const body = new URLSearchParams({type:'별 데려가기', star: num(d.no) + ' ' + d.title, name, contact, message: document.getElementById('aMsg').value.trim()});
+    await fetch(SHEET_URL, {method:'POST', mode:'no-cors', body});
+    sayA('신청이 도착했어요. 확인한 뒤 적어 주신 곳으로 연락드릴게요.', true);
+    e.target.reset();
+  }catch(err){
+    sayA('신청을 보내지 못했어요. 잠시 뒤에 다시 시도해 주세요.');
+  }finally{ btn.disabled = false; btn.textContent = '신청 보내기'; }
+});
 }
 </script>
 </body>
