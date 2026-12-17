@@ -1176,7 +1176,7 @@ aStar.innerHTML = '<option value="">밤하늘의 스토리 별 중에서 골라 
 function openAdopt(no){ showForm('adopt'); aStar.value = String(no); location.hash = 'join'; }
 
 /* 메타토리 소개: 여러 모습이 천천히 바뀌어요 + 펼쳐보기 */
-const TURN = [['tori-hello.webp','인사하는 모습'],['tori-front.webp','앞모습'],['tori-quarter.webp','비스듬한 모습'],['tori-side.webp','옆모습'],['tori-back.webp','뒷모습']];
+const TURN = [['tori-hello.webp','인사하는 모습'],['tori-front.webp','앞모습'],['tori-quarter.webp','45도 모습'],['tori-side.webp','옆모습'],['tori-back.webp','뒷모습']];
 TURN.forEach(([f]) => { const i = new Image(); i.src = f; });
 const turnBox = document.getElementById('toriTurn');
 turnBox.innerHTML = TURN.map(([f, n], i) => `<img src="${f}" alt="" class="${i ? '' : 'on'}">`).join('');
