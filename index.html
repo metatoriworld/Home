@@ -427,7 +427,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 @media(min-width:1000px){
   #home .frame{display:grid;grid-template-columns:minmax(280px,400px) 1fr;column-gap:64px;align-items:center;text-align:left;padding:48px 56px 44px}
   #home .frame>*{grid-column:2}
-  #home .frame>img{grid-column:1;grid-row:1 / span 8;width:100%;margin:0}
+  #home .frame>.tpic{grid-column:1;grid-row:1 / span 8;text-align:center}#home .frame>.tpic img{width:100%;margin:0 0 18px}
   #home .story{margin:14px 0 18px;max-width:none}
   #home .me{margin:0 0 22px}
   #home .btns{justify-content:flex-start}
@@ -456,7 +456,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 @media(min-width:761px) and (max-aspect-ratio:1/1){
   #home.page.on{min-height:calc(100vh - 150px)}
   #home .frame{display:block!important;text-align:center!important;padding:56px 48px 52px!important}
-  #home .frame>img{width:min(380px,48%)!important;margin:28px auto 30px!important}
+  #home .frame>.tpic img{width:min(380px,48%)!important;margin:28px auto 30px!important}
   #home .story{font-size:20px;line-height:2.1;margin:0 auto 26px!important;max-width:32em}
   #home .me{margin:0 auto 28px!important;font-size:16px}
   #home .btns{justify-content:center!important}
@@ -464,7 +464,22 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 }
 .bhead .blink{margin-left:auto;margin-right:8px;border:0;border-radius:999px;background:#ffffff1f;color:inherit;font:13px "Jua";min-height:36px;padding:0 14px;cursor:pointer}
 .bhead .blink:hover{background:var(--sun);color:var(--night)}
-#home .cover img,#home .frame>img{aspect-ratio:1;height:auto;object-fit:cover}
+#home .cover img,#home .frame>.tpic img{aspect-ratio:1;height:auto;object-fit:cover}
+
+#toriTurn{transition:opacity .9s ease}#toriTurn.fade{opacity:0}
+.turnbtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin:-4px auto 18px;padding:0 16px;border-radius:999px;border:1.5px solid #ffc93c88;background:#0b103066;color:var(--sun);font:14px "Jua";cursor:pointer}
+.turnbtn:hover{background:var(--sun);color:var(--night)}
+#turn{border:0;padding:0;background:none;max-width:none;max-height:none;width:min(560px,94vw)}
+#turn::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
+#turn .tk{background:linear-gradient(180deg,#eef3ff,#dfe6fb);border-radius:22px;overflow:hidden;box-shadow:0 20px 60px #0009}
+#turn .bhead{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#141b47;color:#fff}
+#turn .bhead h3{margin:0;font:18px "Jua"}#turn .x{background:none;border:0;color:#fff;font-size:28px;min-width:44px;min-height:44px;cursor:pointer}
+.tpages{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.tpages::-webkit-scrollbar{display:none}
+.tpages figure{flex:0 0 100%;margin:0;scroll-snap-align:start;text-align:center;padding:10px 10px 4px}
+.tpages img{width:100%;max-width:460px;aspect-ratio:1;object-fit:contain}
+.tpages figcaption{font:16px "Jua";color:#24306e;margin-top:2px}
+.tdots{display:flex;justify-content:center;gap:10px;padding:10px 0 16px}
+.tdots button{width:10px;height:10px;border-radius:50%;border:0;background:#24306e33;padding:0;cursor:pointer}.tdots button.on{background:#24306e}
 </style>
 </head>
 <body>
@@ -500,7 +515,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
   <div class="kicker">첫 번째 이야기</div>
   <h1>메타토리</h1>
   <p class="tag">별 보는 걸 가장 좋아하는 아기 박쥐</p>
-  <img src="tori-hello.webp" alt="한 손을 흔드는 파란 아기 박쥐 캐릭터 메타토리">
+  <div class="tpic"><img id="toriTurn" src="tori-hello.webp" alt="파란 아기 박쥐 캐릭터 메타토리"><button class="turnbtn" id="turnOpen" type="button">메타토리 펼쳐보기</button></div>
   <div class="story">
     <p>밤하늘 너머 메타토리 월드에는 메타토리가 살아요.</p>
     <p>메타토리는 밤마다 별을 올려다보는 게 가장 좋아요.</p>
@@ -679,6 +694,13 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
   </div>
 </dialog>
 
+<dialog id="turn" aria-label="메타토리 펼쳐보기">
+  <div class="tk">
+    <div class="bhead"><h3>메타토리 펼쳐보기</h3><button class="x" id="turnClose" aria-label="닫기">×</button></div>
+    <div class="tpages" id="tpages"></div>
+    <div class="tdots" id="tdots"></div>
+  </div>
+</dialog>
 <dialog id="book" aria-label="드림북">
   <div class="bk">
     <div class="bhead"><h3 id="bTitle"></h3><button class="blink" id="bLink" aria-label="이 드림북 바로가기 링크 복사">링크 복사</button><button class="x" id="bClose" aria-label="드림북 닫기">×</button></div>
@@ -1151,6 +1173,27 @@ const aStar = document.getElementById('aStar');
 aStar.innerHTML = '<option value="">밤하늘의 스토리 별 중에서 골라 주세요</option>' +
   dreams.filter(isBg).sort(order2).map(d => `<option value="${keyOf(d)}">${code(d)} · ${esc(d.title)}</option>`).join('');
 function openAdopt(no){ showForm('adopt'); aStar.value = String(no); location.hash = 'join'; }
+
+/* 메타토리 소개: 여러 모습이 천천히 바뀌어요 + 펼쳐보기 */
+const TURN = [['tori-hello.webp','인사하는 모습'],['tori-front.webp','앞모습'],['tori-quarter.webp','비스듬한 모습'],['tori-side.webp','옆모습'],['tori-back.webp','뒷모습']];
+TURN.forEach(([f]) => { const i = new Image(); i.src = f; });
+const turnImg = document.getElementById('toriTurn');
+let turnI = 0;
+setInterval(() => {
+  if(document.hidden || document.body.dataset.page !== 'home') return;
+  turnImg.classList.add('fade');
+  setTimeout(() => { turnI = (turnI + 1) % TURN.length; turnImg.src = TURN[turnI][0]; turnImg.alt = '메타토리 ' + TURN[turnI][1]; turnImg.classList.remove('fade'); }, 900);
+}, 4200);
+const turnDlg = document.getElementById('turn'), tpages = document.getElementById('tpages'), tdots = document.getElementById('tdots');
+tpages.innerHTML = TURN.map(([f, n]) => `<figure><img src="${f}" alt="메타토리 ${n}"><figcaption>${n}</figcaption></figure>`).join('');
+tdots.innerHTML = TURN.map((_, i) => `<button aria-label="${TURN[i][1]}" data-i="${i}"></button>`).join('');
+const tIdx = () => Math.round(tpages.scrollLeft / tpages.clientWidth);
+const tUpd = () => tdots.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === tIdx()));
+tpages.addEventListener('scroll', tUpd);
+tdots.addEventListener('click', e => { const b = e.target.closest('button'); if(b) tpages.scrollTo({left: +b.dataset.i * tpages.clientWidth, behavior: 'smooth'}); });
+document.getElementById('turnOpen').onclick = () => { turnDlg.showModal(); tpages.scrollLeft = turnI * tpages.clientWidth; tUpd(); };
+document.getElementById('turnClose').onclick = () => turnDlg.close();
+turnDlg.addEventListener('click', e => { if(e.target === turnDlg) turnDlg.close(); });
 
 route();
 
