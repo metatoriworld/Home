@@ -482,6 +482,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 .tgrid img{display:block;width:100%;aspect-ratio:1;object-fit:contain;border-radius:12px}
 .tgrid figcaption{font:14px "Jua";color:#24306e;margin-top:4px}
 @media(max-width:760px){.tgrid{grid-template-columns:repeat(6,1fr);gap:8px;padding:12px}.tgrid figure{grid-column:span 2;padding:4px 4px 8px}.tgrid figure:nth-child(4){grid-column:2 / span 2}.tgrid figcaption{font-size:12px}}
+.card .no .cst{margin-left:8px;font-size:13px;letter-spacing:1px}.card .no .cst i{all:unset;display:inline;font-style:normal;color:#24306e2e}.card .no .cst i.on{color:#f0b400;text-shadow:0 0 6px #ffc93c88}
 </style>
 </head>
 <body>
@@ -872,7 +873,7 @@ let kindF = 'all';
 const card = d => `
     <button class="card card-open" data-key="${keyOf(d)}">
       ${art(d,'simg')}
-      <div class="m"><span class="chip ${isBg(d)?'bg':'main'}">${isBg(d)?'스토리 별 · 이야기를 기다려요':isLit(d)?'드림 별 ' + code(mainOf(d)) + '이 되었어요':(d.owner ? '드림 별 · ' + esc(d.owner) : '드림 별')}</span><div class="no"><i></i>${code(d)}</div><h3>${esc(d.title)}</h3><p>${esc(d.mind)} 마음으로 남은 꿈</p></div>
+      <div class="m"><span class="chip ${isBg(d)?'bg':'main'}">${isBg(d)?'스토리 별 · 이야기를 기다려요':isLit(d)?'드림 별 ' + code(mainOf(d)) + '이 되었어요':(d.owner ? '드림 별 · ' + esc(d.owner) : '드림 별')}</span><div class="no"><i></i>${code(d)}${isBg(d) ? '' : `<span class="cst" aria-label="별 ${starsOf(d)}개">${starRow(d)}</span>`}</div><h3>${esc(d.title)}</h3><p>${esc(d.mind)} 마음으로 남은 꿈</p></div>
     </button>`;
 function render(){
   const t = '';
@@ -907,6 +908,11 @@ view.addEventListener('click', e => { if(e.target === view) view.close(); });
 const book = document.getElementById('book'), pages = document.getElementById('pages'), pno = document.getElementById('pno');
 const COLOR_HEX = {'빨강':'#e2574c','주황':'#f29a3a','노랑':'#f5c84b','초록':'#5fae6b','파랑':'#4f7fd6','보라':'#9070c8','흰색':'#fbf8f0','검정':'#2b2a40'};
 const S3 = n => 'S.' + String(n).padStart(3,'0');
+/* 단계별로 열리는 드림북 장 (지금은 1단계: 이야기와 캐릭터 프로필까지 한 권)
+   별 1 이야기·캐릭터 프로필 / 별 2 OST·작품 / 별 3 이모티콘 / 별 4 굿즈 / 별 5 전시 인증 */
+var OPEN = {ost: false, art: false};
+function starsOf(d){ return Math.max(1, Math.min(5, d.stars || 1)); }
+function starRow(d){ return Array.from({length: 5}, (_, i) => `<i class="${i < starsOf(d) ? 'on' : ''}">★</i>`).join(''); }
 function pagesOf(d){
   const bg = isBg(d), p = [], toc = [];
   const mark = label => toc.push([label, p.length]);
@@ -941,6 +947,7 @@ function pagesOf(d){
     <dl class="prof"><dt>태어난 마음</dt><dd>${esc(d.mind)} 마음</dd><dt>안대 그림</dt><dd>${q(t.mark)}${bg?'':` — ${esc(t.mean||'')}`}</dd><dt>사는 별</dt><dd>${q(t.home)}</dd><dt>좋아하는 것</dt><dd>${q(t.likes)}</dd>${d.owner ? `<dt>별의 주인</dt><dd>${esc(d.owner)}</dd>` : ''}</dl>
     <p class="pintro">${bg ? '“아직 이야기를 들어 줄 누군가를 기다리고 있어요.”' : `“${esc(t.intro||'')}”`}</p></div>`);
   /* OST */
+  if(OPEN.ost){
   mark('이 꿈의 노래 · OST');
   p.push(`<div class="pg ostpg"><div class="k">이 꿈의 노래 · OST</div><h4>${esc(d.ost.title)}</h4><p class="odesc">${esc(d.ost.desc)}</p>
     <div class="player" data-src="${esc(d.ost.audio)}">
@@ -948,7 +955,9 @@ function pagesOf(d){
       <div class="ptrack"><div class="pbar"><i></i></div><span class="ptime">${d.ost.audio ? '0:00' : '노래 준비 중'}</span></div>
     </div>
     <div class="lyrics">${esc(d.ost.lyrics)}</div></div>`);
+  }
   /* 작품 */
+  if(OPEN.art){
   mark('작품');
   const art = d.art || {title:d.title, note:''};
   p.push(`<div class="pg center artpg"><div class="k">작품</div><div class="frame2">${bg ? `<div class="sbox"><img src="${SHADOW}" alt=""></div>` : `<img src="${esc(d.img)}" alt="${esc(art.title)}">`}</div>
@@ -956,6 +965,7 @@ function pagesOf(d){
       <p class="lmeta">METATORI WORLD · ${esc((d.date||'').slice(0,4) || '')}<br>디지털 드로잉, 색연필과 파스텔 질감</p>
       <p class="ldesc">${bg ? '이 별에 불이 켜지는 날, 작품이 공개돼요.' : esc(art.note)}</p>
       <p class="lfoot">${bg ? '스토리 별' : '드림 별'} ${code(d)} · 「${esc(d.title)}」 · ${esc(d.mind)} 마음</p></div></div>`);
+  }
   if(bg){
     p.push(`<div class="pg cover"><h4>이 별에 불을 켜 주세요</h4><p>스토리 별 ${code(d)}은 아직 아무도 이야기를 들어 주지 못한 별이에요.\n이 이야기를 들어 주면, 꿈에 잠들어 있던 마음이 새로운 토리로 태어나고\n별은 다시 반짝이며 당신의 이름을 단 드림 별이 됩니다.</p><p style="margin-top:22px"><a class="btn y" href="#join" data-adopt="${keyOf(d)}">이 별 데려가기 신청</a></p></div>`);
   } else {
