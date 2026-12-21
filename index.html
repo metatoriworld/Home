@@ -185,6 +185,8 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 
 /* 드림북 */
 #book{width:min(760px,96vw);background:#2a3a8f;border-radius:20px}
+#book .bhead{position:sticky;top:0;z-index:5;background:#2a3a8f;padding-top:4px}
+#book .bx{width:auto;padding:0 14px;border-radius:999px;font:15px "Jua";background:#fffaf0;color:#24306e;cursor:pointer}
 .bk{padding:18px}
 .bhead{display:flex;align-items:center;gap:10px;color:#fff;margin-bottom:12px}
 .bhead h3{margin:0;font-size:18px;flex:1}
@@ -717,7 +719,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 </dialog>
 <dialog id="book" aria-label="드림북">
   <div class="bk">
-    <div class="bhead"><h3 id="bTitle"></h3><button class="blink" id="bLink" aria-label="이 드림북 바로가기 링크 복사">링크 복사</button><button class="x" id="bClose" aria-label="드림북 닫기">×</button></div>
+    <div class="bhead"><h3 id="bTitle"></h3><button class="blink" id="bLink" aria-label="이 드림북 바로가기 링크 복사">링크 복사</button><button class="x bx" id="bClose" aria-label="드림북 닫기">닫기 ×</button></div>
     <div class="pages" id="pages" tabindex="0"></div>
     <div class="bnav"><button id="prev">이전</button><span id="pno"></span><button id="next">다음</button></div>
   </div>
@@ -1000,11 +1002,11 @@ const linkCode = d => (d.kind === 'bg' ? 'S' : 'D') + String(d.no).padStart(3,'0
 const bookLink = d => (/github\.io$/.test(location.hostname) ? location.origin + location.pathname : SITE_URL) + '#book-' + linkCode(d);
 function openBookFor(d){
   cur = d;
-  if(view.open) view.close();
+  if(view.open){ popping = true; view.close(); popping = false; reuseEntry = true; }
   document.getElementById('bTitle').textContent = '드림북 · ' + d.title;
   pages.innerHTML = pagesOf(d).join('');
   if(!book.open) book.showModal();
-  pages.scrollLeft = 0; upd(); pages.focus();
+  pages.scrollLeft = 0; book.scrollTop = 0; upd(); pages.focus({preventScroll:true});
 }
 document.getElementById('vBook').onclick = () => openBookFor(cur);
 document.getElementById('bLink').onclick = async () => {
@@ -1012,7 +1014,21 @@ document.getElementById('bLink').onclick = async () => {
   try{ await navigator.clipboard.writeText(url); say2('드림북 링크를 복사했어요'); }
   catch(e){ prompt('이 링크를 복사해 주세요', url); }
 };
-book.addEventListener('close', () => { if(/^#book-/i.test(location.hash)) history.replaceState(null, '', '#gallery'); });
+/* 휴대폰 뒤로 가기: 사이트를 떠나지 않고 맨 위 창(드림북·자세히 보기·문의·펼쳐보기)만 닫혀요 */
+const dlgStack = []; let popping = false, reuseEntry = false;
+['book','view','ask','turn'].forEach(id => {
+  const d = document.getElementById(id), show = d.showModal.bind(d);
+  d.showModal = () => { show(); if(!dlgStack.includes(d)){ dlgStack.push(d); if(reuseEntry) history.replaceState({dlg:id}, ''); else history.pushState({dlg:id}, ''); } reuseEntry = false; };
+  d.addEventListener('close', () => {
+    const i = dlgStack.indexOf(d); if(i < 0) return; dlgStack.splice(i, 1);
+    if(!popping && history.state && history.state.dlg === id) history.back();
+  });
+});
+window.addEventListener('popstate', () => {
+  const d = dlgStack[dlgStack.length - 1];
+  if(d && d.open){ popping = true; d.close(); popping = false; }
+  if(d === book && /^#book-/i.test(location.hash)) history.replaceState(null, '', '#gallery');
+});
 pages.addEventListener('scroll', upd);
 document.getElementById('prev').onclick = () => go(pageIndex()-1);
 document.getElementById('next').onclick = () => go(pageIndex()+1);
@@ -1079,7 +1095,7 @@ mainEl.addEventListener('scroll', () => {
   clearTimeout(swT);
   swT = setTimeout(() => {
     const i = Math.round(mainEl.scrollLeft / mainEl.clientWidth), id = order[i];
-    if(id && location.hash.slice(1) !== id){ fromSwipe = true; location.hash = id; }
+    if(id && !document.querySelector("dialog[open]") && location.hash.slice(1) !== id){ fromSwipe = true; location.hash = id; }
   }, 120);
 }, {passive:true});
 const relayout = () => { setStrip(); const i = Math.max(0, order.indexOf(location.hash.slice(1) || 'home')); if(isStrip()) mainEl.scrollTo({left: i * mainEl.clientWidth, behavior:'instant'}); };
