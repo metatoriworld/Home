@@ -496,12 +496,12 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 .diary .dlines p{margin:0;line-height:38px;font:17px/38px "Gowun Batang",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:420px){.diary .dlines p{font-size:14.5px;white-space:normal}}
 /* 별 데려오기: 스토리 별만 뜬 밤하늘 */
-.adsky{position:relative;width:100%;aspect-ratio:1400/996;max-width:880px;margin:0 auto 18px;border-radius:22px;overflow:hidden;background:url(sky-bg.webp) left bottom/cover no-repeat,#2c4a7c;box-shadow:inset 0 0 0 3px #fffaf0,inset 0 0 0 7px #142060,0 10px 28px #0007}
-.adsky .hang.bg .si{width:46px;opacity:.82}.adsky .hang.bg{margin-top:-23px}
+.adsky{position:relative;width:100%;aspect-ratio:4/3;margin:0;border-radius:6px;overflow:hidden;background:url(sky-bg.webp) left bottom/cover no-repeat,#2c4a7c;border:3px solid #24306e}
+.adsky .hang.bg .si{width:40px;opacity:.85}.adsky .hang.bg{margin-top:-20px}
 .adsky .adempty{position:absolute;inset:0;display:grid;place-items:center;color:#c9d3f5;font:15px "Gowun Dodum";margin:0}
 .adtext{max-width:620px;margin:0 auto;color:#eef2ff;text-shadow:0 1px 6px #0b1030;line-height:1.9}
 .adtext p{margin:0 0 6px}.adtext b{color:var(--sun);font-weight:normal;font-family:"Jua"}
-@media(min-width:1000px){#pDream{display:block}#pDream .diary{margin:0}#pDream[hidden]{display:none}#pAdopt{grid-template-columns:1.35fr .65fr;gap:36px;align-items:center}.adsky{margin:0}}
+@media(min-width:1000px){#pDream{display:block}#pDream .diary{margin:0}#pDream[hidden]{display:none}#pAdopt{display:block}#pAdopt[hidden]{display:none}#pAdopt .diary{margin:0}}
 /* 문의 팝업 */
 #ask{border:0;padding:0;background:none;width:min(420px,90vw)}
 #ask::backdrop{background:#0b1030b3;backdrop-filter:blur(3px)}
@@ -644,11 +644,17 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 
   <!-- 별 데려오기: 스토리북 -->
   <div class="fpanel" id="pAdopt" hidden>
-    <div class="adsky" id="adSky" aria-label="데려올 수 있는 스토리 별"></div>
-    <div class="adtext">
-      <p>밤하늘에는 아직 아무도 이야기를 들어 주지 못한 스토리 별들이 희미하게 떠 있어요.</p>
-      <p>별을 눌러 그 이야기를 책처럼 펼쳐 보세요.</p>
-      <p>마음에 닿은 이야기가 있다면, 책 마지막 장의 <b>별 데려오기</b>로 그 별을 데려올 수 있어요.</p>
+    <div class="diary book2">
+      <div class="dtop"><span>스토리북</span><span>이야기를 기다리는 별</span></div>
+      <div class="adsky" id="adSky" aria-label="데려올 수 있는 스토리 별"></div>
+      <p class="dbtn"><button class="btn y" id="goAdopt" type="button">별 데려오기</button></p>
+      <div class="dlines">
+        <p>밤하늘에 희미하게 떠 있는 스토리 별들은</p>
+        <p>아직 아무도 이야기를 들어 주지 못한 별이에요.</p>
+        <p>별을 누르면 그 별의 드림북이 펼쳐져요.</p>
+        <p>마음에 닿은 이야기가 있다면</p>
+        <p>그 별을 데려와 다시 불을 켜 주세요.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -1207,6 +1213,7 @@ function openAdopt(key){
   document.getElementById('askStar').textContent = d ? `${code(d)} · ${d.title}` : '';
   ask.showModal();
 }
+document.getElementById('goAdopt').onclick = () => openAdopt('');
 document.getElementById('askClose').onclick = () => ask.close();
 ask.addEventListener('click', e => { if(e.target === ask) ask.close(); });
 
