@@ -361,6 +361,11 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 .fpanel[hidden]{display:none}
 
 /* 오른쪽 아래 바로가기 */
+.cpy{border:0;background:none;color:inherit;opacity:.75;font:14px "Gowun Dodum";text-decoration:underline;text-underline-offset:3px;min-height:40px;padding:0 10px;cursor:pointer}
+.diary .cpy{color:#6a5a40;margin-top:4px}
+.newsask{margin-top:26px;padding:18px;border-radius:16px;background:#fff4cf;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}.newsask p{margin:0;font-size:15px;color:var(--ink)}.newsask .cpy{color:var(--ink)}
+.fabmenu{position:fixed;z-index:45;right:74px;display:flex;flex-direction:column;background:#fffaf0;border-radius:14px;box-shadow:0 10px 26px #0007;overflow:hidden;min-width:120px}
+.fabmenu[hidden]{display:none}.fabmenu a,.fabmenu button{border:0;background:none;text-decoration:none;color:var(--ink);font:15px "Jua";padding:12px 16px;min-height:44px;text-align:left;cursor:pointer}.fabmenu a{border-bottom:1px solid var(--line)}
 .fab{position:fixed;right:18px;bottom:22px;z-index:40;display:flex;flex-direction:column;gap:10px}
 .fab a,.fab button{border:0;padding:0;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:#fffaf0;color:var(--night);box-shadow:0 6px 18px #0006}
 .fab #fabMusic{background:#10163c;color:#9aa6d8;box-shadow:0 6px 18px #0006,inset 0 0 0 1.5px #ffffff33}
@@ -652,7 +657,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
     <div class="diary">
       <div class="dtop"><span>그림일기</span><span>날씨 · 별이 많은 밤</span></div>
       <div class="dpic" aria-hidden="true"><img src="tori-shadow.webp" alt=""></div>
-      <p class="dbtn"><a class="btn y" id="goForm" href="#" target="_blank" rel="noopener">꿈 남기기</a></p>
+      <p class="dbtn"><a class="btn y" id="goForm" href="#" target="_blank" rel="noopener">꿈 남기기</a><br><button class="cpy" type="button" data-cp="form">링크 복사</button></p>
       <div class="dlines">
         <p>오늘 밤, 당신이 꾼 꿈을 들려주세요.</p>
         <p>기억나는 장면, 느낌, 단어 몇 개도 괜찮아요.</p>
@@ -687,6 +692,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
   <h2>소식</h2>
   <p class="sub">메타토리 월드의 새 소식과 이벤트를 알려 드려요.</p>
   <ul class="notices" id="notices"></ul>
+  <div class="newsask"><p>궁금한 점이 있으면 편하게 물어봐 주세요.</p><a class="btn y" id="newsAsk" href="#" target="_blank" rel="noopener">카카오톡 1:1 문의하기</a><button class="cpy" type="button" data-cp="ask">링크 복사</button></div>
 </section>
 </main>
 
@@ -694,6 +700,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 
 <!-- 오른쪽 아래 바로가기 -->
 <audio id="bgm" src="bgm.mp3" loop preload="none"></audio>
+<div class="fabmenu" id="fabMenu" hidden><a id="fmOpen" href="#" target="_blank" rel="noopener">열기</a><button type="button" id="fmCopy">링크 복사</button></div>
 <div class="fab" aria-label="바로가기">
   <button id="fabMusic" aria-label="배경음악 켜기" aria-pressed="false" title="배경음악 · 별이 되는 꿈"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="off" d="M3 3l18 18"/></svg></button>
   <a id="fabInsta" href="#" aria-label="메타토리 월드 인스타그램" title="인스타그램"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
@@ -729,7 +736,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
     <h3>별 데려오기</h3>
     <p id="askStar" class="askstar"></p>
     <p>별 데려오기는 아직 문의로만 받고 있어요.<br>궁금한 점이 있으면 편하게 문의 주세요.</p>
-    <p class="askbtns"><a class="btn y" id="askKakao" href="#" target="_blank" rel="noopener">카카오톡 1:1 문의하기</a><button class="askclose" id="askClose" type="button">닫기</button></p>
+    <p class="askbtns"><a class="btn y" id="askKakao" href="#" target="_blank" rel="noopener">카카오톡 1:1 문의하기</a><button class="cpy" type="button" data-cp="ask">링크 복사</button><button class="askclose" id="askClose" type="button">닫기</button></p>
   </div>
 </dialog>
 <dialog id="chap" aria-label="별자리 이야기">
@@ -1258,11 +1265,34 @@ if(!location.hash) openIntro();  /* 주소로 처음 들어오면 언제나 프�
 /* 오른쪽 아래 바로가기 */
 const toast = document.getElementById('toast'); let toT;
 const say2 = t => { toast.textContent = t; toast.classList.add('on'); clearTimeout(toT); toT = setTimeout(() => toast.classList.remove('on'), 2200); };
+/* 링크 복사: 카톡 안 브라우저에서 안 열릴 때 주소를 복사해 크롬에 붙여 넣을 수 있게 */
+const LINKS = {form: FORM_URL, ask: ASK_URL, insta: INSTA_URL, comm: KAKAO_URL};
+async function copyLink(url){
+  if(!url){ say2('링크가 곧 열려요'); return; }
+  try{ await navigator.clipboard.writeText(url); say2('링크를 복사했어요'); }
+  catch(e){ prompt('이 링크를 복사해 주세요', url); }
+}
+document.addEventListener('click', e => { const c = e.target.closest('.cpy[data-cp]'); if(c){ e.preventDefault(); copyLink(LINKS[c.dataset.cp]); } });
+/* 오른쪽 아래 인스타·오픈채팅: 누르면 [열기 / 링크 복사] */
+const fabMenu = document.getElementById('fabMenu'), fmOpen = document.getElementById('fmOpen'); let fmUrl = '', fmFor = null;
+const closeFm = () => { fabMenu.hidden = true; fmFor = null; };
 [['fabInsta', INSTA_URL, '인스타그램은 곧 열려요'], ['fabComm', KAKAO_URL, '카카오 오픈채팅은 곧 열려요']].forEach(([id, url, msg]) => {
   const a = document.getElementById(id);
   if(url){ a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
-  else a.addEventListener('click', e => { e.preventDefault(); say2(msg); });
+  a.addEventListener('click', e => {
+    e.preventDefault(); e.stopPropagation();
+    if(!url){ say2(msg); return; }
+    if(fmFor === a){ closeFm(); return; }
+    fmUrl = url; fmOpen.href = url; fmFor = a;
+    const r = a.getBoundingClientRect(); fabMenu.hidden = false;
+    if(r.top < 120){ fabMenu.style.top = (r.bottom + 8) + 'px'; fabMenu.style.right = Math.max(8, innerWidth - r.right) + 'px'; }  /* 휴대폰: 아이콘이 위쪽 줄 → 아래로 */
+    else { fabMenu.style.top = Math.max(8, Math.min(innerHeight - fabMenu.offsetHeight - 8, r.top + r.height / 2 - fabMenu.offsetHeight / 2)) + 'px'; fabMenu.style.right = (innerWidth - r.left + 10) + 'px'; }
+  });
 });
+fmOpen.addEventListener('click', () => setTimeout(closeFm, 50));
+document.getElementById('fmCopy').addEventListener('click', e => { e.stopPropagation(); copyLink(fmUrl); closeFm(); });
+document.addEventListener('click', e => { if(!fabMenu.hidden && !e.target.closest('#fabMenu')) closeFm(); });
+addEventListener('scroll', closeFm, {passive: true});
 
 /* 신청하기: 꿈 남기기 / 별 데려가기 */
 const joinSeg = document.getElementById('joinSeg');
@@ -1285,7 +1315,7 @@ adSky.innerHTML = dreams.filter(isBg).sort(order2).map((d, i, arr) => {
 }).join('') || '<p class="adempty">지금은 기다리는 스토리 별이 없어요.</p>';
 adSky.addEventListener('click', e => { const b = e.target.closest('[data-key]'); if(b) openBookFor(byKey(b.dataset.key)); });
 const ask = document.getElementById('ask'), askKakao = document.getElementById('askKakao');
-if(ASK_URL) askKakao.href = ASK_URL;
+if(ASK_URL){ askKakao.href = ASK_URL; document.getElementById('newsAsk').href = ASK_URL; }
 else askKakao.addEventListener('click', e => { e.preventDefault(); say2('카카오 오픈채팅은 곧 열려요'); });
 function openAdopt(key){
   const d = byKey(key);
