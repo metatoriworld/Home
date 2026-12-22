@@ -1148,7 +1148,7 @@ book.addEventListener('close', () => { audio.pause(); if(curPlayer) setIcon(curP
 
 /* 소식 */
 const noticeRow = n => `<li><time>${esc(n[0])}</time><span>${esc(n[1])}</span></li>`;
-document.getElementById('notices').innerHTML = PINNED.map(n => `<li class="pin"><time>${n[0]}</time><span>${n[1]}</span><em>고정</em></li>`).join('') + [...notices].reverse().map(noticeRow).join('');
+document.getElementById('notices').innerHTML = PINNED.map(n => `<li class="pin"><time>${n[0]}</time><span>${n[1]}</span></li>`).join('') + [...notices].reverse().map(noticeRow).join('');
 
 
 /* 동화책 넘기기: 주소의 #이름으로 장을 바꿔요 */
