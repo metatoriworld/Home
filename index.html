@@ -506,6 +506,11 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 @media(min-width:1000px){#pDream{display:block}#pDream .diary{margin:0}#pDream[hidden]{display:none}#pAdopt{display:block}#pAdopt[hidden]{display:none}#pAdopt .diary{margin:0}}
 /* 문의 팝업 */
 #ask{border:0;padding:0;background:none;width:min(420px,90vw)}
+.nstar{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:12px;width:min(440px,92vw);padding:12px 8px 12px 16px;border-radius:16px;background:#141b47f2;color:#fff;box-shadow:0 12px 34px #0008,0 0 0 2px #ffc93c66;cursor:pointer;animation:nsIn .6s ease-out}
+.nstar[hidden]{display:none}.nsi{font-size:26px;color:var(--sun);text-shadow:0 0 12px #ffc93c}.nst{flex:1}.nst b{display:block;font:16px "Jua";line-height:1.35}.nst small{font:13px "Gowun Dodum";color:#c9d3f5}
+.nsx{border:0;background:none;color:#c9d3f5;font-size:24px;min-width:44px;min-height:44px;cursor:pointer}
+@keyframes nsIn{from{opacity:0;transform:translate(-50%,-14px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce){.nstar{animation:none}}
 .clwrap{text-align:center;margin:-4px 0 18px}.clbtn{font:15px "Jua";color:var(--ink);background:#fff4cf;border:0;border-radius:999px;padding:10px 20px;min-height:44px;cursor:pointer;box-shadow:0 4px 12px #0004}
 #clist{background:#141b47;color:#fff;width:min(720px,96vw)}.clbox{padding:16px 16px 22px}.clhead{display:flex;align-items:center;justify-content:space-between}.clhead h3{margin:0;font:20px "Jua"}.clsub{font:13.5px "Gowun Dodum";color:#c9d3f5;margin:4px 0 14px}
 .clgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -736,6 +741,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
     <p class="askbtns"><button class="askclose" id="chapClose" type="button">닫기</button></p>
   </div>
 </dialog>
+<div id="newStar" class="nstar" role="status" hidden><span class="nsi">★</span><span class="nst"><b id="nsHead"></b><small id="nsSub"></small></span><button class="nsx" id="nsClose" aria-label="닫기">×</button></div>
 <dialog id="clist" aria-label="별자리 목록">
   <div class="clbox">
     <div class="clhead"><h3>시즌 1 · 별자리 10개</h3><button class="x" id="clClose" aria-label="닫기">×</button></div>
@@ -901,6 +907,28 @@ document.getElementById('clOpen').onclick = () => {
   clDlg.showModal();
 };
 document.getElementById('clGrid').addEventListener('click', e => { const b = e.target.closest('.cli.done'); if(b) openChap(+b.dataset.chap); });
+/* 새 별 알림: 지난번에 들렀을 때보다 드림 별이 늘었으면 한 번만 띄워요 (처음 온 사람에겐 띄우지 않아요) */
+(() => {
+  const n = dreams.filter(d => d.kind === 'main').length;
+  let seen = null; try { seen = localStorage.getItem('mt-seen-stars'); localStorage.setItem('mt-seen-stars', n); } catch(e) { return; }
+  if(seen === null || +seen >= n) return;
+  const where = k => { let s = 0; for(let i = 0; i < CONSTELLATIONS.length; i++){ const c = CONSTELLATIONS[i]; if(k <= s + c.size) return {i, c, at: k - s}; s += c.size; } return null; };
+  let done = null; for(let k = +seen + 1; k <= n; k++){ const w = where(k); if(w && w.at === w.c.size) done = w; }
+  const w = where(n); if(!w) return;
+  const box = document.getElementById('newStar'), more = n - +seen;
+  document.getElementById('nsHead').textContent = done ? `${done.c.name}자리가 완성됐어요` : `${w.c.name}자리에 새 별이 ${more > 1 ? more + '개' : '하나'} 켜졌어요`;
+  document.getElementById('nsSub').textContent = done ? `제${done.i + 1}장 「${done.c.title}」 이야기가 열렸어요` : `${w.at} / ${w.c.size} · 별자리가 다 차면 이야기가 열려요`;
+  let t; const hide = () => { clearTimeout(t); box.hidden = true; };
+  const show = () => { box.hidden = false; t = setTimeout(hide, 8000); };
+  document.getElementById('nsClose').onclick = e => { e.stopPropagation(); hide(); };
+  box.onclick = () => { hide(); location.hash = '#gallery'; };
+  /* 프롤로그가 떠 있으면 닫힌 뒤에 보여 줘요 */
+  setTimeout(() => {
+    const io = document.getElementById('intro');
+    if(io && !io.hidden) new MutationObserver((m, o) => { if(io.hidden){ o.disconnect(); setTimeout(show, 500); } }).observe(io, {attributes: true, attributeFilter: ['hidden']});
+    else show();
+  }, 400);
+})();
 document.getElementById('clClose').onclick = () => clDlg.close();
 clDlg.addEventListener('click', e => { if(e.target === clDlg) clDlg.close(); });
 document.getElementById('chapClose').onclick = () => chapDlg.close();
