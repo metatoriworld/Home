@@ -729,7 +729,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
     <h3>별 데려오기</h3>
     <p id="askStar" class="askstar"></p>
     <p>별 데려오기는 아직 문의로만 받고 있어요.<br>궁금한 점이 있으면 편하게 문의 주세요.</p>
-    <p class="askbtns"><a class="btn y" id="askKakao" href="#" target="_blank" rel="noopener">카카오 오픈채팅으로 문의하기</a><button class="askclose" id="askClose" type="button">닫기</button></p>
+    <p class="askbtns"><a class="btn y" id="askKakao" href="#" target="_blank" rel="noopener">카카오톡 1:1 문의하기</a><button class="askclose" id="askClose" type="button">닫기</button></p>
   </div>
 </dialog>
 <dialog id="chap" aria-label="별자리 이야기">
@@ -766,9 +766,10 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 {
 /* 운영할 때 여기만 바꾸면 돼요 */
 const SHEET_URL = '';     // 구글 스프레드시트 접수 주소 (Apps Script 웹 앱 주소)
-const INSTA_URL = '';     // 인스타그램 주소 (오른쪽 아래 인스타 아이콘)
-const KAKAO_URL = '';     // 카카오 오픈채팅방 주소 (오른쪽 아래 말풍선 아이콘 · 별 데려오기 문의)
-const FORM_URL = '';      // 꿈 남기기 구글 폼 주소
+const INSTA_URL = 'https://www.instagram.com/metatori_world/';     // 인스타그램 주소 (오른쪽 아래 인스타 아이콘)
+const KAKAO_URL = 'https://open.kakao.com/o/giDA6Wee';     // 카카오 오픈채팅 커뮤니티 (오른쪽 아래 말풍선 아이콘)
+const ASK_URL = 'https://open.kakao.com/me/metatori_world';     // 카카오톡 1:1 문의 (별 데려오기 문의 버튼)
+const FORM_URL = 'https://forms.gle/pUc9rBhBHmK9CdGR9';      // 꿈 남기기 구글 폼 주소
 
 const notices = [
   ['12.22', '메타토리 월드가 정식으로 문을 열었어요. 당신의 첫 번째 꿈을 기다리고 있어요.']
@@ -1284,7 +1285,7 @@ adSky.innerHTML = dreams.filter(isBg).sort(order2).map((d, i, arr) => {
 }).join('') || '<p class="adempty">지금은 기다리는 스토리 별이 없어요.</p>';
 adSky.addEventListener('click', e => { const b = e.target.closest('[data-key]'); if(b) openBookFor(byKey(b.dataset.key)); });
 const ask = document.getElementById('ask'), askKakao = document.getElementById('askKakao');
-if(KAKAO_URL) askKakao.href = KAKAO_URL;
+if(ASK_URL) askKakao.href = ASK_URL;
 else askKakao.addEventListener('click', e => { e.preventDefault(); say2('카카오 오픈채팅은 곧 열려요'); });
 function openAdopt(key){
   const d = byKey(key);
