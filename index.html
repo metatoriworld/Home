@@ -151,6 +151,9 @@ main{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:10px 20p
 .notices{list-style:none;padding:0;margin:0}
 .notices li{display:flex;gap:18px;padding:16px 0;border-bottom:1px dashed var(--line)}
 .notices time{flex:none;color:var(--blue);font-family:"Jua"}
+.notices li.pin{align-items:flex-start;background:#ffc93c1f;border:1.5px solid #ffc93c88!important;border-radius:14px;padding:14px 14px;margin-bottom:6px}
+.notices li.pin span{flex:1}.notices li.pin a{color:var(--sun);text-underline-offset:3px;padding:4px 1px}
+.notices li.pin em{flex:none;font:11.5px "Jua";font-style:normal;color:var(--night);background:var(--sun);border-radius:999px;padding:2px 8px;align-self:flex-start}
 
 footer{position:relative;z-index:1;color:#8f9bd0;text-align:center;padding:10px 20px 30px;font-size:14px;font-family:"Gowun Dodum"}
 
@@ -783,6 +786,10 @@ const KAKAO_URL = 'https://open.kakao.com/o/giDA6Wee';     // 카카오 오픈�
 const ASK_URL = 'https://open.kakao.com/me/metatori_world';     // 카카오톡 1:1 문의 (별 데려오기 문의 버튼)
 const FORM_URL = 'https://forms.gle/pUc9rBhBHmK9CdGR9';      // 꿈 남기기 구글 폼 주소
 
+/* 상단 고정 소식: 소식 맨 위에 늘 떠 있어요 (html 그대로 들어가요) */
+const PINNED = [
+  ['🎵', '메타토리 월드 주제곡 「별이 되는 꿈」이 나왔어요<br><a href="https://kko.to/Xh_PHWrCpP" target="_blank" rel="noopener">멜론</a> · <a href="https://music.youtube.com/watch?v=FUiClxJ0zIw" target="_blank" rel="noopener">유튜브 뮤직</a>에서 들어 보세요']
+];
 const notices = [
   ['12.22', '메타토리 월드가 정식으로 문을 열었어요. 당신의 첫 번째 꿈을 기다리고 있어요.']
 ]
@@ -1141,7 +1148,7 @@ book.addEventListener('close', () => { audio.pause(); if(curPlayer) setIcon(curP
 
 /* 소식 */
 const noticeRow = n => `<li><time>${esc(n[0])}</time><span>${esc(n[1])}</span></li>`;
-document.getElementById('notices').innerHTML = [...notices].reverse().map(noticeRow).join('');
+document.getElementById('notices').innerHTML = PINNED.map(n => `<li class="pin"><time>${n[0]}</time><span>${n[1]}</span><em>고정</em></li>`).join('') + [...notices].reverse().map(noticeRow).join('');
 
 
 /* 동화책 넘기기: 주소의 #이름으로 장을 바꿔요 */
