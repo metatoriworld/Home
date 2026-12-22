@@ -363,7 +363,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 /* 오른쪽 아래 바로가기 */
 .cpy{border:0;background:none;color:inherit;opacity:.75;font:14px "Gowun Dodum";text-decoration:underline;text-underline-offset:3px;min-height:40px;padding:0 10px;cursor:pointer}
 .diary .cpy{color:#6a5a40;margin-top:4px}
-.newsask{margin-top:26px;padding:18px;border-radius:16px;background:#fff4cf;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}.newsask p{margin:0;font-size:15px;color:var(--ink)}.newsask .cpy{color:var(--ink)}
+.newsask{margin:22px 0 0;text-align:right;font:13px "Gowun Dodum";opacity:.8;display:flex;justify-content:flex-end;align-items:center;gap:4px;flex-wrap:wrap}.newsask a{color:inherit;text-underline-offset:3px;padding:10px 2px}.newsask .cpy{font-size:13px;min-height:36px;padding:0 4px}
 .fabmenu{position:fixed;z-index:45;right:74px;display:flex;flex-direction:column;background:#fffaf0;border-radius:14px;box-shadow:0 10px 26px #0007;overflow:hidden;min-width:120px}
 .fabmenu[hidden]{display:none}.fabmenu a,.fabmenu button{border:0;background:none;text-decoration:none;color:var(--ink);font:15px "Jua";padding:12px 16px;min-height:44px;text-align:left;cursor:pointer}.fabmenu a{border-bottom:1px solid var(--line)}
 .fab{position:fixed;right:18px;bottom:22px;z-index:40;display:flex;flex-direction:column;gap:10px}
@@ -692,7 +692,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
   <h2>소식</h2>
   <p class="sub">메타토리 월드의 새 소식과 이벤트를 알려 드려요.</p>
   <ul class="notices" id="notices"></ul>
-  <div class="newsask"><p>궁금한 점이 있으면 편하게 물어봐 주세요.</p><a class="btn y" id="newsAsk" href="#" target="_blank" rel="noopener">카카오톡 1:1 문의하기</a><button class="cpy" type="button" data-cp="ask">링크 복사</button></div>
+  <p class="newsask">궁금한 점은 <a id="newsAsk" href="#" target="_blank" rel="noopener">카카오톡 1:1 문의</a><span aria-hidden="true">·</span><button class="cpy" type="button" data-cp="ask">링크 복사</button></p>
 </section>
 </main>
 
