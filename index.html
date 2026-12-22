@@ -698,6 +698,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
     <div class="tags" id="vTags"></div>
     <div class="row">
       <button class="sm" id="vClose">닫기</button>
+      <button class="sm" id="vShare">공유하기</button>
       <button class="sm y" id="vBook">드림북 펼치기</button>
     </div>
   </div>
@@ -959,6 +960,16 @@ function openBookFor(d){
   pages.scrollLeft = 0; book.scrollTop = 0; upd(); pages.focus({preventScroll:true});
 }
 document.getElementById('vBook').onclick = () => openBookFor(cur);
+/* 자세히 보기 → 공유하기: 휴대폰은 공유 창, 안 되는 기기는 링크 복사 */
+document.getElementById('vShare').onclick = async () => {
+  const d = cur, url = bookLink(d), title = `메타토리 월드 · ${code(d)} ${d.title}`;
+  if(navigator.share){
+    try{ await navigator.share({title, text: `${title}\n꿈이 별이 된 이야기, 드림북으로 펼쳐 보세요.`, url}); return; }
+    catch(e){ if(e && e.name === 'AbortError') return; }
+  }
+  try{ await navigator.clipboard.writeText(url); say2('드림북 링크를 복사했어요. 원하는 곳에 붙여 넣어 공유하세요'); }
+  catch(e){ prompt('이 링크를 복사해 주세요', url); }
+};
 document.getElementById('bLink').onclick = async () => {
   const url = bookLink(cur);
   try{ await navigator.clipboard.writeText(url); say2('드림북 링크를 복사했어요'); }
