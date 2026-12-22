@@ -253,13 +253,14 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 .pages{align-items:stretch}
 #book .pages .pg{height:calc(100dvh - 190px);min-height:0;max-height:760px;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin;touch-action:pan-x pan-y}
 #book .pages .pg.center,#book .pages .pg.cover{justify-content:safe center}
-#book .bpic{width:auto;height:min(46vh,380px);max-width:100%}
+#book .bpic{width:min(100%,calc(56dvh * .8),400px);height:auto;aspect-ratio:4/5}
+#book .dpg{padding-left:16px;padding-right:16px}#book .dpg .k{margin-left:18px}
 #book .pcard .pbig{max-width:150px}.pcard .phead{margin-bottom:8px}
 #book .prof{font-size:14.5px;gap:3px 10px;line-height:1.6}
 #book .interp{font-size:14.5px;line-height:1.75}
 #book .odesc2{font-size:13.5px;line-height:1.7}.md2{font-size:13px}
 #book .lyrics{max-height:none}
-.bpic{position:relative;width:min(100%,300px);aspect-ratio:4/5;margin:4px auto 0;overflow:hidden;background:none;-webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 46%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 46%,#000 62%,transparent 100%)}.bpic img{width:100%;height:100%;object-fit:cover;display:block;mix-blend-mode:multiply}
+.bpic{position:relative;width:min(100%,300px);aspect-ratio:4/5;margin:4px auto 0;overflow:hidden;background:none;-webkit-mask-image:radial-gradient(ellipse 80% 78% at 50% 46%,#000 68%,transparent 100%);mask-image:radial-gradient(ellipse 80% 78% at 50% 46%,#000 68%,transparent 100%)}.bpic img{width:100%;height:100%;object-fit:cover;display:block;mix-blend-mode:multiply}
 .dpg{align-items:center}.dpg .k{align-self:flex-start}
 .dl2{margin-top:14px;text-align:center}.dl2 p{display:inline-block;font-size:17px;line-height:2.2;padding:0 6px;background:repeating-linear-gradient(transparent 0 34px,#d8c9a6 34px 36px)}.dl2 p+p{margin-left:0}.dl2 p{display:block;width:max-content;max-width:100%;margin:0 auto}
 .lastq{position:absolute;left:0;right:0;top:38%;text-align:center;padding:0 18px}.lastq .big{font-size:21px}.lastq p:last-child{font-size:14px;color:#6a6890;margin-top:6px}
