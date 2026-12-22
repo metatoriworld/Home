@@ -506,6 +506,20 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 @media(min-width:1000px){#pDream{display:block}#pDream .diary{margin:0}#pDream[hidden]{display:none}#pAdopt{display:block}#pAdopt[hidden]{display:none}#pAdopt .diary{margin:0}}
 /* 문의 팝업 */
 #ask{border:0;padding:0;background:none;width:min(420px,90vw)}
+.clwrap{text-align:center;margin:-4px 0 18px}.clbtn{font:15px "Jua";color:var(--ink);background:#fff4cf;border:0;border-radius:999px;padding:10px 20px;min-height:44px;cursor:pointer;box-shadow:0 4px 12px #0004}
+#clist{background:#141b47;color:#fff;width:min(720px,96vw)}.clbox{padding:16px 16px 22px}.clhead{display:flex;align-items:center;justify-content:space-between}.clhead h3{margin:0;font:20px "Jua"}.clsub{font:13.5px "Gowun Dodum";color:#c9d3f5;margin:4px 0 14px}
+.clgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cli{position:relative;border:0;padding:0;background:none;color:#fff;text-align:left;font:inherit}
+.cli .pv{position:relative;aspect-ratio:1400/996;border-radius:12px;overflow:hidden;background:url(sky-bg.webp) left bottom/cover no-repeat,#2c4a7c}
+.cli svg{position:absolute;inset:0;width:100%;height:100%}.cli line{stroke:#fff4cf;stroke-opacity:.25;stroke-width:1.2;stroke-dasharray:3 4;vector-effect:non-scaling-stroke}.cli line.on{stroke-opacity:.7}
+.cli circle{fill:#fff4cf;opacity:.45}.cli circle.on{fill:#ffc93c;opacity:1}
+.cli b{display:block;font:15px "Jua";margin-top:6px}.cli small{font:12.5px "Gowun Dodum";color:#c9d3f5}
+.cli.lock .pv>*{filter:blur(7px)}.cli.lock .pv::after{content:"비밀";position:absolute;inset:0;display:grid;place-items:center;font:16px "Jua";color:#fff4cfcc;background:#0b103055}
+.cli.lock b{filter:blur(5px)}.cli.done{cursor:pointer}.cli.done .pv{box-shadow:0 0 0 2px var(--sun)}
+#chap{border:0;padding:0;background:none;width:min(440px,90vw)}#chap::backdrop{background:#0b1030b3;backdrop-filter:blur(3px)}
+.chapt{font:16px "Jua";color:#c9792e;margin:0 0 12px!important}.chaps{text-align:left;font-size:16px;line-height:1.95!important;border-top:2px dashed var(--line);padding-top:14px}
+.chapbtn{position:absolute;right:10px;bottom:10px;max-width:calc(100% - 20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:3;font:12.5px "Jua";color:#fff4cf;background:#0b103088;padding:5px 11px;border-radius:999px;border:0}
+.chapbtn.open{background:var(--sun);color:var(--ink);cursor:pointer;min-height:36px;box-shadow:0 3px 10px #0005}
 #ask::backdrop{background:#0b1030b3;backdrop-filter:blur(3px)}
 .askbox{background:#fffaf0;border-radius:20px;padding:26px 22px 22px;text-align:center;color:var(--ink);box-shadow:0 20px 50px #0009}
 .askbox h3{margin:0 0 6px;font:24px "Jua";color:#24306e}
@@ -606,6 +620,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
   <h2>꿈의 밤하늘</h2>
   <p class="sub">또렷하게 빛나는 별은 이야기를 들어 준 사람이 있는 드림 별, 희미하게 깜빡이는 별은 아직 아무도 이야기를 들어 주지 못한 스토리 별이에요. 별을 눌러 보세요.</p>
   <div class="sky" id="sky"></div>
+  <p class="clwrap"><button class="clbtn" id="clOpen" type="button">별자리 목록 보기</button></p>
   <div class="legend"><span><i class="lm"></i>드림 별 · 이야기를 들어 준 사람이 있어요</span><span><i class="lb"></i>스토리 별 · 들어 줄 사람을 기다려요</span></div>
   <div class="tools">
     <div class="seg" id="kindSeg" role="group" aria-label="별 종류">
@@ -712,6 +727,22 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
     <p class="askbtns"><a class="btn y" id="askKakao" href="#" target="_blank" rel="noopener">카카오 오픈채팅으로 문의하기</a><button class="askclose" id="askClose" type="button">닫기</button></p>
   </div>
 </dialog>
+<dialog id="chap" aria-label="별자리 이야기">
+  <div class="askbox chapbox">
+    <p class="askstar" id="chapNo"></p>
+    <h3 id="chapName"></h3>
+    <p class="chapt" id="chapTitle"></p>
+    <p class="chaps" id="chapStory"></p>
+    <p class="askbtns"><button class="askclose" id="chapClose" type="button">닫기</button></p>
+  </div>
+</dialog>
+<dialog id="clist" aria-label="별자리 목록">
+  <div class="clbox">
+    <div class="clhead"><h3>시즌 1 · 별자리 10개</h3><button class="x" id="clClose" aria-label="닫기">×</button></div>
+    <p class="clsub">별자리가 다 차면 그 장의 메타토리 이야기가 열려요. 아직 시작하지 않은 별자리는 비밀이에요.</p>
+    <div class="clgrid" id="clGrid"></div>
+  </div>
+</dialog>
 <dialog id="turn" aria-label="메타토리 펼쳐보기">
   <div class="tk">
     <div class="bhead"><h3>메타토리 펼쳐보기</h3><button class="x" id="turnClose" aria-label="닫기">×</button></div>
@@ -777,10 +808,20 @@ const STAR = 'M12 1l2.8 7.6L22 12l-7.2 3.2L12 23l-2.8-7.8L2 12l7.2-3.4z';
 const sky = document.getElementById('sky');
 const PSTAR = 'M12 2.2c.5 0 .9.3 1.1.7l2.3 4.7 5.2.8c1 .1 1.3 1.3.6 2l-3.8 3.7.9 5.2c.2 1-.8 1.7-1.7 1.2L12 18l-4.6 2.5c-.9.5-1.9-.2-1.7-1.2l.9-5.2-3.8-3.7c-.7-.7-.3-1.9.6-2l5.2-.8 2.3-4.7c.2-.4.6-.7 1.1-.7z';
 const pastel = (h, k = .38) => '#' + [1,3,5].map(i => Math.round(parseInt(h.slice(i,i+2),16) * (1-k) + 255 * k).toString(16).padStart(2,'0')).join('');
-/* 밤하늘: 별은 차례대로 별자리를 채워요. 한 별자리가 다 차면 다음 별자리가 시작돼요.
-   새 별자리를 열 때 CONSTELLATIONS에 이름만 하나 더 넣으면 돼요. */
+/* 밤하늘 · 시즌 1: 드림 별 100개 = 별자리 10개. 별은 D 번호 순서대로 별자리를 채우고,
+   한 별자리가 다 차면 그 장의 메타토리 이야기가 열려요. 다음 시즌은 CONSTELLATIONS에 이어 붙이면 돼요.
+   pts = 별 자리(가로 %, 세로 %), edges = 이어지는 선(별 번호 쌍). 왼쪽 아래 달 자리는 비워 둠 */
 const CONSTELLATIONS = [
-  {name: '○○', size: 17},   /* 첫 번째 별자리 · 이름은 정해지면 바꾸기 */
+  {"name":"안대","size":5,"title":"조용해진 하늘","story":"안대를 쓴 아기 박쥐 메타토리는 별을 본 적이 없어요. 대신 별이 반짝일 때 나는 작은 소리를 들으며 잠들었죠. 어느 밤, 그 소리가 하나둘 멈췄어요. 메타토리는 소리를 찾아 잠든 사람들의 꿈속으로 날아 들어갔어요.","pts":[[43.0,47.4],[53.4,37.2],[65.0,45.4],[76.6,37.2],[87.0,47.4]],"edges":[[0,1],[1,2],[2,3],[3,4]]},
+  {"name":"귀","size":8,"title":"듣는 법","story":"꿈들은 저마다 하고 싶은 말이 있었어요. 메타토리는 끝까지 들어 주었어요. 다 들려준 꿈은 색을 되찾고 하늘로 올라갔어요. 보이지 않아서, 더 잘 들을 수 있었어요.","pts":[[46.4,42.6],[53.4,30.4],[60.4,42.6],[53.4,53.5],[69.6,42.6],[76.6,30.4],[83.6,42.6],[76.6,53.5]],"edges":[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4]]},
+  {"name":"첫토리","size":12,"title":"마음이 태어나다","story":"한 꿈을 다 들어 준 날, 그 꿈에 남은 마음이 작은 몸을 얻었어요. 메타토리를 꼭 닮은 첫 토리였어요. 그날부터 꿈 하나를 들을 때마다 토리가 하나씩 태어나 곁을 지켰어요.","pts":[[65.0,18.2],[79.8,22.9],[85.4,33.8],[79.8,44.7],[65.0,48.8],[50.2,44.7],[44.6,33.8],[50.2,22.9],[55.7,54.9],[74.3,54.9],[72.4,69.8],[57.6,69.8]],"edges":[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,0],[8,9],[9,10],[10,11],[11,8]]},
+  {"name":"날개","size":7,"title":"더 높이","story":"작은 날개로는 높은 하늘까지 갈 수 없었어요. 토리들이 날개 끝을 함께 밀어 주자, 메타토리는 처음으로 구름 위까지 날아올랐어요.","pts":[[40.6,37.2],[49.9,27.7],[55.7,41.3],[65.0,29.0],[74.3,41.3],[80.1,27.7],[89.4,37.2]],"edges":[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]]},
+  {"name":"등불","size":10,"title":"소리 없는 별들","story":"구름 위에는 아무 소리도 내지 않는 별이 가득했어요. 누군가 꾸었지만 아무도 들어 주지 않은 꿈들이었죠. 메타토리는 그 곁에 등불 하나를 걸어 두었어요. 언젠가 누군가 데리러 올 수 있게.","pts":[[65.0,16.8],[58.0,26.3],[72.0,26.3],[54.6,39.9],[75.4,39.9],[65.0,45.4],[55.7,56.2],[74.3,56.2],[60.4,67.1],[69.6,67.1]],"edges":[[0,1],[1,3],[3,6],[6,8],[8,9],[9,7],[7,4],[4,2],[2,0]]},
+  {"name":"다리","size":15,"title":"모르는 사이","story":"서로 모르는 사람들의 꿈이 같은 별자리에 나란히 놓였어요. 별과 별 사이에 빛의 다리가 놓이자, 꿈들은 처음으로 혼자가 아니었어요.","pts":[[39.5,59.0],[44.1,48.1],[49.9,39.9],[56.9,34.5],[65.0,32.4],[73.1,34.5],[80.1,39.9],[85.9,48.1],[90.5,59.0],[45.3,64.4],[53.4,64.4],[61.5,64.4],[68.5,64.4],[76.6,64.4],[84.7,64.4]],"edges":[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[0,9],[9,10],[10,11],[11,12],[12,13],[13,14],[14,8]]},
+  {"name":"잿빛구름","size":9,"title":"잊음의 구름","story":"잿빛 구름이 몰려와 별들을 덮기 시작했어요. 꿈을 잊게 만드는 구름이었죠. 아홉 개의 별이 서로 손을 잡고 버티는 동안, 메타토리는 무언가를 떠올렸어요.","pts":[[43.0,53.5],[45.3,41.3],[53.4,34.5],[61.5,27.7],[70.8,29.0],[77.8,35.8],[85.9,39.9],[88.2,52.2],[65.0,57.6]],"edges":[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,0]]},
+  {"name":"오르골","size":13,"title":"기억의 노래","story":"토리들이 저마다 자기가 태어난 꿈의 노래를 불렀어요. 노래가 겹겹이 쌓이자 구름이 걷히고, 잊혔던 꿈들이 하나둘 다시 기억났어요.","pts":[[49.9,48.1],[80.1,48.1],[80.1,68.5],[49.9,68.5],[49.9,41.3],[80.1,41.3],[83.6,57.6],[89.4,53.5],[55.7,30.4],[61.5,25.0],[68.5,29.0],[74.3,20.9],[65.0,16.8]],"edges":[[4,5],[5,1],[1,2],[2,3],[3,0],[0,4],[0,1],[2,6],[6,7],[8,9],[9,10],[10,11],[9,12]]},
+  {"name":"열쇠","size":6,"title":"작은 열쇠","story":"구름이 걷힌 자리에서 작은 열쇠 하나가 반짝였어요. 메타토리의 안대 끈에 꼭 맞는 크기였어요. 메타토리는 열쇠를 꼭 쥐었지만, 아직은 쓰지 않았어요.","pts":[[45.3,44.0],[52.2,34.5],[52.2,53.5],[69.6,44.0],[85.9,44.0],[85.9,53.5]],"edges":[[0,1],[1,3],[3,2],[2,0],[3,4],[4,5]]},
+  {"name":"새벽별","size":15,"title":"첫 번째 빛","story":"백 번째 꿈이 별이 되던 새벽, 안대 틈으로 아주 희미한 빛이 스며들었어요. 메타토리가 처음 본 별 하나였어요. 그리고 그 너머 더 먼 하늘에, 아직 소리 없는 별이 셀 수 없이 많았어요.","pts":[[65.0,44.0],[65.0,15.4],[82.4,23.6],[89.4,44.0],[82.4,64.4],[65.0,72.6],[47.6,64.4],[40.6,44.0],[47.6,23.6],[65.0,30.4],[74.9,37.2],[74.9,50.8],[65.0,57.6],[55.1,50.8],[55.1,37.2]],"edges":[[0,9],[9,1],[0,10],[10,2],[0,11],[11,4],[0,12],[12,5],[0,13],[13,6],[0,14],[14,8],[0,3],[0,7]]}
 ];
 const STAR_COUNT_DEFAULT = 17;
 /* 별자리 모양: 17개 자리 (가로 %, 세로 %). 왼쪽 아래 달 자리는 비워 둠 */
@@ -792,16 +833,16 @@ function drawSky(){
   const waiting = dreams.filter(isBg).sort((a, b) => a.no - b.no);
   const panels = []; let i = 0, c = 0;
   while(i < shown.length || c === 0){
-    const cfg = CONSTELLATIONS[c] || {name: `${c + 1}번째`, size: STAR_COUNT_DEFAULT};
+    const cfg = CONSTELLATIONS[c] || {name: `${c + 1}번째`, size: STAR_COUNT_DEFAULT, pts: SHAPE, edges: SHAPE.slice(1).map((_, k) => [k, k + 1])};
     panels.push({cfg, idx: c, list: shown.slice(i, i + cfg.size)});
     i += cfg.size; c++;
   }
   sky.innerHTML = panels.map(({cfg, idx, list}) => {
     const n = cfg.size, last = idx === panels.length - 1;
-    const pos = new Map(list.map((d, k) => [d, {x: SHAPE[k][0], y: SHAPE[k][1]}]));
+    const PT = cfg.pts, pos = new Map(list.map((d, k) => [d, {x: PT[k][0], y: PT[k][1]}]));
     if(last){  /* 스토리 별: 드림 별 곁에 흩어 두기 */
       const anchors = list.length ? list.map(d => pos.get(d)) : [{x: 55, y: 45}];
-      const taken = [...pos.values(), ...[...pos.values()].map(p => ({x: p.x, y: p.y + 9})), ...SHAPE.slice(list.length, n).map(([x, y]) => ({x, y}))];
+      const taken = [...pos.values(), ...[...pos.values()].map(p => ({x: p.x, y: p.y + 9})), ...PT.slice(list.length, n).map(([x, y]) => ({x, y}))];
       waiting.forEach((d, k) => {
         const rnd = seedRand(keyOf(d)), a0 = anchors[k % anchors.length];
         let best = null, bestD = -1;
@@ -817,8 +858,8 @@ function drawSky(){
     }
     const members = last ? [...list, ...waiting] : list;
     const segs = [];
-    for(let k = 1; k < n; k++){ const on = k < list.length; segs.push(`<line class="${on ? 'on' : ''}" x1="${SHAPE[k-1][0]}" y1="${SHAPE[k-1][1]}" x2="${SHAPE[k][0]}" y2="${SHAPE[k][1]}"/>`); }
-    const empties = SHAPE.slice(list.length, n).map(([x, y]) => `<i class="slot" style="left:${x}%;top:${y}%"></i>`).join('');
+    cfg.edges.forEach(([a, b]) => { const on = a < list.length && b < list.length; segs.push(`<line class="${on ? 'on' : ''}" x1="${PT[a][0]}" y1="${PT[a][1]}" x2="${PT[b][0]}" y2="${PT[b][1]}"/>`); });
+    const empties = PT.slice(list.length, n).map(([x, y]) => `<i class="slot" style="left:${x}%;top:${y}%"></i>`).join('');
     const stars = members.map((d, i) => {
       const p = pos.get(d);
     const bg = isBg(d);
@@ -827,11 +868,43 @@ function drawSky(){
     const tag = (bg || !d.owner) ? code(d) : `${code(d)} · ${esc(d.owner)}`;
     return `<button class="hang ${bg?'bg':'main'}${!bg && i === list.length - 1 ? ' newest' : ''} card-open" data-key="${keyOf(d)}" style="left:${p.x}%;top:${p.y}%;animation-delay:-${(i*1.3).toFixed(1)}s" aria-label="${code(d)} ${esc(d.title)} · ${bg?'이야기를 기다리는 스토리 별':'드림 별'}">${star}<span class="tag">${tag}</span></button>`;
     }).join('');
-    return `<div class="mpanel many"><span class="mlabel">${last ? '이번 별자리' : `${idx + 1}번째 별자리`} · ${esc(cfg.name)}자리 <b>${list.length} / ${n}</b></span><svg class="cline" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${segs.join('')}</svg>${empties}${stars}</div>`;
+    return `<div class="mpanel many"><span class="mlabel">${last ? '이번 별자리' : `${idx + 1}번째 별자리`} · ${esc(cfg.name)}자리 <b>${list.length} / ${n}</b></span><svg class="cline" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${segs.join('')}</svg>${empties}${stars}${cfg.story ? (list.length >= n ? `<button class="chapbtn open" data-chap="${idx}">제${idx + 1}장 「${esc(cfg.title)}」 이야기 열기</button>` : `<span class="chapbtn">제${idx + 1}장 「${esc(cfg.title)}」 · 잠김</span>`) : ''}</div>`;
   }).join('');
   requestAnimationFrame(() => { sky.scrollLeft = sky.scrollWidth; });  /* 지금 채우는 별자리부터 */
 }
 drawSky();
+const chapDlg = document.getElementById('chap');
+function openChap(i){
+  const c = CONSTELLATIONS[i];
+  document.getElementById('chapNo').textContent = `시즌 1 · 제${i + 1}장 · 별 ${c.size}개`;
+  document.getElementById('chapName').textContent = `${c.name}자리`;
+  document.getElementById('chapTitle').textContent = `「${c.title}」`;
+  document.getElementById('chapStory').textContent = c.story;
+  chapDlg.showModal();
+}
+sky.addEventListener('click', e => { const b = e.target.closest('.chapbtn.open'); if(b) openChap(+b.dataset.chap); });
+/* 별자리 목록: 다 찬 별자리는 이야기를 열고, 채우는 중인 별자리는 모양만, 아직 시작 안 한 별자리는 흐리게 숨겨요 */
+const clDlg = document.getElementById('clist');
+document.getElementById('clOpen').onclick = () => {
+  let lit = dreams.filter(d => d.kind === 'main').length;
+  document.getElementById('clGrid').innerHTML = CONSTELLATIONS.map((c, i) => {
+    const got = Math.max(0, Math.min(c.size, lit)); lit -= c.size;
+    return {c, i, got};
+  }).map((o, _, arr) => {
+    const {c, i, got} = o, prevDone = i === 0 || arr[i - 1].got >= arr[i - 1].c.size;
+    const st = got >= c.size ? 'done' : prevDone ? 'now' : 'lock';
+    const ln = c.edges.map(([a, b]) => `<line class="${a < got && b < got ? 'on' : ''}" x1="${c.pts[a][0]}" y1="${c.pts[a][1]}" x2="${c.pts[b][0]}" y2="${c.pts[b][1]}"/>`).join('');
+    const pt = c.pts.map(([x, y], j) => `<circle class="${j < got ? 'on' : ''}" cx="${x}" cy="${y}" r="${j < got ? 1.4 : 1}"/>`).join('');
+    const sub = st === 'done' ? `「${esc(c.title)}」 · 눌러서 이야기 보기` : st === 'now' ? `채우는 중 ${got} / ${c.size} · 이야기는 잠겨 있어요` : `별 ${c.size}개 · 아직 비밀이에요`;
+    return `<button class="cli ${st}" ${st === 'done' ? `data-chap="${i}"` : 'disabled'} type="button"><div class="pv"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${ln}${pt}</svg></div><b>제${i + 1}장 ${st === 'lock' ? '○○' : esc(c.name)}자리</b><small>${sub}</small></button>`;
+  }).join('');
+  clDlg.showModal();
+};
+document.getElementById('clGrid').addEventListener('click', e => { const b = e.target.closest('.cli.done'); if(b) openChap(+b.dataset.chap); });
+document.getElementById('clClose').onclick = () => clDlg.close();
+clDlg.addEventListener('click', e => { if(e.target === clDlg) clDlg.close(); });
+document.getElementById('chapClose').onclick = () => chapDlg.close();
+chapDlg.addEventListener('click', e => { if(e.target === chapDlg) chapDlg.close(); });
 
 /* 별 목록 */
 const grid = document.getElementById('grid'), count = document.getElementById('count');
@@ -977,7 +1050,7 @@ document.getElementById('bLink').onclick = async () => {
 };
 /* 휴대폰 뒤로 가기: 사이트를 떠나지 않고 맨 위 창(드림북·자세히 보기·문의·펼쳐보기)만 닫혀요 */
 const dlgStack = []; let popping = false, reuseEntry = false;
-['book','view','ask','turn'].forEach(id => {
+['book','view','ask','turn','chap','clist'].forEach(id => {
   const d = document.getElementById(id), show = d.showModal.bind(d);
   d.showModal = () => { show(); if(!dlgStack.includes(d)){ dlgStack.push(d); if(reuseEntry) history.replaceState({dlg:id}, ''); else history.pushState({dlg:id}, ''); } reuseEntry = false; };
   d.addEventListener('close', () => {
