@@ -700,7 +700,6 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 
 <!-- 오른쪽 아래 바로가기 -->
 <audio id="bgm" src="bgm.mp3" loop preload="none"></audio>
-<div class="fabmenu" id="fabMenu" hidden><a id="fmOpen" href="#" target="_blank" rel="noopener">열기</a><button type="button" id="fmCopy">링크 복사</button></div>
 <div class="fab" aria-label="바로가기">
   <button id="fabMusic" aria-label="배경음악 켜기" aria-pressed="false" title="배경음악 · 별이 되는 꿈"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="off" d="M3 3l18 18"/></svg></button>
   <a id="fabInsta" href="#" aria-label="메타토리 월드 인스타그램" title="인스타그램"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
@@ -1273,26 +1272,12 @@ async function copyLink(url){
   catch(e){ prompt('이 링크를 복사해 주세요', url); }
 }
 document.addEventListener('click', e => { const c = e.target.closest('.cpy[data-cp]'); if(c){ e.preventDefault(); copyLink(LINKS[c.dataset.cp]); } });
-/* 오른쪽 아래 인스타·오픈채팅: 누르면 [열기 / 링크 복사] */
-const fabMenu = document.getElementById('fabMenu'), fmOpen = document.getElementById('fmOpen'); let fmUrl = '', fmFor = null;
-const closeFm = () => { fabMenu.hidden = true; fmFor = null; };
+/* 오른쪽 아래 인스타·오픈채팅: 누르면 바로 열려요 */
 [['fabInsta', INSTA_URL, '인스타그램은 곧 열려요'], ['fabComm', KAKAO_URL, '카카오 오픈채팅은 곧 열려요']].forEach(([id, url, msg]) => {
   const a = document.getElementById(id);
   if(url){ a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
-  a.addEventListener('click', e => {
-    e.preventDefault(); e.stopPropagation();
-    if(!url){ say2(msg); return; }
-    if(fmFor === a){ closeFm(); return; }
-    fmUrl = url; fmOpen.href = url; fmFor = a;
-    const r = a.getBoundingClientRect(); fabMenu.hidden = false;
-    if(r.top < 120){ fabMenu.style.top = (r.bottom + 8) + 'px'; fabMenu.style.right = Math.max(8, innerWidth - r.right) + 'px'; }  /* 휴대폰: 아이콘이 위쪽 줄 → 아래로 */
-    else { fabMenu.style.top = Math.max(8, Math.min(innerHeight - fabMenu.offsetHeight - 8, r.top + r.height / 2 - fabMenu.offsetHeight / 2)) + 'px'; fabMenu.style.right = (innerWidth - r.left + 10) + 'px'; }
-  });
+  else a.addEventListener('click', e => { e.preventDefault(); say2(msg); });
 });
-fmOpen.addEventListener('click', () => setTimeout(closeFm, 50));
-document.getElementById('fmCopy').addEventListener('click', e => { e.stopPropagation(); copyLink(fmUrl); closeFm(); });
-document.addEventListener('click', e => { if(!fabMenu.hidden && !e.target.closest('#fabMenu')) closeFm(); });
-addEventListener('scroll', closeFm, {passive: true});
 
 /* 신청하기: 꿈 남기기 / 별 데려가기 */
 const joinSeg = document.getElementById('joinSeg');
