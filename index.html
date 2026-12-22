@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>메타토리 월드</title>
+<meta name="description" content="당신의 꿈이 별이 됩니다. 꿈을 들려주면 그림일기 동화와 작은 토리 캐릭터로 태어나 밤하늘의 별이 돼요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="메타토리 월드">
+<meta property="og:title" content="메타토리 월드 · 당신의 꿈이 별이 됩니다">
+<meta property="og:description" content="꿈을 들려주면 그림일기 동화와 작은 토리로 태어나 밤하늘의 별이 돼요.">
+<meta property="og:url" content="https://metatoriworld.github.io/Home/">
+<meta property="og:image" content="https://metatoriworld.github.io/Home/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="메타토리 월드 공식 홈페이지 시안입니다. 세계관 프롤로그가 인트로로 한 장면씩 흐르고, 들어가면 동화책처럼 메타토리 소개, 두 가지 별(이야기를 들어 준 사람이 있는 드림 별과 아직 이야기를 기다리는 스토리 별) 이야기, 밤하늘 갤러리가 이어집니다. 스토리 별의 토리는 검은 그림자로 숨어 있고, 꿈 남기기와 별 데려가기 신청서가 있습니다. 파란 아기 박쥐 캐릭터와 노란 별빛의 밤하늘 사이트입니다.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -187,6 +197,11 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 .sm.y{background:var(--sun);border-color:var(--sun);color:var(--night)}
 
 /* 드림북 */
+.swipe{position:absolute;left:50%;top:76%;transform:translate(-50%,-50%);z-index:6;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:6px;filter:drop-shadow(0 6px 14px #0007)}
+.swipe[hidden]{display:none}.swipe svg{width:64px;height:64px;animation:swp 1.4s ease-in-out infinite}
+.swipe span{font:14px "Jua";color:#fffaf0;background:#141b47cc;padding:5px 12px;border-radius:999px}
+@keyframes swp{0%{transform:translateX(34px) rotate(-8deg);opacity:0}15%{opacity:1}70%{transform:translateX(-34px) rotate(-14deg);opacity:1}100%{transform:translateX(-40px) rotate(-14deg);opacity:0}}
+#book .bk{position:relative}
 #book{width:min(760px,96vw);background:#2a3a8f;border-radius:20px}
 #book .bhead{position:sticky;top:0;z-index:5;background:#2a3a8f;padding-top:4px}
 #book .bx{width:auto;padding:0 14px;border-radius:999px;font:15px "Jua";background:#fffaf0;color:#24306e;cursor:pointer}
@@ -800,6 +815,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
   <div class="bk">
     <div class="bhead"><h3 id="bTitle"></h3><button class="blink" id="bLink" aria-label="이 드림북 바로가기 링크 복사">링크 복사</button><button class="x bx" id="bClose" aria-label="드림북 닫기">닫기 ×</button></div>
     <div class="pages" id="pages" tabindex="0"></div>
+    <div class="swipe" id="swipeHint" hidden aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M26 34V14a4 4 0 0 1 8 0v16l12 2.4a5 5 0 0 1 4 5.6L48 52a6 6 0 0 1-6 5H30a6 6 0 0 1-4.8-2.4L16 42.6a3.6 3.6 0 0 1 5.2-5L26 42z" fill="#fffaf0" stroke="#24306e" stroke-width="2.4" stroke-linejoin="round"/></svg><span>옆으로 넘겨 보세요</span></div>
     <div class="bnav"><button id="prev">이전</button><span id="pno"></span><button id="next">다음</button></div>
   </div>
 </dialog>
@@ -1158,6 +1174,10 @@ function openBookFor(d){
   pages.innerHTML = (d.book === 2 ? pagesOf2(d) : pagesOf(d)).join('');
   if(!book.open) book.showModal();
   pages.scrollLeft = 0; book.scrollTop = 0; upd(); pages.focus({preventScroll:true});
+  /* 손가락 안내: 한 번 넘겨 보기 전까지 책을 열 때마다 잠깐 보여요 */
+  let swiped = false; try { swiped = localStorage.getItem('mt-swiped') === '1'; } catch(e) {}
+  const sh = document.getElementById('swipeHint'); clearTimeout(sh._t);
+  if(!swiped){ sh.hidden = false; sh._t = setTimeout(() => sh.hidden = true, 4200); }
 }
 document.getElementById('vBook').onclick = () => openBookFor(cur);
 /* 자세히 보기 → 공유하기: 휴대폰은 공유 창, 안 되는 기기는 링크 복사 */
@@ -1190,7 +1210,7 @@ window.addEventListener('popstate', () => {
   if(d && d.open){ popping = true; d.close(); popping = false; }
   if(d === book && /^#book-/i.test(location.hash)) history.replaceState(null, '', '#gallery');
 });
-pages.addEventListener('scroll', upd);
+pages.addEventListener('scroll', () => { upd(); if(pageIndex() > 0){ const sh = document.getElementById('swipeHint'); sh.hidden = true; try { localStorage.setItem('mt-swiped', '1'); } catch(e) {} } });
 document.getElementById('prev').onclick = () => go(pageIndex()-1);
 document.getElementById('next').onclick = () => go(pageIndex()+1);
 book.addEventListener('keydown', e => { if(e.key==='ArrowRight'){e.preventDefault();go(pageIndex()+1)} if(e.key==='ArrowLeft'){e.preventDefault();go(pageIndex()-1)} });
