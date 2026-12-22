@@ -366,6 +366,10 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 .newsask{margin:22px 0 0;text-align:right;font:13px "Gowun Dodum";opacity:.8;display:flex;justify-content:flex-end;align-items:center;gap:4px;flex-wrap:wrap}.newsask a{color:inherit;text-underline-offset:3px;padding:10px 2px}.newsask .cpy{font-size:13px;min-height:36px;padding:0 4px}
 .fabmenu{position:fixed;z-index:45;right:74px;display:flex;flex-direction:column;background:#fffaf0;border-radius:14px;box-shadow:0 10px 26px #0007;overflow:hidden;min-width:120px}
 .fabmenu[hidden]{display:none}.fabmenu a,.fabmenu button{border:0;background:none;text-decoration:none;color:var(--ink);font:15px "Jua";padding:12px 16px;min-height:44px;text-align:left;cursor:pointer}.fabmenu a{border-bottom:1px solid var(--line)}
+.theme{text-align:center;font:14px "Gowun Dodum";color:#c9d3f5;margin:22px 0 4px;line-height:1.9}.theme a{color:var(--sun);text-underline-offset:3px;padding:6px 2px}
+.songpop{position:fixed;z-index:45;right:14px;top:calc(52px + env(safe-area-inset-top));background:#fffaf0;color:var(--ink);border-radius:14px;padding:10px 14px;font:14px "Jua";box-shadow:0 10px 26px #0007;display:flex;flex-direction:column;gap:2px;animation:nsIn .4s ease-out}
+.songpop[hidden]{display:none}.songpop span{font:13.5px "Gowun Dodum"}.songpop a{color:var(--blue);text-underline-offset:3px;display:inline-block;padding:6px 2px}
+@media(min-width:761px){.songpop{top:auto;bottom:200px;right:80px}}
 .fab{position:fixed;right:18px;bottom:22px;z-index:40;display:flex;flex-direction:column;gap:10px}
 .fab a,.fab button{border:0;padding:0;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:#fffaf0;color:var(--night);box-shadow:0 6px 18px #0006}
 .fab #fabMusic{background:#10163c;color:#9aa6d8;box-shadow:0 6px 18px #0006,inset 0 0 0 1.5px #ffffff33}
@@ -585,6 +589,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
     <dt>좋아하는 것</dt><dd>밤하늘의 별 보기</dd>
     <dt>하는 일</dt><dd>희미해진 별을 찾아가 이야기를 들어 주기</dd>
   </dl>
+  <p class="theme">🎵 메타토리 월드 주제곡 「별이 되는 꿈」<br><a href="https://kko.to/Xh_PHWrCpP" target="_blank" rel="noopener">멜론</a> · <a href="https://music.youtube.com/watch?v=FUiClxJ0zIw" target="_blank" rel="noopener">유튜브 뮤직</a></p>
   <div class="btns"><a class="btn y" href="#stars">다음 이야기 · 두 가지 별</a></div>
   <a class="again" href="#world">프롤로그 다시 보기</a>
 </div></div>
@@ -700,6 +705,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 
 <!-- 오른쪽 아래 바로가기 -->
 <audio id="bgm" src="bgm.mp3" loop preload="none"></audio>
+<div class="songpop" id="songPop" hidden>🎵 주제곡 「별이 되는 꿈」<span><a href="https://kko.to/Xh_PHWrCpP" target="_blank" rel="noopener">멜론</a> · <a href="https://music.youtube.com/watch?v=FUiClxJ0zIw" target="_blank" rel="noopener">유튜브 뮤직</a></span></div>
 <div class="fab" aria-label="바로가기">
   <button id="fabMusic" aria-label="배경음악 켜기" aria-pressed="false" title="배경음악 · 별이 되는 꿈"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="off" d="M3 3l18 18"/></svg></button>
   <a id="fabInsta" href="#" aria-label="메타토리 월드 인스타그램" title="인스타그램"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
@@ -1255,7 +1261,12 @@ function bgmOn(){
     .catch(() => { bgmWant = false; bgmIcon(); });
 }
 function bgmOff(){ bgmWant = false; bgmIcon(); clearInterval(fadeT); bgm.pause(); }
-fabMusic.addEventListener('click', () => bgmWant ? bgmOff() : bgmOn());
+const songPop = document.getElementById('songPop'); let songT;
+fabMusic.addEventListener('click', () => {
+  if(bgmWant){ bgmOff(); songPop.hidden = true; return; }
+  bgmOn(); songPop.hidden = false; clearTimeout(songT); songT = setTimeout(() => songPop.hidden = true, 6000);  /* 음악을 켜면 주제곡 음원 링크가 잠깐 떠요 */
+});
+document.addEventListener('click', e => { if(!songPop.hidden && !e.target.closest('#songPop,#fabMusic')) songPop.hidden = true; });
 document.addEventListener('visibilitychange', () => { if(document.hidden) bgm.pause(); else if(bgmWant && !(typeof audio !== 'undefined' && !audio.paused)) bgm.play().catch(()=>{}); });
 intro.addEventListener('keydown', e => { if(e.key === 'Escape') closeIntro(); });
 let seen = false; try{ seen = sessionStorage.getItem('mtIntro') === '1'; }catch(e){}
