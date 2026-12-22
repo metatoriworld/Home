@@ -254,7 +254,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 #book .pages .pg{height:calc(100dvh - 190px);min-height:0;max-height:760px;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin;touch-action:pan-x pan-y}
 #book .pages .pg.center,#book .pages .pg.cover{justify-content:safe center}
 #book .bpic{width:min(100%,calc(56dvh * .8),400px);height:auto;aspect-ratio:4/5}
-#book .dpg{padding-left:16px;padding-right:16px}#book .dpg .k{margin-left:18px}
+#book .dpg{padding-left:16px;padding-right:16px}#book .dpg .k{margin-left:clamp(36px,12%,60px);margin-top:4px}
 #book .pcard .pbig{max-width:150px}.pcard .phead{margin-bottom:8px}
 #book .prof{font-size:14.5px;gap:3px 10px;line-height:1.6}
 #book .interp{font-size:14.5px;line-height:1.75}
