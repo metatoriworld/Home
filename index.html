@@ -267,6 +267,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 .dream{font-size:18px;line-height:2;margin-bottom:22px!important}
 .interp{font-size:15.5px;line-height:1.85}.mline{margin-top:18px!important;padding:14px;border-radius:12px;background:#fff4cf;text-align:center;font-family:"Jua";color:#24306e;font-size:18px}.mline span{display:block;font:14px "Gowun Dodum";color:#6a6890;margin-top:4px}
 .say2{color:#c9792e;font-size:16px;margin-top:4px!important}.mc2{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px;box-shadow:inset 0 0 0 1px #0002}
+.pg img.shd{background:#fffaf0;object-fit:contain;padding:8%}
 .pal2{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}.pal2 span{display:flex;flex-direction:column;align-items:center;gap:4px;font:12px "Jua";color:#5a5470}.pal2 i{width:100%;aspect-ratio:1;border-radius:10px;box-shadow:inset 0 0 0 1px #0002}
 .mel2{display:flex;gap:14px;align-items:center;margin-bottom:12px}.mel2 img{width:42%;aspect-ratio:1;object-fit:cover;border-radius:8px;box-shadow:0 6px 16px #0003}.mel2 h4{margin:6px 0 2px}
 .ot{font:12px "Jua";color:#fff;background:#3fbf7f;border-radius:4px;padding:2px 7px}
@@ -1048,10 +1049,11 @@ function starsOf(d){ return Math.max(1, Math.min(5, d.stars || 1)); }
 function starRow(d){ return Array.from({length: 5}, (_, i) => `<i class="${i < starsOf(d) ? 'on' : ''}">★</i>`).join(''); }
 /* 드림북 (새 구성): 작업실과 같은 장 순서. 켜진 별까지의 장만 보여요 (★2 OST · ★3 이모티콘 · ★4 굿즈 · ★5 전시) */
 function pagesOf2(d){
-  const p = [], toc = [], n = starsOf(d), P = d.pics, C = d.char || {}, o = d.ost || {}, bg = isBg(d);
+  const bg = isBg(d), p = [], toc = [], n = bg ? 1 : starsOf(d), P = d.pics, C = d.char || {}, o = d.ost || {};
+  const TI = bg ? SHADOW : d.img;  /* 스토리 별: 별 하나까지만, 토리는 그림자로 (데려가면 모습을 드러내요) */
   const mark = l => toc.push([l, p.length]);
   const pic = (src, cls = '') => `<div class="bpic ${cls}"><img src="${esc(src)}" alt="" loading="lazy"></div>`;
-  p.push(`<div class="pg cover"><img class="pimg" src="${esc(d.img)}" alt="${esc(C.name||'')}"><div class="k">${d.ex?'예시 · ':''}${bg?'스토리 별':'드림 별'} ${code(d)}</div><h4>${esc(d.title)}</h4><p>이 꿈은 ${esc(d.mind)} 마음으로 남았습니다</p><p class="small" style="color:#c9d3f5;margin-top:14px">METATORI WORLD DREAM BOOK</p></div>`);
+  p.push(`<div class="pg cover"><img class="pimg${bg?' shd':''}" src="${esc(TI)}" alt="${bg?'아직 모습을 드러내지 않은 토리':esc(C.name||'')}"><div class="k">${d.ex?'예시 · ':''}${bg?'스토리 별':'드림 별'} ${code(d)}</div><h4>${esc(d.title)}</h4><p>이 꿈은 ${esc(d.mind)} 마음으로 남았습니다</p><p class="small" style="color:#c9d3f5;margin-top:14px">METATORI WORLD DREAM BOOK</p></div>`);
   p.push(`<div class="pg center dedi"><p class="dline">${esc(d.dedi || (d.owner ? d.owner + '님의 꿈에게' : ''))}</p></div>`);
   const tocAt = p.length; p.push('');
   mark('꿈 이야기');
@@ -1063,7 +1065,7 @@ function pagesOf2(d){
   p.push(`<div class="pg dpg center lastpg"><div class="k">마지막 장</div><div class="bpic"><img src="${esc(P + 'o8.webp')}" alt="" loading="lazy"><div class="lastq"><p class="big">${esc(d.quote)}</p><p>이 꿈은 ${esc(d.mind)} 마음으로 남았습니다.</p></div></div></div>`);
   mark('캐릭터 프로필');
   const rows = [['생일', C.birth], ['별 번호', `${code(d)} · ${d.title}`], ['태어난 꿈', C.born], ['마음', C.mind], ['성격', C.personality], ['좋아하는 것', C.likes], ['싫어하는 것', C.dislikes], ['버릇', C.habit]].filter(r => r[1]);
-  p.push(`<div class="pg pcard"><div class="k">이 꿈의 마음에서 태어난 토리</div><img class="pimg pbig" src="${esc(d.img)}" alt="${esc(C.name)}"><div class="phead"><h4>${esc(C.name)}</h4>${C.line ? `<p class="say2">“${esc(C.line)}”</p>` : ''}</div>
+  p.push(`<div class="pg pcard"><div class="k">이 꿈의 마음에서 태어난 토리</div><img class="pimg pbig${bg?' shd':''}" src="${esc(TI)}" alt="${bg?'아직 모습을 드러내지 않은 토리':esc(C.name)}"><div class="phead"><h4>${bg?'아직 이름 없는 토리':esc(C.name)}</h4>${bg ? '<p class="say2">누군가 이 이야기를 들어 주면 모습을 드러내요</p>' : C.line ? `<p class="say2">“${esc(C.line)}”</p>` : ''}</div>
     <dl class="prof">${C.main ? `<dt>메인 색</dt><dd><span class="mc2" style="background:${C.main[1]}"></span>${esc(C.main[0])}</dd>` : ''}${rows.map(r => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>
     ${(C.palette||[]).length ? `<div class="k" style="margin-top:16px">컬러 팔레트</div><div class="pal2">${C.palette.map(([c,h]) => `<span><i style="background:${h}"></i>${esc(c)}</span>`).join('')}</div>` : ''}</div>`);
   if(n >= 2){
@@ -1086,9 +1088,9 @@ function pagesOf2(d){
   }
   mark('작품');
   const a = d.art || {};
-  p.push(`<div class="pg center artpg"><div class="k">작품</div><div class="frame2"><img src="${esc(d.img)}" alt="${esc(a.title||'')}"></div>
+  p.push(`<div class="pg center artpg"><div class="k">작품</div><div class="frame2"><img class="${bg?'shd':''}" src="${esc(TI)}" alt="${esc(a.title||'')}"></div>
     <div class="label"><h4>${esc(a.title||d.title)}</h4><p class="lmeta">METATORI WORLD · ${esc((d.date||'').slice(0,4))}</p><p class="ldesc">${esc(a.note||'')}</p>
-    <p class="lfoot">${n >= 5 && d.exhibit ? '★ 오프라인 전시 · ' + esc(d.exhibit) : `${bg?'스토리 별':'드림 별'} ${code(d)} · ${esc(C.name||'')}`}</p></div></div>`);
+    <p class="lfoot">${n >= 5 && d.exhibit ? '★ 오프라인 전시 · ' + esc(d.exhibit) : `${bg?'스토리 별':'드림 별'} ${code(d)}${bg?'':' · '+esc(C.name||'')}`}</p></div></div>`);
   p.push(`<div class="pg center"><div class="k">메타토리 월드</div><p>사람들이 잊어버린 꿈은 밤하늘 너머 아주 특별한 세계에 닿습니다.\n그 꿈을 품었던 마음은 작은 토리로 태어나고,\n토리가 사는 작은 세상은 밤하늘의 별 하나가 됩니다.</p></div>`);
   if(d.ex) p.push(`<div class="pg cover"><h4>고맙습니다</h4><p>이 드림북은 예시예요.\n당신의 꿈도 이렇게 한 권의 드림북이 되고,\n밤하늘의 별이 되어 빛나요.</p><p style="margin-top:22px"><a class="btn y" href="#join">꿈 남기기</a></p></div>`); else
   p.push(`<div class="pg cover"><h4>고맙습니다</h4><p>${bg ? '끝까지 읽어 주셔서 고맙습니다.\n이 별은 아직 이야기를 들어 줄 누군가를 기다리고 있어요.' : '당신의 꿈을 들려주셔서 고맙습니다.\n이 꿈은 사라지지 않고, 별이 되어 반짝일 거예요.'}\n\n당신의 꿈도 별이 될 수 있어요.</p>${bg ? `<p style="margin-top:22px"><a class="btn y" href="#join" data-adopt="${keyOf(d)}">별 데려오기</a></p>` : ''}</div>`);
