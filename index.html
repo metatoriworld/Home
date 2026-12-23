@@ -147,7 +147,15 @@ main{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:10px 20p
 .gsearch{display:flex;align-items:center;height:46px;padding:0 4px 0 16px;border-radius:999px;background:#fffaf0;box-shadow:0 6px 18px #0005}
 .gsearch input{flex:1;min-width:0;height:100%;border:0;background:none;color:#24306e;font:15px "Gowun Dodum",sans-serif;outline:none}.gsearch input::placeholder{color:#a39a86}
 .gs-ic{flex:none;width:38px;height:38px;border:0;border-radius:50%;background:none;cursor:pointer;display:grid;place-items:center}.gs-ic svg{width:20px;height:20px;fill:none;stroke:#24306e;stroke-width:2.2;stroke-linecap:round}.gs-ic.go{background:var(--sun)}.gs-ic[aria-expanded=true]{background:#24306e1a}
-.gbar .fl{display:grid;gap:10px;margin:10px 0 0;padding:12px 14px;border-radius:16px;background:#ffffff0d;border:1px solid #ffffff1a}.gbar .fl[hidden]{display:none}.flrow{display:flex;align-items:center;gap:10px}.fll{flex:none;width:52px;font:13px "Jua";color:#aab6e8}
+.fl2{display:flex;flex-wrap:wrap;gap:8px;margin:10px 2px 0}
+.fgrp{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 4px 0 0;border-radius:999px;background:#ffffff10;border:1px solid #ffffff22;max-width:100%;transition:background .2s}
+.fgrp.open{background:#ffffff1c}
+.fbtn{display:flex;align-items:center;gap:6px;min-height:34px;padding:0 6px 0 12px;border:0;background:none;color:#e6ebff;font:13.5px "Jua";cursor:pointer;white-space:nowrap}
+.fbtn .car{display:inline-block;color:#aab6e8;transition:transform .25s}.fgrp.open .car{transform:rotate(90deg)}
+.fdot{width:14px;height:14px;border-radius:50%;background:conic-gradient(#e2574c,#f5c84b,#5fae6b,#4f7fd6,#9070c8,#f39ab5,#e2574c);box-shadow:0 0 0 1.5px #ffffff55}.fstar{font-style:normal;color:var(--sun)}
+.fopts{display:flex;align-items:center;gap:6px;max-width:0;overflow:hidden;opacity:0;transition:max-width .45s ease,opacity .3s}.fgrp.open .fopts{max-width:420px;opacity:1}
+.fopts .cdot{flex:none;width:26px;height:26px;transform:scale(.4);transition:transform .3s}.fgrp.open .fopts .cdot{transform:scale(1)}
+.fopts .schip{flex:none;min-height:28px;padding:0 9px;font-size:12px}
 .gbar .dchint{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:9px 8px 0;font-size:12px;color:#aab6e8;white-space:nowrap}.gbar .dchint .count{font-size:12.5px;color:#fffaf0}.gbar .dchint span:last-child{overflow:hidden;text-overflow:ellipsis}
 .scard{background:linear-gradient(160deg,#1c2766,#0f1640);border:1px solid #ffffff22;border-radius:18px;padding:18px 10px 14px;cursor:pointer;color:#fff;text-align:center;font:inherit;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 10px 24px #0007}
 .scard .sxw{position:relative;width:84px;height:84px;margin-bottom:6px}.scard .sxw:before{content:"";position:absolute;inset:-18px;border-radius:50%;background:radial-gradient(circle,var(--c) 0%,transparent 65%);opacity:.45}.scard .sxw img,.scard .sxw .sxc{position:absolute;inset:0;width:100%;height:100%}.scard .sxw .sxc{background:var(--c);-webkit-mask:url(star-dream-base.png) center/contain no-repeat;mask:url(star-dream-base.png) center/contain no-repeat}.scard .sxw .sxs{mix-blend-mode:multiply}
@@ -761,8 +769,11 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
       <button type="button" class="vsw" id="viewSeg" role="switch" aria-checked="false" aria-label="토리로 보기 / 별로 보기 바꾸기"><span class="vk"></span><span class="vl vt">토리</span><span class="vl vs">별</span></button>
       <div class="seg chips" id="kindSeg" role="group" aria-label="별 종류"><button data-k="all" aria-pressed="true">전체</button><button data-k="main" aria-pressed="false">드림 별</button><button data-k="bg" aria-pressed="false">스토리 별</button></div>
     </div>
-    <form class="gsearch" id="dcForm" autocomplete="off" role="search"><input id="dcIn" type="search" placeholder="번호 · 이름 · 드림 코드" aria-label="별 찾기"><button type="button" class="gs-ic" id="flBtn" aria-expanded="false" aria-controls="fl" aria-label="색 · 별 단계로 거르기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg></button><button type="submit" class="gs-ic go" aria-label="찾기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button></form>
-    <div class="fl" id="fl" hidden><div class="flrow"><span class="fll">토리 색</span><div class="flc" id="flColor"></div></div><div class="flrow"><span class="fll">별 단계</span><div class="fls" id="flStar"></div></div></div>
+    <form class="gsearch" id="dcForm" autocomplete="off" role="search"><input id="dcIn" type="search" placeholder="번호 · 이름 · 드림 코드" aria-label="별 찾기"><button type="submit" class="gs-ic go" aria-label="찾기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button></form>
+    <div class="fl2" id="fl">
+      <div class="fgrp" id="fgColor"><button type="button" class="fbtn" data-open="fgColor" aria-expanded="false"><i class="fdot" id="fdColor"></i>토리 색<span class="car">›</span></button><div class="fopts flc" id="flColor"></div></div>
+      <div class="fgrp" id="fgStar"><button type="button" class="fbtn" data-open="fgStar" aria-expanded="false"><i class="fstar">★</i><span id="fdStar">별 단계</span><span class="car">›</span></button><div class="fopts fls" id="flStar"></div></div>
+    </div>
     <div class="dchint" id="dcHint"><span class="count" id="count"></span><span>드림 코드는 내 별 카드에서 복사 · 모르면 <a id="dcAsk" target="_blank" rel="noopener">1:1 문의</a></span></div>
   </div>
   <div class="grid" id="grid"></div>
@@ -1140,6 +1151,7 @@ function render(){
   const fams = [...new Set(dreams.filter(d => !isBg(d)).map(d => famOf(hexOf(d))).filter(Boolean))];
   document.getElementById('flColor').innerHTML = fams.length ? FAM.filter(f => fams.includes(f[0])).map(([n,c]) => `<button class="cdot" type="button" data-col="${n}" aria-pressed="${colF===n}" title="${n} 토리" aria-label="${n} 토리만 보기" style="background:${c}"></button>`).join('') : '';
   document.getElementById('flStar').innerHTML = [1,2,3,4,5].filter(n => dreams.some(d => !isBg(d) && starsOf(d) === n)).map(n => `<button class="schip" type="button" data-st="${n}" aria-pressed="${starF===n}" aria-label="별 ${n}개 드림북만 보기">${'★'.repeat(n)}</button>`).join('');
+  { const f = FAM.find(x => x[0] === colF); const dc = document.getElementById('fdColor'); dc.style.background = f ? f[1] : ''; document.getElementById('fdStar').textContent = starF ? '★'.repeat(starF) : '별 단계'; }
   grid.classList.toggle('sgrid', viewM === 'star');
   const scard = d => { const bg = isBg(d), c = pastel(hexOf(d) || '#ffc93c');
     const st = bg ? `<img src="star-story.png" alt="">` : `<i class="sxc"></i><img class="sxs" src="star-dream-base.png" alt="">`;
@@ -1152,7 +1164,11 @@ document.addEventListener('click', async e => { const b = e.target.closest('[dat
 document.getElementById('dcForm').addEventListener('submit', e => { e.preventDefault(); dcF = document.getElementById('dcIn').value.trim(); render(); });
 document.addEventListener('click', e => { if(e.target.id === 'dcClear'){ dcF = ''; document.getElementById('dcIn').value = ''; render(); } });
 document.getElementById('viewSeg').addEventListener('click', e => { viewM = viewM === 'tori' ? 'star' : 'tori'; e.currentTarget.setAttribute('aria-checked', viewM === 'star'); render(); });
-document.getElementById('flBtn').addEventListener('click', e => { const f = document.getElementById('fl'), o = f.hidden; f.hidden = !o; e.currentTarget.setAttribute('aria-expanded', o); });
+/* 토리 색 · 별 단계: 누르면 쪼르륵 펼쳐지고, 한동안 안 만지면 다시 접혀요 */
+let flT; const flClose = () => document.querySelectorAll('.fgrp.open').forEach(g => { g.classList.remove('open'); g.querySelector('.fbtn').setAttribute('aria-expanded', 'false'); });
+const flArm = () => { clearTimeout(flT); flT = setTimeout(flClose, 4500); };
+document.getElementById('fl').addEventListener('pointerdown', flArm);
+document.querySelectorAll('.fbtn').forEach(b => b.addEventListener('click', () => { const g = b.parentElement, o = !g.classList.contains('open'); flClose(); if(o){ g.classList.add('open'); b.setAttribute('aria-expanded', 'true'); flArm(); } }));
 document.getElementById('fl').addEventListener('click', e => { const c = e.target.closest('[data-col]'), s = e.target.closest('[data-st]');
   if(c){ colF = colF === c.dataset.col ? '' : c.dataset.col; render(); } if(s){ starF = starF === +s.dataset.st ? 0 : +s.dataset.st; render(); } });
 document.getElementById('kindSeg').addEventListener('click', e => {
