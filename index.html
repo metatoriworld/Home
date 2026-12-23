@@ -548,8 +548,9 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 .diary .dpic img{width:44%;filter:brightness(0) blur(8px);opacity:.92}
 .diary .dpic::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 55%,#0000,#070a1fcc)}
 .cpy-dot{opacity:.5;margin:0 2px}
-.sguide{margin:6px 0 4px;padding:16px 14px;border-radius:14px;background:#fffaf0;border:1.5px dashed #d8c9a6;color:#3b2a1a}
-.sguide[hidden]{display:none}
+#sgd{border:0;padding:0;background:none;width:min(420px,92vw);max-height:88dvh}#sgd::backdrop{background:#0b1030b3;backdrop-filter:blur(3px)}
+.sguide{padding:16px 16px 18px;border-radius:20px;background:#fffaf0;color:#3b2a1a;box-shadow:0 20px 50px #0009;max-height:88dvh;overflow-y:auto}
+.sg-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.sg-head b{font:15px "Jua";color:#c9792e;font-weight:normal}.sg-x{border:0;background:none;font-size:26px;color:#8a7f6a;min-width:44px;min-height:44px;cursor:pointer}
 .sg-top{text-align:center;font:17px/1.6 "Jua";color:#24306e;margin:0 0 12px}.sg-top b{color:#c9792e;font-weight:normal}
 .sg-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .sg-list li{display:flex;gap:10px;align-items:flex-start}
@@ -720,7 +721,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
     <div class="diary">
       <div class="dtop"><span>그림일기</span><span>날씨 · 별이 많은 밤</span></div>
       <div class="dpic" aria-hidden="true"><img src="tori-shadow.webp" alt=""></div>
-      <p class="dbtn"><a class="btn y" id="goForm" href="#" target="_blank" rel="noopener">꿈 남기기</a><br><button class="cpy" type="button" data-cp="form">링크 복사</button><span class="cpy-dot" aria-hidden="true">·</span><button class="cpy sguide-btn" type="button" aria-expanded="false" aria-controls="sGuide">★ 별 모으기 안내</button></p>
+      <p class="dbtn"><a class="btn y" id="goForm" href="#" target="_blank" rel="noopener">꿈 남기기</a><br><button class="cpy sguide-btn" type="button" aria-haspopup="dialog">★ 별 모으기 안내</button></p>
       <div class="dlines">
         <p>오늘 밤, 당신이 꾼 꿈을 들려주세요.</p>
         <p>기억나는 장면, 느낌, 단어 몇 개도 괜찮아요.</p>
@@ -728,17 +729,6 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
         <p>들려준 꿈은 일곱 장면의 이야기가 되고,</p>
         <p>그 꿈의 마음은 새로운 토리로 태어나</p>
         <p>밤하늘의 드림 별이 되어 빛나요.</p>
-      </div>
-      <div class="sguide" id="sGuide" hidden>
-        <p class="sg-top">꿈을 남기면 <b>별 하나</b>,<br>이벤트에 참여하면 별이 하나씩 더 빛나요.</p>
-        <ol class="sg-list">
-          <li><span class="sg-st">★</span><div><b>그림일기 드림북</b><em class="free">무료 참여</em><p>꿈이 일곱 장면의 그림일기 드림북이 되고, 새 토리가 태어나요.</p></div></li>
-          <li><span class="sg-st">★★</span><div><b>OST</b><em>이벤트</em><p>꿈이 한 곡의 노래가 되어 드림북에서 들을 수 있어요.</p></div></li>
-          <li><span class="sg-st">★★★</span><div><b>이모티콘</b><em>이벤트</em><p>내 토리 이모티콘 9개를 선물로 받아요.</p></div></li>
-          <li><span class="sg-st">★★★★</span><div><b>상품 디자인</b><em>이벤트</em><p>내 토리로 티셔츠, 에코백 같은 상품 디자인이 만들어져요.</p></div></li>
-          <li><span class="sg-st">★★★★★</span><div><b>오프라인 전시</b><em>이벤트</em><p>내 토리 작품이 오프라인 전시에 걸려요.</p></div></li>
-        </ol>
-        <p class="sg-foot">이벤트 소식은 메타토리 커뮤니티와 인스타그램에서 알려 드려요.</p>
       </div>
     </div>
   </div>
@@ -823,6 +813,21 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
   </div>
 </dialog>
 <div id="newStar" class="nstar" role="status" hidden><span class="nsi">★</span><span class="nst"><b id="nsHead"></b><small id="nsSub"></small></span><button class="nsx" id="nsClose" aria-label="닫기">×</button></div>
+<dialog id="sgd" aria-label="별 모으기 안내">
+  <div class="sguide">
+    <div class="sg-head"><b>★ 별 모으기</b><button class="sg-x" id="sgClose" type="button" aria-label="닫기">×</button></div>
+        <p class="sg-top">꿈을 남기면 <b>별 하나</b>,<br>이벤트에 참여하면 별이 하나씩 더 빛나요.</p>
+        <ol class="sg-list">
+          <li><span class="sg-st">★</span><div><b>그림일기 드림북</b><em class="free">무료 참여</em><p>꿈이 일곱 장면의 그림일기 드림북이 되고, 새 토리가 태어나요.</p></div></li>
+          <li><span class="sg-st">★★</span><div><b>OST</b><em>이벤트</em><p>꿈이 한 곡의 노래가 되어 드림북에서 들을 수 있어요.</p></div></li>
+          <li><span class="sg-st">★★★</span><div><b>이모티콘</b><em>이벤트</em><p>내 토리 이모티콘 9개를 선물로 받아요.</p></div></li>
+          <li><span class="sg-st">★★★★</span><div><b>상품 디자인</b><em>이벤트</em><p>내 토리로 티셔츠, 에코백 같은 상품 디자인이 만들어져요.</p></div></li>
+          <li><span class="sg-st">★★★★★</span><div><b>오프라인 전시</b><em>이벤트</em><p>내 토리 작품이 오프라인 전시에 걸려요.</p></div></li>
+        </ol>
+        <p class="sg-foot">이벤트 소식은 메타토리 커뮤니티와 인스타그램에서 알려 드려요.</p>
+          <p style="text-align:center;margin:14px 0 0"><button class="askclose" id="sgClose2" type="button">닫기</button></p>
+  </div>
+</dialog>
 <dialog id="clist" aria-label="별자리 목록">
   <div class="clbox">
     <div class="clhead"><h3>시즌 1 · 별자리 10개</h3><button class="x" id="clClose" aria-label="닫기">×</button></div>
@@ -1223,7 +1228,7 @@ document.getElementById('bLink').onclick = async () => {
 };
 /* 휴대폰 뒤로 가기: 사이트를 떠나지 않고 맨 위 창(드림북·자세히 보기·문의·펼쳐보기)만 닫혀요 */
 const dlgStack = []; let popping = false, reuseEntry = false;
-['book','view','ask','turn','chap','clist'].forEach(id => {
+['book','view','ask','turn','chap','clist','sgd'].forEach(id => {
   const d = document.getElementById(id), show = d.showModal.bind(d);
   d.showModal = () => { show(); if(!dlgStack.includes(d)){ dlgStack.push(d); if(reuseEntry) history.replaceState({dlg:id}, ''); else history.pushState({dlg:id}, ''); } reuseEntry = false; };
   d.addEventListener('close', () => {
@@ -1414,7 +1419,10 @@ async function copyLink(url){
   try{ await navigator.clipboard.writeText(url); say2('링크를 복사했어요'); }
   catch(e){ prompt('이 링크를 복사해 주세요', url); }
 }
-document.querySelector('.sguide-btn').addEventListener('click', e => { const g = document.getElementById('sGuide'), open = g.hidden; g.hidden = !open; e.currentTarget.setAttribute('aria-expanded', open); if(open) g.scrollIntoView({block:'nearest', behavior:'smooth'}); });
+const sgd = document.getElementById('sgd');
+document.querySelector('.sguide-btn').addEventListener('click', () => sgd.showModal());
+['sgClose','sgClose2'].forEach(id => document.getElementById(id).onclick = () => sgd.close());
+sgd.addEventListener('click', e => { if(e.target === sgd) sgd.close(); });
 document.addEventListener('click', e => { const c = e.target.closest('.cpy[data-cp]'); if(c){ e.preventDefault(); copyLink(LINKS[c.dataset.cp]); } });
 /* 오른쪽 아래 인스타·오픈채팅: 누르면 바로 열려요 */
 [['fabInsta', INSTA_URL, '인스타그램은 곧 열려요'], ['fabComm', KAKAO_URL, '카카오 오픈채팅은 곧 열려요']].forEach(([id, url, msg]) => {
