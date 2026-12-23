@@ -900,7 +900,9 @@ const dreams = [
 ];
 /* 공개 날짜: open:'2026.12.24' 을 적으면 그날(한국 시간 0시)부터 밤하늘·갤러리·별 소식에 나타나요. 없으면 바로 보여요 */
 const TODAY = new Date(Date.now() + 9*3600e3).toISOString().slice(0,10).replace(/-/g, '.');
-for(let i = dreams.length - 1; i >= 0; i--){ if(dreams[i].open && dreams[i].open > TODAY) dreams.splice(i, 1); }
+/* 공개 전 드림북도 바로가기 링크(#book-D00n)로는 열려요: 꿈 주인에게 먼저 보낼 수 있게 */
+const PREOPEN = [];
+for(let i = dreams.length - 1; i >= 0; i--){ if(dreams[i].open && dreams[i].open > TODAY) PREOPEN.push(dreams.splice(i, 1)[0]); }
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num = n => 'No.' + String(n).padStart(3,'0');
@@ -1346,7 +1348,7 @@ function route(){
   const bm = id.match(/^book-([DS])(\d+)$/i);
   if(bm){
     const kind = bm[1].toUpperCase() === 'D' ? 'main' : 'bg', no = +bm[2];
-    let d = dreams.find(x => x.kind === kind && x.no === no);
+    let d = dreams.find(x => x.kind === kind && x.no === no) || PREOPEN.find(x => x.kind === kind && x.no === no);
     if(d && isLit(d)) d = mainOf(d);
     id = 'gallery';
     if(d) setTimeout(() => openBookFor(d), 350);
