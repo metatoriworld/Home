@@ -1454,7 +1454,7 @@ function route(){
     const kind = bm[1].toUpperCase() === 'D' ? 'main' : 'bg', no = +bm[2];
     let d = dreams.find(x => x.kind === kind && x.no === no) || PREOPEN.find(x => x.kind === kind && x.no === no);
     if(d && isLit(d)) d = mainOf(d);
-    id = 'gallery';
+    id = 'gallery'; history.replaceState(null, '', '#gallery');  /* 링크로 바로 열어도 뒤로 가기 한 번이면 갤러리, 한 번 더면 나가기 */
     if(d) setTimeout(() => openBookFor(d), 350);
   }
   if(id === 'world'){ openIntro(); history.replaceState(null, '', '#home'); id = 'home'; }
