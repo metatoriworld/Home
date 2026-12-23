@@ -57,6 +57,16 @@ button{cursor:pointer;font-size:16px}
 .tb-row{display:flex;gap:10px;align-items:center;width:100%;min-height:52px;padding:8px 4px;border:0;background:none;text-align:left;cursor:pointer;color:inherit;font:14px "Gowun Dodum",sans-serif}
 .tb-row:hover{background:#fff3d6}
 .tb-d{flex:none;width:44px;font:14px "Jua";color:#8a7f6a}.tb-c{flex:none;font:14px "Jua";color:#24306e}.tb-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bd-head{display:flex;gap:8px;padding:8px 6px;border-top:2px solid #c9792e;border-bottom:1px solid #e3d6b8;background:#fff3d6;font:13px "Jua";color:#8a6a3a}
+.bd-n{flex:none;width:36px;text-align:center}.bd-t{flex:1;min-width:0}.bd-d{flex:none;width:44px;text-align:center}
+.tb-list li{border-top:0;border-bottom:1px solid #efe4cb}
+.tb-row,.bd-row{display:flex;gap:8px;align-items:center;width:100%;min-height:48px;padding:6px;border:0;background:none;text-align:left;color:inherit;font:14px "Gowun Dodum",sans-serif}
+.tb-row{cursor:pointer}.tb-row:hover{background:#fff3d6}
+.bd-row .bd-n,.tb-row .bd-n{font:13px "Jua";color:#8a7f6a}.bd-row .bd-d,.tb-row .bd-d{font:13px "Gowun Dodum";color:#8a7f6a}
+.bd-t b{font:14px "Jua";color:#24306e;font-weight:normal;margin-right:4px}.bd-t span{display:block;font-size:12px;color:#8a7f6a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bd-pin{background:#fffaf0}.bd-pin .bd-n{display:inline-block;width:36px;padding:2px 0;border-radius:6px;background:#ffc93c;color:#24306e!important;font-size:12px!important}
+.bd-empty{padding:26px 6px;text-align:center;color:#8a7f6a;font-size:13px;line-height:1.8}
+.bd-foot{margin:10px 0 0;text-align:right;font-size:12px;color:#8a7f6a}
 .tb-empty{padding:22px 6px;text-align:center;line-height:1.8;color:#6b5c45;border-top:1px dashed #e3d6b8}
 header{position:sticky;top:0;z-index:20;color:#fff}
 .bar{max-width:1060px;margin:auto;display:flex;align-items:center;gap:16px;padding:14px 20px}
@@ -837,7 +847,9 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
   <div class="tboard">
     <div class="tb-head"><b>✦ 실시간 별 소식</b><button class="sg-x" id="tkClose" type="button" aria-label="닫기">×</button></div>
     <p class="tb-sub">밤하늘에 새로 켜진 별을 차례로 알려 드려요.</p>
+    <div class="bd-head"><span class="bd-n">번호</span><span class="bd-t">내용</span><span class="bd-d">날짜</span></div>
     <ul class="tb-list" id="tkList"></ul>
+    <p class="bd-foot" id="tkFoot"></p>
   </div>
 </dialog>
 <dialog id="sgd" aria-label="별 모으기 안내">
@@ -1461,8 +1473,10 @@ async function copyLink(url){
   const tr = document.getElementById('tkTrack'); tr.innerHTML = one + '<span>✦</span>' + one + '<span>✦</span>';
   tr.style.setProperty('--tkd', Math.max(16, items.length * 9) + 's');
   const tkd = document.getElementById('tkd'), list = document.getElementById('tkList');
-  list.innerHTML = lit.length ? lit.map(d => `<li><button class="tb-row" type="button" data-k="${keyOf(d)}"><span class="tb-d">${esc(md(d))}</span><span class="tb-c">${code(d)}</span><span class="tb-t">별이 생겼어요 · ${esc(d.title)}</span></button></li>`).join('')
-                              : '<li class="tb-empty">아직 켜진 별이 없어요.<br>첫 별을 기다리고 있어요.</li>';
+  const pin = `<li class="bd-row bd-pin"><span class="bd-n">공지</span><span class="bd-t"><b>꿈 받는 중</b>지금 여러분의 꿈을 받고 있어요<span>들어온 순서대로 드림북이 되어 별로 켜져요</span></span><span class="bd-d">12.23</span></li>`;
+  list.innerHTML = pin + (lit.length ? lit.map((d, i) => `<li><button class="tb-row" type="button" data-k="${keyOf(d)}"><span class="bd-n">${lit.length - i}</span><span class="bd-t"><b>${code(d)}</b>별이 생겼어요<span>「${esc(d.title)}」 · ${esc(d.mind || '')} 마음</span></span><span class="bd-d">${esc(md(d))}</span></button></li>`).join('')
+                              : '<li class="bd-empty">아직 켜진 별이 없어요.<br>첫 별을 기다리고 있어요 ✦</li>');
+  document.getElementById('tkFoot').textContent = `지금까지 켜진 별 ${lit.length}개`;
   document.getElementById('tick').onclick = () => tkd.showModal();
   document.getElementById('tkClose').onclick = () => tkd.close();
   tkd.addEventListener('click', e => { if(e.target === tkd) return tkd.close(); const r = e.target.closest('.tb-row'); if(r){ const d = byKey(r.dataset.k); tkd.close(); if(d) openBookFor(d); } });
