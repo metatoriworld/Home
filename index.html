@@ -147,7 +147,8 @@ main{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:10px 20p
 .gsearch{display:flex;align-items:center;height:46px;padding:0 4px 0 16px;border-radius:999px;background:#fffaf0;box-shadow:0 6px 18px #0005}
 .gsearch input{flex:1;min-width:0;height:100%;border:0;background:none;color:#24306e;font:15px "Gowun Dodum",sans-serif;outline:none}.gsearch input::placeholder{color:#a39a86}
 .gs-ic{flex:none;width:38px;height:38px;border:0;border-radius:50%;background:none;cursor:pointer;display:grid;place-items:center}.gs-ic svg{width:20px;height:20px;fill:none;stroke:#24306e;stroke-width:2.2;stroke-linecap:round}.gs-ic.go{background:var(--sun)}.gs-ic[aria-expanded=true]{background:#24306e1a}
-.fl2{display:flex;flex-wrap:wrap;gap:8px;margin:10px 2px 0}
+.fl2{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 2px 0}
+.fclr{margin-left:auto;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #ffffff33;background:none;color:#e6ebff;font:13.5px "Jua";cursor:pointer}.fclr:disabled{opacity:.35;cursor:default}
 .fgrp{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 4px 0 0;border-radius:999px;background:#ffffff10;border:1px solid #ffffff22;max-width:100%;transition:background .2s}
 .fgrp.open{background:#ffffff1c}
 .fbtn{display:flex;align-items:center;gap:6px;min-height:34px;padding:0 6px 0 12px;border:0;background:none;color:#e6ebff;font:13.5px "Jua";cursor:pointer;white-space:nowrap}
@@ -773,6 +774,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
     <div class="fl2" id="fl">
       <div class="fgrp" id="fgColor"><button type="button" class="fbtn" data-open="fgColor" aria-expanded="false"><i class="fdot" id="fdColor"></i>토리 색<span class="car">›</span></button><div class="fopts flc" id="flColor"></div></div>
       <div class="fgrp" id="fgStar"><button type="button" class="fbtn" data-open="fgStar" aria-expanded="false"><i class="fstar">★</i><span id="fdStar">별 단계</span><span class="car">›</span></button><div class="fopts fls" id="flStar"></div></div>
+      <button type="button" class="fclr" id="fClear">검색 취소</button>
     </div>
     <div class="dchint" id="dcHint"><span class="count" id="count"></span><span>드림 코드는 내 별 카드에서 복사 · 모르면 <a id="dcAsk" target="_blank" rel="noopener">1:1 문의</a></span></div>
   </div>
@@ -1152,6 +1154,7 @@ function render(){
   document.getElementById('flColor').innerHTML = fams.length ? FAM.filter(f => fams.includes(f[0])).map(([n,c]) => `<button class="cdot" type="button" data-col="${n}" aria-pressed="${colF===n}" title="${n} 토리" aria-label="${n} 토리만 보기" style="background:${c}"></button>`).join('') : '';
   document.getElementById('flStar').innerHTML = [1,2,3,4,5].filter(n => dreams.some(d => !isBg(d) && starsOf(d) === n)).map(n => `<button class="schip" type="button" data-st="${n}" aria-pressed="${starF===n}" aria-label="별 ${n}개 드림북만 보기">${'★'.repeat(n)}</button>`).join('');
   { const f = FAM.find(x => x[0] === colF); const dc = document.getElementById('fdColor'); dc.style.background = f ? f[1] : ''; document.getElementById('fdStar').textContent = starF ? '★'.repeat(starF) : '별 단계'; }
+  document.getElementById('fClear').disabled = !(dcF || colF || starF);
   grid.classList.toggle('sgrid', viewM === 'star');
   const scard = d => { const bg = isBg(d), c = pastel(hexOf(d) || '#ffc93c');
     const st = bg ? `<img src="star-story.png" alt="">` : `<i class="sxc"></i><img class="sxs" src="star-dream-base.png" alt="">`;
@@ -1168,6 +1171,7 @@ document.getElementById('viewSeg').addEventListener('click', e => { viewM = view
 let flT; const flClose = () => document.querySelectorAll('.fgrp.open').forEach(g => { g.classList.remove('open'); g.querySelector('.fbtn').setAttribute('aria-expanded', 'false'); });
 const flArm = () => { clearTimeout(flT); flT = setTimeout(flClose, 4500); };
 document.getElementById('fl').addEventListener('pointerdown', flArm);
+document.getElementById('fClear').addEventListener('click', () => { dcF = ''; colF = ''; starF = 0; document.getElementById('dcIn').value = ''; flClose(); render(); });
 document.querySelectorAll('.fbtn').forEach(b => b.addEventListener('click', () => { const g = b.parentElement, o = !g.classList.contains('open'); flClose(); if(o){ g.classList.add('open'); b.setAttribute('aria-expanded', 'true'); flArm(); } }));
 document.getElementById('fl').addEventListener('click', e => { const c = e.target.closest('[data-col]'), s = e.target.closest('[data-st]');
   if(c){ colF = colF === c.dataset.col ? '' : c.dataset.col; render(); } if(s){ starF = starF === +s.dataset.st ? 0 : +s.dataset.st; render(); } });
