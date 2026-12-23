@@ -42,6 +42,22 @@ button{cursor:pointer;font-size:16px}
 @keyframes tw{50%{opacity:.12}}
 
 /* 머리 */
+.tick{display:block;width:calc(100% - 40px);max-width:1020px;height:28px;margin:-6px auto 6px;padding:0;overflow:hidden;border:0;border-radius:999px;background:#ffffff0f;color:#cfd8ff;font:13px "Gowun Dodum",sans-serif;cursor:pointer;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.tk-track{display:inline-flex;white-space:nowrap;line-height:28px;animation:tk var(--tkd,24s) linear infinite}
+.tk-track span{padding:0 22px}.tk-track b{color:var(--sun);font-weight:normal}
+.tick:hover .tk-track{animation-play-state:paused}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.tk-track{animation:none}}
+#tkd{border:0;padding:0;background:none;width:min(420px,92vw);max-height:84dvh}#tkd::backdrop{background:#0b1030b3;backdrop-filter:blur(3px)}
+.tboard{padding:16px 16px 14px;border-radius:20px;background:#fffaf0;color:#3b2a1a;box-shadow:0 20px 50px #0009;max-height:84dvh;overflow-y:auto}
+.tb-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}.tb-head b{font:16px "Jua";color:#c9792e;font-weight:normal}
+.tb-sub{margin:0 0 10px;font-size:13px;color:#8a7f6a}
+.tb-list{list-style:none;margin:0;padding:0}
+.tb-list li{border-top:1px dashed #e3d6b8}
+.tb-row{display:flex;gap:10px;align-items:center;width:100%;min-height:52px;padding:8px 4px;border:0;background:none;text-align:left;cursor:pointer;color:inherit;font:14px "Gowun Dodum",sans-serif}
+.tb-row:hover{background:#fff3d6}
+.tb-d{flex:none;width:44px;font:14px "Jua";color:#8a7f6a}.tb-c{flex:none;font:14px "Jua";color:#24306e}.tb-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tb-empty{padding:22px 6px;text-align:center;line-height:1.8;color:#6b5c45;border-top:1px dashed #e3d6b8}
 header{position:sticky;top:0;z-index:20;color:#fff}
 .bar{max-width:1060px;margin:auto;display:flex;align-items:center;gap:16px;padding:14px 20px}
 .brand{font-size:20px;letter-spacing:.03em;text-decoration:none;display:flex;align-items:center;gap:8px}
@@ -614,7 +630,9 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
     <a href="#news" data-p="news">소식</a>
     <a class="cta" href="#join" data-p="join">신청하기</a>
   </nav>
-</div></header>
+</div>
+<button class="tick" id="tick" type="button" aria-haspopup="dialog" aria-label="별 소식 보기"><span class="tk-track" id="tkTrack"></span></button>
+</header>
 
 <!-- 인트로: 세계관 -->
 <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="프롤로그 · 보이지 않는 꿈" hidden>
@@ -813,6 +831,13 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
   </div>
 </dialog>
 <div id="newStar" class="nstar" role="status" hidden><span class="nsi">★</span><span class="nst"><b id="nsHead"></b><small id="nsSub"></small></span><button class="nsx" id="nsClose" aria-label="닫기">×</button></div>
+<dialog id="tkd" aria-label="별 소식">
+  <div class="tboard">
+    <div class="tb-head"><b>✦ 실시간 별 소식</b><button class="sg-x" id="tkClose" type="button" aria-label="닫기">×</button></div>
+    <p class="tb-sub">밤하늘에 새로 켜진 별을 차례로 알려 드려요.</p>
+    <ul class="tb-list" id="tkList"></ul>
+  </div>
+</dialog>
 <dialog id="sgd" aria-label="별 모으기 안내">
   <div class="sguide">
     <div class="sg-head"><b>★ 별 모으기</b><button class="sg-x" id="sgClose" type="button" aria-label="닫기">×</button></div>
@@ -873,6 +898,9 @@ const dreams = [
  {"no":0,"kind":"main","book":2,"stars":4,"title":"빈 페이지의 도서관","mind":"처음을 쓰는","date":"2026.12.22","line":"모든 책의 마지막 장이 비어 있던 도서관","tags":["겨울","새벽","눈"],"colors2":[["하늘","#9fd3f0"],["하양","#fdfbf5"],["주황","#f5973d"]],"dream":"눈 오는 새벽, 끝이 보이지 않는 도서관에 있었다. 꺼내는 책마다 마지막 장이 하얗게 비어 있었고, 내 손에는 짧은 연필 한 자루가 쥐어져 있었다.","interp":"가장 강한 장면: 끝없는 도서관, 꺼내는 책마다 하얗게 비어 있는 마지막 장, 그리고 손에 쥔 짧은 연필 한 자루.\n\n마음: 처음을 쓰는 마음. 비어 있는 페이지는 무섭기도 하지만, 아직 아무것도 정해지지 않았다는 뜻이기도 해요. 틀릴까 봐 망설이던 마음이 첫 줄을 남기는 용기로 바뀌는 꿈이에요.\n\n고른 색:\n· 하늘 — 맑게 비어 있는 공간, 새로 시작하고 싶은 마음\n· 하양 — 빈 페이지, 아직 정해지지 않은 것, 두려움과 설렘이 함께 있는 자리\n· 주황 — 작고 따뜻한 용기, 움직이기 시작하는 힘\n\n계절 · 시간 · 날씨: 겨울 · 새벽 · 눈","quote":"서툰 첫 줄이어도 괜찮아.","dedi":"꿈을 들려준 당신에게","eps":[["도서관","오늘 꿈에서 커다란 도서관에 갔다.\n책들의 마지막 장이 전부 하얬다."],["멈춘 이야기","이야기들이 모두 멈춰 있었다.\n창밖의 눈송이도 멈춰 있었다."],["짧은 연필","주머니에 짧은 연필이 있었다.\n깨문 자국이 많았다."],["하얀 책","맨 아래 칸에 하얀 책 한 권.\n지우개 가루가 소복했다."],["지운 첫 줄","쓰다가 지운 첫 줄들이 보였다.\n다 내 글씨였다."],["한 줄","손이 떨렸지만 한 줄을 썼다.\n이번엔 지우지 않았다."],["시작","책들이 하나씩 펼쳐졌다.\n비어 있던 건, 시작이었다."]],"img":"s001/tori.webp","pics":"s001/","tori":{"name":"연필토리","hex":"#9fd3f0"},"char":{"name":"연필토리","birth":"12월 22일","main":["하늘색","#9fd3f0"],"palette":[["하늘","#9fd3f0"],["하양","#fdfbf5"],["주황","#f5973d"],["크림","#f3e6c9"],["연필심","#5a4a3f"]],"born":"눈 오는 새벽, 마지막 장이 비어 있는 도서관의 꿈","mind":"처음을 쓰는 마음","personality":"처음엔 망설이지만 한번 쓰기 시작하면 끝까지 가는 아이. 남의 첫 줄을 누구보다 크게 칭찬해 줘요.","likes":"새 노트의 첫 장, 연필 깎는 냄새, 눈 오는 새벽의 도서관, 사각사각 소리","dislikes":"다 지워 버린 종이, \"나중에 쓸게\"라는 말","habit":"생각이 막히면 연필 끝으로 주둥이를 톡톡 두드려요.","line":"서툰 첫 줄이라도 괜찮아요."},"ost":{"title":"첫 줄","genre":"어쿠스틱 팝 발라드 (피아노, 첼로, 연필 사각 소리)","mood":"설렘 · 조심스러운 용기 · 겨울 새벽의 따뜻함","short":"비어 있는 마지막 장 앞에서, 떨리는 손으로 첫 줄을 남기는 용기를 담은 노래예요.","desc":"눈 오는 새벽 도서관, 비어 있는 마지막 장 앞에 선 아이의 이야기를 담은 곡이에요. 연필이 종이를 긁는 사각 소리로 시작해 피아노가 한 음씩 조심스럽게 걸어 들어와요. 망설이던 마음이 첫 줄을 남기는 순간 첼로가 함께 울리고, 마지막 후렴에서 도서관의 책들이 깨어나듯 소리가 넓게 퍼져요. 「빈 페이지의 도서관」 드림북의 OST예요.","lyrics":"[1절]\n눈이 내리던 새벽에\n끝이 없는 책장 사이를 걸었어\n꺼내는 책마다 마지막 장이\n하얗게 비어 있었지\n\n[후렴]\n삐뚤어도 괜찮아, 서툴러도 괜찮아\n지우지 않으면 그게 시작이야\n떨리는 손끝으로 남긴 첫 줄이\n너의 이야기를 열어 줄 거야\n\n[2절]\n주머니 속 짧은 연필\n깨물던 자국만 잔뜩 남아 있어\n쓰다가 지운 수많은 첫 줄이\n종이 위에 희미하게 남아 있었지\n\n[후렴]\n삐뚤어도 괜찮아, 서툴러도 괜찮아\n지우지 않으면 그게 시작이야\n떨리는 손끝으로 남긴 첫 줄이\n너의 이야기를 열어 줄 거야\n\n[브리지]\n사각, 작은 소리 하나에\n멈춰 있던 눈이 다시 내려\n다음 이야기는 여기서부터\n\n[마지막 후렴]\n삐뚤어도 괜찮아, 서툴러도 괜찮아\n비어 있던 건 끝이 아니었어\n아직 쓰이지 않은 너의 시작\n지금 여기, 첫 줄부터","audio":"s001/ost.mp3","cover":"s001/ostcover.webp"},"emo":["안녕","시작!","고마워","생각 중","할 수 있어","앗, 지웠다","다 썼다!","잘 자","응원해"],"goods":["연필토리 연필 세트","첫 줄 노트","지우개 키링","도서관 북마크","미니 피규어","스티커 시트"],"art":{"title":"다음 이야기는 여기서부터","note":"눈 오는 새벽, 끝없는 도서관의 책들이 하나둘 깨어나는 순간. 바닥에 앉은 아이의 무릎 위 빈 책에 삐뚤빼뚤한 첫 줄이 남고, 그 한 줄에서 퍼진 빛이 비어 있던 마지막 장들을 차례로 밝힙니다.\n서툰 첫 줄이라도 괜찮다. 모든 이야기는 지우지 않은 한 줄에서 시작된다."},"exhibit":"","ex":true},
  {"no":0,"kind":"bg","book":2,"stars":4,"title":"빈 페이지의 도서관","mind":"처음을 쓰는","date":"2026.12.22","line":"모든 책의 마지막 장이 비어 있던 도서관","tags":["겨울","새벽","눈"],"colors2":[["하늘","#9fd3f0"],["하양","#fdfbf5"],["주황","#f5973d"]],"dream":"눈 오는 새벽, 끝이 보이지 않는 도서관에 있었다. 꺼내는 책마다 마지막 장이 하얗게 비어 있었고, 내 손에는 짧은 연필 한 자루가 쥐어져 있었다.","interp":"가장 강한 장면: 끝없는 도서관, 꺼내는 책마다 하얗게 비어 있는 마지막 장, 그리고 손에 쥔 짧은 연필 한 자루.\n\n마음: 처음을 쓰는 마음. 비어 있는 페이지는 무섭기도 하지만, 아직 아무것도 정해지지 않았다는 뜻이기도 해요. 틀릴까 봐 망설이던 마음이 첫 줄을 남기는 용기로 바뀌는 꿈이에요.\n\n고른 색:\n· 하늘 — 맑게 비어 있는 공간, 새로 시작하고 싶은 마음\n· 하양 — 빈 페이지, 아직 정해지지 않은 것, 두려움과 설렘이 함께 있는 자리\n· 주황 — 작고 따뜻한 용기, 움직이기 시작하는 힘\n\n계절 · 시간 · 날씨: 겨울 · 새벽 · 눈","quote":"서툰 첫 줄이어도 괜찮아.","dedi":"아직 첫 줄을 쓰지 못한 모든 마음에게","eps":[["도서관","오늘 꿈에서 커다란 도서관에 갔다.\n책들의 마지막 장이 전부 하얬다."],["멈춘 이야기","이야기들이 모두 멈춰 있었다.\n창밖의 눈송이도 멈춰 있었다."],["짧은 연필","주머니에 짧은 연필이 있었다.\n깨문 자국이 많았다."],["하얀 책","맨 아래 칸에 하얀 책 한 권.\n지우개 가루가 소복했다."],["지운 첫 줄","쓰다가 지운 첫 줄들이 보였다.\n다 내 글씨였다."],["한 줄","손이 떨렸지만 한 줄을 썼다.\n이번엔 지우지 않았다."],["시작","책들이 하나씩 펼쳐졌다.\n비어 있던 건, 시작이었다."]],"img":"s001/tori.webp","pics":"s001/","tori":{"name":"연필토리","hex":"#9fd3f0"},"char":{"name":"연필토리","birth":"12월 22일","main":["하늘색","#9fd3f0"],"palette":[["하늘","#9fd3f0"],["하양","#fdfbf5"],["주황","#f5973d"],["크림","#f3e6c9"],["연필심","#5a4a3f"]],"born":"눈 오는 새벽, 마지막 장이 비어 있는 도서관의 꿈","mind":"처음을 쓰는 마음","personality":"처음엔 망설이지만 한번 쓰기 시작하면 끝까지 가는 아이. 남의 첫 줄을 누구보다 크게 칭찬해 줘요.","likes":"새 노트의 첫 장, 연필 깎는 냄새, 눈 오는 새벽의 도서관, 사각사각 소리","dislikes":"다 지워 버린 종이, \"나중에 쓸게\"라는 말","habit":"생각이 막히면 연필 끝으로 주둥이를 톡톡 두드려요.","line":"서툰 첫 줄이라도 괜찮아요."},"ost":{"title":"첫 줄","genre":"어쿠스틱 팝 발라드 (피아노, 첼로, 연필 사각 소리)","mood":"설렘 · 조심스러운 용기 · 겨울 새벽의 따뜻함","short":"비어 있는 마지막 장 앞에서, 떨리는 손으로 첫 줄을 남기는 용기를 담은 노래예요.","desc":"눈 오는 새벽 도서관, 비어 있는 마지막 장 앞에 선 아이의 이야기를 담은 곡이에요. 연필이 종이를 긁는 사각 소리로 시작해 피아노가 한 음씩 조심스럽게 걸어 들어와요. 망설이던 마음이 첫 줄을 남기는 순간 첼로가 함께 울리고, 마지막 후렴에서 도서관의 책들이 깨어나듯 소리가 넓게 퍼져요. 「빈 페이지의 도서관」 드림북의 OST예요.","lyrics":"[1절]\n눈이 내리던 새벽에\n끝이 없는 책장 사이를 걸었어\n꺼내는 책마다 마지막 장이\n하얗게 비어 있었지\n\n[후렴]\n삐뚤어도 괜찮아, 서툴러도 괜찮아\n지우지 않으면 그게 시작이야\n떨리는 손끝으로 남긴 첫 줄이\n너의 이야기를 열어 줄 거야\n\n[2절]\n주머니 속 짧은 연필\n깨물던 자국만 잔뜩 남아 있어\n쓰다가 지운 수많은 첫 줄이\n종이 위에 희미하게 남아 있었지\n\n[후렴]\n삐뚤어도 괜찮아, 서툴러도 괜찮아\n지우지 않으면 그게 시작이야\n떨리는 손끝으로 남긴 첫 줄이\n너의 이야기를 열어 줄 거야\n\n[브리지]\n사각, 작은 소리 하나에\n멈춰 있던 눈이 다시 내려\n다음 이야기는 여기서부터\n\n[마지막 후렴]\n삐뚤어도 괜찮아, 서툴러도 괜찮아\n비어 있던 건 끝이 아니었어\n아직 쓰이지 않은 너의 시작\n지금 여기, 첫 줄부터","audio":"s001/ost.mp3","cover":"s001/ostcover.webp"},"emo":["안녕","시작!","고마워","생각 중","할 수 있어","앗, 지웠다","다 썼다!","잘 자","응원해"],"goods":["연필토리 연필 세트","첫 줄 노트","지우개 키링","도서관 북마크","미니 피규어","스티커 시트"],"art":{"title":"다음 이야기는 여기서부터","note":"눈 오는 새벽, 끝없는 도서관의 책들이 하나둘 깨어나는 순간. 바닥에 앉은 아이의 무릎 위 빈 책에 삐뚤빼뚤한 첫 줄이 남고, 그 한 줄에서 퍼진 빛이 비어 있던 마지막 장들을 차례로 밝힙니다.\n서툰 첫 줄이라도 괜찮다. 모든 이야기는 지우지 않은 한 줄에서 시작된다."},"exhibit":"","ex":true}
 ];
+/* 공개 날짜: open:'2026.12.24' 을 적으면 그날(한국 시간 0시)부터 밤하늘·갤러리·별 소식에 나타나요. 없으면 바로 보여요 */
+const TODAY = new Date(Date.now() + 9*3600e3).toISOString().slice(0,10).replace(/-/g, '.');
+for(let i = dreams.length - 1; i >= 0; i--){ if(dreams[i].open && dreams[i].open > TODAY) dreams.splice(i, 1); }
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num = n => 'No.' + String(n).padStart(3,'0');
@@ -1228,7 +1256,7 @@ document.getElementById('bLink').onclick = async () => {
 };
 /* 휴대폰 뒤로 가기: 사이트를 떠나지 않고 맨 위 창(드림북·자세히 보기·문의·펼쳐보기)만 닫혀요 */
 const dlgStack = []; let popping = false, reuseEntry = false;
-['book','view','ask','turn','chap','clist','sgd'].forEach(id => {
+['book','view','ask','turn','chap','clist','sgd','tkd'].forEach(id => {
   const d = document.getElementById(id), show = d.showModal.bind(d);
   d.showModal = () => { show(); if(!dlgStack.includes(d)){ dlgStack.push(d); if(reuseEntry) history.replaceState({dlg:id}, ''); else history.pushState({dlg:id}, ''); } reuseEntry = false; };
   d.addEventListener('close', () => {
@@ -1419,6 +1447,22 @@ async function copyLink(url){
   try{ await navigator.clipboard.writeText(url); say2('링크를 복사했어요'); }
   catch(e){ prompt('이 링크를 복사해 주세요', url); }
 }
+/* 로고 밑 별 소식 띠 + 누르면 실시간 별 소식 게시판 */
+(() => {
+  const lit = dreams.filter(d => d.kind === 'main' && !d.ex).sort((a, b) => (b.open || b.date || '').localeCompare(a.open || a.date || '') || b.no - a.no);
+  const md = d => (d.open || d.date || '').slice(5);
+  const items = lit.length ? lit.slice(0, 6).map(d => `<span><b>${esc(md(d))}</b> · ${code(d)} 별이 생겼어요</span>`)
+                           : ['<span>지금 여러분의 꿈을 받고 있어요 · 첫 별이 곧 밤하늘에 켜져요</span>'];
+  const one = items.join('<span>✦</span>');
+  const tr = document.getElementById('tkTrack'); tr.innerHTML = one + '<span>✦</span>' + one + '<span>✦</span>';
+  tr.style.setProperty('--tkd', Math.max(16, items.length * 9) + 's');
+  const tkd = document.getElementById('tkd'), list = document.getElementById('tkList');
+  list.innerHTML = lit.length ? lit.map(d => `<li><button class="tb-row" type="button" data-k="${keyOf(d)}"><span class="tb-d">${esc(md(d))}</span><span class="tb-c">${code(d)}</span><span class="tb-t">별이 생겼어요 · ${esc(d.title)}</span></button></li>`).join('')
+                              : '<li class="tb-empty">아직 켜진 별이 없어요.<br>첫 별을 기다리고 있어요.</li>';
+  document.getElementById('tick').onclick = () => tkd.showModal();
+  document.getElementById('tkClose').onclick = () => tkd.close();
+  tkd.addEventListener('click', e => { if(e.target === tkd) return tkd.close(); const r = e.target.closest('.tb-row'); if(r){ const d = byKey(r.dataset.k); tkd.close(); if(d) openBookFor(d); } });
+})();
 const sgd = document.getElementById('sgd');
 document.querySelector('.sguide-btn').addEventListener('click', () => sgd.showModal());
 ['sgClose','sgClose2'].forEach(id => document.getElementById(id).onclick = () => sgd.close());
