@@ -1468,14 +1468,14 @@ async function copyLink(url){
 (() => {
   const lit = dreams.filter(d => d.kind === 'main' && !d.ex).sort((a, b) => (b.open || b.date || '').localeCompare(a.open || a.date || '') || b.no - a.no);
   const md = d => (d.open || d.date || '').slice(5);
-  const items = lit.length ? lit.slice(0, 6).map(d => `<span><b>${esc(md(d))}</b> · ${code(d)} 별이 생겼어요</span>`)
+  const items = lit.length ? lit.slice(0, 6).map(d => `<span><b>${esc(md(d))}</b> · ${code(d)} ${esc((d.char && d.char.name) || (d.tori && d.tori.name) || '')} 별이 생겼어요</span>`)
                            : ['<span>지금 여러분의 꿈을 받고 있어요 · 첫 별이 곧 밤하늘에 켜져요</span>'];
   const one = items.join('<span>✦</span>');
   const tr = document.getElementById('tkTrack'); tr.innerHTML = one + '<span>✦</span>' + one + '<span>✦</span>';
   tr.style.setProperty('--tkd', Math.max(16, items.length * 9) + 's');
   const tkd = document.getElementById('tkd'), list = document.getElementById('tkList');
   const pin = `<li class="bd-row bd-pin"><span class="bd-n">공지</span><span class="bd-t"><b>꿈 받는 중</b>지금 여러분의 꿈을 받고 있어요<span>들어온 순서대로 드림북이 되어 별로 켜져요</span></span><span class="bd-d">12.23</span></li>`;
-  list.innerHTML = pin + (lit.length ? lit.map((d, i) => `<li><button class="tb-row" type="button" data-k="${keyOf(d)}"><span class="bd-n">${lit.length - i}</span><span class="bd-t"><b>${code(d)}</b>별이 생겼어요<span>「${esc(d.title)}」 · ${esc(d.mind || '')} 마음</span></span><span class="bd-d">${esc(md(d))}</span></button></li>`).join('')
+  list.innerHTML = pin + (lit.length ? lit.map((d, i) => `<li><button class="tb-row" type="button" data-k="${keyOf(d)}"><span class="bd-n">${lit.length - i}</span><span class="bd-t"><b>${code(d)}</b>${esc((d.char && d.char.name) || (d.tori && d.tori.name) || '')} 별이 생겼어요<span>「${esc(d.title)}」 · ${esc(d.mind || '')} 마음</span></span><span class="bd-d">${esc(md(d))}</span></button></li>`).join('')
                               : '<li class="bd-empty">아직 켜진 별이 없어요.<br>첫 별을 기다리고 있어요 ✦</li>');
   document.getElementById('tkFoot').textContent = `지금까지 켜진 별 ${lit.length}개`;
   document.getElementById('tick').onclick = () => tkd.showModal();
