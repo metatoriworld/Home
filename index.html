@@ -135,6 +135,16 @@ main{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:10px 20p
 .tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:28px}
 .tools input{flex:1 1 240px;font:16px "Gowun Dodum";padding:12px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);min-height:48px}
 .count{color:var(--soft);font-size:14px;font-family:"Jua"}
+.dcbox{display:flex;gap:6px;max-width:460px;margin:12px 0 4px}.dcbox input{flex:1;min-width:0;min-height:44px;border-radius:999px;border:1.5px solid #ffffff33;background:#ffffff14;color:#fff;padding:0 16px;font:15px "Gowun Dodum",sans-serif;letter-spacing:.04em}.dcbox input::placeholder{color:#aab6e8;letter-spacing:0}.dcbox button{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--sun);color:var(--night);font:15px "Jua";cursor:pointer}
+.vseg{margin:0 0 12px}.fl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:4px 0 6px}.flc,.fls{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cdot{width:30px;height:30px;border-radius:50%;border:2px solid #ffffff55;cursor:pointer;padding:0;box-shadow:inset 0 0 0 2px #0b103044}.cdot[aria-pressed=true]{border-color:var(--sun);box-shadow:0 0 0 3px #ffc93c66}
+.schip{min-height:32px;padding:0 10px;border-radius:999px;border:1.5px solid #ffffff33;background:#ffffff10;color:#ffd76a;font:13px "Jua";cursor:pointer;letter-spacing:-.5px}.schip[aria-pressed=true]{background:var(--sun);color:var(--night);border-color:var(--sun)}
+.tgrid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))!important;gap:18px 12px!important}
+.tcard{background:none;border:0;padding:0;cursor:pointer;color:#fff;text-align:center;font:inherit}.tcard .tf{width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:4px solid var(--tc,#ffc93c);box-shadow:0 0 22px -4px var(--tc,#ffc93c);background:#fffaf0}.tcard .tf img{width:100%;height:100%;object-fit:cover;display:block}.tcard b{display:block;margin-top:8px;font:16px "Jua"}.tcard small{font:12px "Jua";color:#aab6e8}
+@media(max-width:560px){.tgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.tcard b{font-size:14px}}
+.dchint{margin:2px 0 12px;font-size:12.5px;color:#aab6e8}.dchint a{color:var(--sun)}
+.dcon{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px;padding:8px 12px;border-radius:12px;background:#ffc93c22;color:#fff;font-size:14px}.dcon b{font-family:"Jua";color:var(--sun)}.dcon button{margin-left:auto;min-height:36px;padding:0 12px;border:0;border-radius:999px;background:#ffffff22;color:#fff;font:13px "Jua";cursor:pointer}
+.dcl{margin-top:16px;font-size:12px;color:#c9d3f5;display:flex;align-items:center;gap:8px;justify-content:center}.dcl code{font:13px "Jua";letter-spacing:.06em;color:var(--sun)}.dcl button{min-height:30px;padding:0 10px;border:1px solid #ffffff55;border-radius:999px;background:none;color:#fff;font:12px "Jua";cursor:pointer}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:30px 24px}
 .card{position:relative;background:#fff;border:0;padding:10px 10px 14px;text-align:left;color:var(--ink);box-shadow:0 6px 16px #5a46201f;transform:rotate(-1.4deg);transition:transform .25s}
 .card:nth-child(even){transform:rotate(1.2deg)}
@@ -605,6 +615,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 /* 문의 팝업 */
 #ask{border:0;padding:0;background:none;width:min(420px,90vw)}
 .nstar{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:12px;width:min(440px,92vw);padding:12px 8px 12px 16px;border-radius:16px;background:#141b47f2;color:#fff;box-shadow:0 12px 34px #0008,0 0 0 2px #ffc93c66;cursor:pointer;animation:nsIn .6s ease-out}
+.nstar{top:22%!important;width:min(480px,92vw)!important;padding:22px 14px 22px 22px!important;gap:16px!important;border-radius:22px!important}.nsi{font-size:46px!important}.nst b{font-size:21px!important;line-height:1.4!important}.nst small{font-size:15px!important;line-height:1.5}
 .nstar[hidden]{display:none}.nsi{font-size:26px;color:var(--sun);text-shadow:0 0 12px #ffc93c}.nst{flex:1}.nst b{display:block;font:16px "Jua";line-height:1.35}.nst small{font:13px "Gowun Dodum";color:#c9d3f5}
 .nsx{border:0;background:none;color:#c9d3f5;font-size:24px;min-width:44px;min-height:44px;cursor:pointer}
 @keyframes nsIn{from{opacity:0;transform:translate(-50%,-14px)}to{opacity:1;transform:translate(-50%,0)}}
@@ -728,12 +739,16 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
   <div class="sky" id="sky"></div>
   <p class="clwrap"><button class="clbtn" id="clOpen" type="button">별자리 목록 보기</button></p>
   <div class="legend"><span><i class="lm"></i>드림 별 · 이야기를 들어 준 사람이 있어요</span><span><i class="lb"></i>스토리 별 · 들어 줄 사람을 기다려요</span></div>
+  <div class="seg vseg" id="viewSeg" role="group" aria-label="보기 방식"><button data-v="star" aria-pressed="true">별로 보기</button><button data-v="tori" aria-pressed="false">토리로 보기</button></div>
   <div class="tools">
     <div class="seg" id="kindSeg" role="group" aria-label="별 종류">
       <button data-k="all" aria-pressed="true">전체</button><button data-k="main" aria-pressed="false">드림 별</button><button data-k="bg" aria-pressed="false">스토리 별</button>
     </div>
     <span class="count" id="count"></span>
   </div>
+  <form class="dcbox" id="dcForm" autocomplete="off"><input id="dcIn" type="search" inputmode="latin" placeholder="번호 · 토리 이름 · 드림 코드" aria-label="별 찾기"><button type="submit">찾기</button></form>
+  <div class="fl" id="fl"><div class="flc" id="flColor" aria-label="토리 색으로 보기"></div><div class="fls" id="flStar" aria-label="별 단계로 보기"></div></div>
+  <p class="dchint" id="dcHint">예) D.001 · 한량토리 · DRM-XXXX-XXXX. 내 드림 코드는 내 별 카드를 눌러 "드림 코드 복사"로 받을 수 있어요. 모르면 <a id="dcAsk" target="_blank" rel="noopener">카카오톡 1:1 문의</a>로 물어봐 주세요.</p>
   <div class="grid" id="grid"></div>
   <p class="note">꿈이 하나 들어와 드림북이 될 때마다, 밤하늘에 별이 하나씩 늘어납니다.</p>
 </section>
@@ -822,6 +837,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
     <div class="row">
       <button class="sm" id="vClose">닫기</button>
       <button class="sm" id="vShare">공유하기</button>
+      <button class="sm" id="vCode" hidden>드림 코드 복사</button>
       <button class="sm y" id="vBook">드림북 펼치기</button>
     </div>
   </div>
@@ -911,7 +927,7 @@ const dreams = [
  /* 정식 운영: 진짜 꿈만 넣어요. 드림 별 {no:1, kind:'main', ...} · 스토리 별 {no:1, kind:'bg', ...}
     예전 예시 별들의 모양은 작업 폴더의 site-example-stars.js 에 남겨 두었어요.
     ex:true = 예시(0번). 밤하늘·별자리·새 별 알림에는 들어가지 않고 갤러리에만 "예시"로 보여요. */
- {"no": 1, "kind": "main", "book": 2, "stars": 1, "title": "잠들지 않는 장군", "mind": "곁에서 쉬게 해 주는", "date": "2026.12.23", "line": "가을 강가 정자, 주인 없는 투구와 노란 부채 하나", "tags": ["가을", "저녁", "맑음"], "colors2": [["빨강", "#e2574c"], ["주황", "#f29a3a"], ["노랑", "#f5c84b"]], "dream": "조선시대 한량, 장군, 무휼", "interp": "가장 강한 장면: 조선의 강가 정자, 주인 없이 놓인 붉은 술 달린 투구, 그리고 한량의 손에 들린 노란 부채.\n\n마음: 곁에서 쉬게 해 주는 마음. 늘 무언가를 지키느라 한 번도 앉아 보지 못한 장군과, 할 줄 아는 게 부채질뿐인 한량. 대단한 힘이 아니라 바람 한 줄기와 그늘 한 자락으로도 누군가를 쉬게 할 수 있다는 꿈이에요.\n\n고른 색:\n· 빨강 — 끝까지 지키려는 뜨거운 책임감, 쉬지 않고 타오르는 마음\n· 주황 — 사람 사이를 데우는 다정함, 함께 있고 싶은 마음\n· 노랑 — 가볍고 느긋한 웃음, 마음을 풀어 주는 여유\n\n계절 · 시간 · 날씨: 가을 · 저녁 · 맑음", "quote": "지키는 사람에게도 쉬어 갈 그늘이 필요해.", "dedi": "밤새 누군가를 지키느라 한 번도 앉지 못한 모든 마음에게", "eps": [["주인 없는 투구", "꿈에서 나는 조선의 한량이었다.\n강가 정자에 붉은 술 달린 투구가 놓여 있었다."], ["무휼", "투구 안쪽에 무휼이라는 이름이 있었다.\n잠들지 않는 장군의 투구라고 했다."], ["꺼지지 않는 횃불", "성문 위 횃불은 밤새 꺼지지 않았다.\n장군은 한 번도 앉은 적이 없다고 했다."], ["한량의 부채", "내가 잘하는 건 부채질뿐이었다.\n그래서 부채를 들고 성문으로 갔다."], ["바람 한 줄기", "노란 부채를 천천히 부쳤다.\n뜨겁던 횃불이 잠깐 고개를 숙였다."], ["내려놓은 칼", "성벽에 기대 놓인 칼 위로\n노을빛 졸음이 살며시 내려앉았다."], ["다시 정자에서", "아침, 투구에는 홍시가 가득 담겨 있었다.\n그 옆에 부채가 하나 더 놓여 있었다."]], "img": "d001/tori.webp", "pics": "d001/", "tori": {"name": "한량토리", "hex": "#f2894e"}, "char": {"name": "한량토리", "birth": "12월 23일", "main": ["홍시 주황", "#f2894e"], "palette": [["홍시 주황", "#f2894e"], ["빨강", "#d9413b"], ["노랑", "#f7cf47"], ["도포 크림", "#f4ead3"], ["갓 먹색", "#3a3430"]], "born": "가을 강가 정자에서, 잠들지 않는 장군 무휼에게 부채 바람을 건넨 한량의 꿈", "mind": "곁에서 쉬게 해 주는 마음", "personality": "느긋하고 장난스럽지만, 지친 사람은 누구보다 먼저 알아봐요. 말없이 옆에 앉아 부채질부터 해 주는 아이.", "likes": "노을 지는 정자, 잘 익은 홍시, 버드나무 그늘, 부채질 소리", "dislikes": "\"쉬면 안 돼\"라는 말, 밤새 꺼지지 않는 불", "habit": "누가 한숨을 쉬면 슬쩍 다가가 부채를 살랑살랑 부쳐요.", "line": "잠깐 쉬어 가도 괜찮아. 바람은 내가 불어 줄게."}, "ost": {"title": "그늘 한 자락", "genre": "국악 퓨전 어쿠스틱 발라드 (가야금, 대금, 어쿠스틱 기타)", "mood": "느긋함 · 다정함 · 가을 노을의 따뜻함", "short": "한 번도 쉬지 못한 장군에게 부채 바람 한 줄기를 건네는 노래예요.", "desc": "가을 강가 정자에서 부채를 부치던 한량과, 한 번도 앉아 본 적 없는 장군 무휼의 이야기를 담은 곡이에요. 가야금이 강물처럼 느긋하게 흐르고, 대금이 부채 바람처럼 살랑 들어와요. 후렴에서 어쿠스틱 기타가 함께 감싸며 \"쉬어 가도 괜찮다\"는 마음을 노래해요. 「잠들지 않는 장군」 드림북의 OST예요.", "lyrics": "[1절]\n강가 정자에 빈 투구 하나\n붉은 술이 바람에 흔들려\n밤새 꺼지지 않는 횃불 아래\n누군가 서 있었대\n\n[후렴]\n잠깐 쉬어 가요, 그늘 한 자락\n내가 부채 바람 불어 줄게요\n지키는 사람도 기대어 쉴 곳이\n하나쯤은 있어야 하니까\n\n[2절]\n잘하는 건 부채질뿐인 나\n노란 부채 들고 성문에 갔지\n뜨겁던 불빛이 고개 숙이고\n칼 위로 노을이 앉았어\n\n[후렴]\n잠깐 쉬어 가요, 그늘 한 자락\n내가 부채 바람 불어 줄게요\n지키는 사람도 기대어 쉴 곳이\n하나쯤은 있어야 하니까\n\n[브리지]\n살랑, 바람 한 줄기에\n긴 밤이 조금 짧아져\n\n[마지막 후렴]\n천천히 쉬어 가요, 그늘 한 자락\n내일 아침엔 홍시를 나눠요\n지키던 그 마음도 오늘만큼은\n내 곁에서 쉬어 가기를", "audio": "", "cover": ""}, "emo": ["최고야!", "흑흑 감동", "부끄…", "칫", "헉!", "이불 밖은 위험해", "할 수 있어!", "미안해…", "쉬엄쉬엄~"], "goods": ["티셔츠", "모자", "에코백", "아크릴 키링", "스티커", "쿠션"], "art": {"title": "그늘 한 자락", "note": "가을 노을이 내려앉은 강가 정자. 붉은 술 달린 투구 곁에서 한량토리가 노란 부채를 천천히 부칩니다.\n한 번도 쉬지 못한 누군가에게, 바람 한 줄기와 그늘 한 자락을 건네는 마음을 담았습니다.\n\n메타토리 월드 · D.001 · 한량토리"}, "exhibit": "", "lastq": 50.8}
+ {"no": 1, "dc": "DRM-TAJV-XPBJ", "kind": "main", "book": 2, "stars": 1, "title": "잠들지 않는 장군", "mind": "곁에서 쉬게 해 주는", "date": "2026.12.23", "line": "가을 강가 정자, 주인 없는 투구와 노란 부채 하나", "tags": ["가을", "저녁", "맑음"], "colors2": [["빨강", "#e2574c"], ["주황", "#f29a3a"], ["노랑", "#f5c84b"]], "dream": "조선시대 한량, 장군, 무휼", "interp": "가장 강한 장면: 조선의 강가 정자, 주인 없이 놓인 붉은 술 달린 투구, 그리고 한량의 손에 들린 노란 부채.\n\n마음: 곁에서 쉬게 해 주는 마음. 늘 무언가를 지키느라 한 번도 앉아 보지 못한 장군과, 할 줄 아는 게 부채질뿐인 한량. 대단한 힘이 아니라 바람 한 줄기와 그늘 한 자락으로도 누군가를 쉬게 할 수 있다는 꿈이에요.\n\n고른 색:\n· 빨강 — 끝까지 지키려는 뜨거운 책임감, 쉬지 않고 타오르는 마음\n· 주황 — 사람 사이를 데우는 다정함, 함께 있고 싶은 마음\n· 노랑 — 가볍고 느긋한 웃음, 마음을 풀어 주는 여유\n\n계절 · 시간 · 날씨: 가을 · 저녁 · 맑음", "quote": "지키는 사람에게도 쉬어 갈 그늘이 필요해.", "dedi": "밤새 누군가를 지키느라 한 번도 앉지 못한 모든 마음에게", "eps": [["주인 없는 투구", "꿈에서 나는 조선의 한량이었다.\n강가 정자에 붉은 술 달린 투구가 놓여 있었다."], ["무휼", "투구 안쪽에 무휼이라는 이름이 있었다.\n잠들지 않는 장군의 투구라고 했다."], ["꺼지지 않는 횃불", "성문 위 횃불은 밤새 꺼지지 않았다.\n장군은 한 번도 앉은 적이 없다고 했다."], ["한량의 부채", "내가 잘하는 건 부채질뿐이었다.\n그래서 부채를 들고 성문으로 갔다."], ["바람 한 줄기", "노란 부채를 천천히 부쳤다.\n뜨겁던 횃불이 잠깐 고개를 숙였다."], ["내려놓은 칼", "성벽에 기대 놓인 칼 위로\n노을빛 졸음이 살며시 내려앉았다."], ["다시 정자에서", "아침, 투구에는 홍시가 가득 담겨 있었다.\n그 옆에 부채가 하나 더 놓여 있었다."]], "img": "d001/tori.webp", "pics": "d001/", "tori": {"name": "한량토리", "hex": "#f2894e"}, "char": {"name": "한량토리", "birth": "12월 23일", "main": ["홍시 주황", "#f2894e"], "palette": [["홍시 주황", "#f2894e"], ["빨강", "#d9413b"], ["노랑", "#f7cf47"], ["도포 크림", "#f4ead3"], ["갓 먹색", "#3a3430"]], "born": "가을 강가 정자에서, 잠들지 않는 장군 무휼에게 부채 바람을 건넨 한량의 꿈", "mind": "곁에서 쉬게 해 주는 마음", "personality": "느긋하고 장난스럽지만, 지친 사람은 누구보다 먼저 알아봐요. 말없이 옆에 앉아 부채질부터 해 주는 아이.", "likes": "노을 지는 정자, 잘 익은 홍시, 버드나무 그늘, 부채질 소리", "dislikes": "\"쉬면 안 돼\"라는 말, 밤새 꺼지지 않는 불", "habit": "누가 한숨을 쉬면 슬쩍 다가가 부채를 살랑살랑 부쳐요.", "line": "잠깐 쉬어 가도 괜찮아. 바람은 내가 불어 줄게."}, "ost": {"title": "그늘 한 자락", "genre": "국악 퓨전 어쿠스틱 발라드 (가야금, 대금, 어쿠스틱 기타)", "mood": "느긋함 · 다정함 · 가을 노을의 따뜻함", "short": "한 번도 쉬지 못한 장군에게 부채 바람 한 줄기를 건네는 노래예요.", "desc": "가을 강가 정자에서 부채를 부치던 한량과, 한 번도 앉아 본 적 없는 장군 무휼의 이야기를 담은 곡이에요. 가야금이 강물처럼 느긋하게 흐르고, 대금이 부채 바람처럼 살랑 들어와요. 후렴에서 어쿠스틱 기타가 함께 감싸며 \"쉬어 가도 괜찮다\"는 마음을 노래해요. 「잠들지 않는 장군」 드림북의 OST예요.", "lyrics": "[1절]\n강가 정자에 빈 투구 하나\n붉은 술이 바람에 흔들려\n밤새 꺼지지 않는 횃불 아래\n누군가 서 있었대\n\n[후렴]\n잠깐 쉬어 가요, 그늘 한 자락\n내가 부채 바람 불어 줄게요\n지키는 사람도 기대어 쉴 곳이\n하나쯤은 있어야 하니까\n\n[2절]\n잘하는 건 부채질뿐인 나\n노란 부채 들고 성문에 갔지\n뜨겁던 불빛이 고개 숙이고\n칼 위로 노을이 앉았어\n\n[후렴]\n잠깐 쉬어 가요, 그늘 한 자락\n내가 부채 바람 불어 줄게요\n지키는 사람도 기대어 쉴 곳이\n하나쯤은 있어야 하니까\n\n[브리지]\n살랑, 바람 한 줄기에\n긴 밤이 조금 짧아져\n\n[마지막 후렴]\n천천히 쉬어 가요, 그늘 한 자락\n내일 아침엔 홍시를 나눠요\n지키던 그 마음도 오늘만큼은\n내 곁에서 쉬어 가기를", "audio": "", "cover": ""}, "emo": ["최고야!", "흑흑 감동", "부끄…", "칫", "헉!", "이불 밖은 위험해", "할 수 있어!", "미안해…", "쉬엄쉬엄~"], "goods": ["티셔츠", "모자", "에코백", "아크릴 키링", "스티커", "쿠션"], "art": {"title": "그늘 한 자락", "note": "가을 노을이 내려앉은 강가 정자. 붉은 술 달린 투구 곁에서 한량토리가 노란 부채를 천천히 부칩니다.\n한 번도 쉬지 못한 누군가에게, 바람 한 줄기와 그늘 한 자락을 건네는 마음을 담았습니다.\n\n메타토리 월드 · D.001 · 한량토리"}, "exhibit": "", "lastq": 50.8}
 ];
 /* 공개 날짜: open:'2026.12.24' 을 적으면 그날(한국 시간 0시)부터 밤하늘·갤러리·별 소식에 나타나요. 없으면 바로 보여요 */
 const TODAY = new Date(Date.now() + 9*3600e3).toISOString().slice(0,10).replace(/-/g, '.');
@@ -1082,12 +1098,44 @@ const card = d => `
       ${art(d,'simg')}
       <div class="m"><span class="chip ${isBg(d)?'bg':'main'}">${d.ex?(isBg(d)?'예시 · 스토리북':'예시 · 드림북'):isBg(d)?'스토리 별 · 이야기를 기다려요':isLit(d)?'드림 별 ' + code(mainOf(d)) + '이 되었어요':(d.owner ? '드림 별 · ' + esc(d.owner) : '드림 별')}</span><div class="no"><i></i>${code(d)}${isBg(d) ? '' : `<span class="cst" aria-label="별 ${starsOf(d)}개">${starRow(d)}</span>`}</div><h3>${esc(d.title)}</h3><p>${esc(d.mind)} 마음으로 남은 꿈</p></div>
     </button>`;
+let dcF = '', viewM = 'star', colF = '', starF = 0;
+const FAM = [['빨강','#e2574c'],['주황','#f29a3a'],['노랑','#f5c84b'],['초록','#5fae6b'],['하늘','#8ccbee'],['파랑','#4f7fd6'],['보라','#9070c8'],['분홍','#f39ab5'],['크림','#efe3c8'],['검정','#3a3440']];
+function famOf(hex){ const m = /^#?([0-9a-f]{6})$/i.exec(hex||''); if(!m) return ''; const n = parseInt(m[1],16), r = (n>>16&255)/255, g = (n>>8&255)/255, b = (n&255)/255;
+  const mx = Math.max(r,g,b), mn = Math.min(r,g,b), l = (mx+mn)/2, dlt = mx-mn; if(l < .2) return '검정'; if(dlt < .12) return l > .7 ? '크림' : '검정';
+  let hh = mx===r ? ((g-b)/dlt)%6 : mx===g ? (b-r)/dlt+2 : (r-g)/dlt+4; hh = (hh*60+360)%360;
+  if(hh < 12 || hh >= 345) return (l > .72 ? '분홍' : '빨강'); if(hh < 40) return '주황'; if(hh < 65) return '노랑'; if(hh < 170) return '초록'; if(hh < 205) return '하늘'; if(hh < 250) return '파랑'; if(hh < 300) return '보라'; return '분홍'; }
+const hexOf = d => (d.char && d.char.main && d.char.main[1]) || (d.tori && d.tori.hex) || '';
+/* 갤러리 찾기: 드림 코드(DRM-XXXX-XXXX) · 별 번호(D.001, D001, 1) · 토리 이름이나 꿈 제목 */
+function findMatch(d, q){
+  const c = q.toUpperCase().replace(/\s+/g, '');
+  if(/^DRM-?[A-Z0-9]{4}-?[A-Z0-9]{4}$/.test(c)) return (d.dc || '') === c.replace(/^DRM-?([A-Z0-9]{4})-?([A-Z0-9]{4})$/, 'DRM-$1-$2');
+  const m = c.match(/^([DS])?\.?0*(\d{1,4})$/);
+  if(m) return +m[2] === d.no && (!m[1] || (m[1] === 'S') === isBg(d));
+  const s = q.replace(/\s+/g, '');
+  const name = ((d.char && d.char.name) || (d.tori && d.tori.name) || '').replace(/\s+/g, '');
+  return !!s && (name.includes(s) || d.title.replace(/\s+/g, '').includes(s));
+}
 function render(){
   const t = '';
-  const list = dreams.filter(d => (kindF==='all' || d.kind===kindF) && (!t || (d.title + d.mind + d.line + d.tags.join('')).includes(t))).sort(order2);
+  const list = dreams.filter(d => (dcF ? findMatch(d, dcF) : (kindF==='all' || d.kind===kindF)) && (viewM !== 'tori' || !isBg(d)) && (!colF || (!isBg(d) && famOf(hexOf(d)) === colF)) && (!starF || (!isBg(d) && starsOf(d) === starF)) && (!t || (d.title + d.mind + d.line + d.tags.join('')).includes(t))).sort(order2);
   count.textContent = `${list.length}개의 별`;
-  grid.innerHTML = list.length ? list.map(card).join('') : '<p class="empty">아직 빛나는 별이 없어요. 첫 번째 꿈을 기다리고 있어요.</p>';
+  const on = document.getElementById('dcOn'); if(on) on.remove();
+  if(dcF) grid.insertAdjacentHTML('beforebegin', `<div class="dcon" id="dcOn"><span><b>${esc(dcF)}</b> 찾은 별 ${list.length}개</span><button type="button" id="dcClear">전체 보기</button></div>`);
+  const fams = [...new Set(dreams.filter(d => !isBg(d)).map(d => famOf(hexOf(d))).filter(Boolean))];
+  document.getElementById('flColor').innerHTML = fams.length ? FAM.filter(f => fams.includes(f[0])).map(([n,c]) => `<button class="cdot" type="button" data-col="${n}" aria-pressed="${colF===n}" title="${n} 토리" aria-label="${n} 토리만 보기" style="background:${c}"></button>`).join('') : '';
+  document.getElementById('flStar').innerHTML = [1,2,3,4,5].filter(n => dreams.some(d => !isBg(d) && starsOf(d) === n)).map(n => `<button class="schip" type="button" data-st="${n}" aria-pressed="${starF===n}" aria-label="별 ${n}개 드림북만 보기">${'★'.repeat(n)}</button>`).join('');
+  grid.classList.toggle('tgrid', viewM === 'tori');
+  const tcard = d => `<button class="tcard card-open" data-key="${keyOf(d)}" style="--tc:${hexOf(d) || '#ffc93c'}"><div class="tf"><img src="${esc(d.img)}" alt="${esc(d.tori ? d.tori.name : '')}" loading="lazy"></div><b>${esc((d.char && d.char.name) || (d.tori && d.tori.name) || '')}</b><small>${code(d)}</small></button>`;
+  grid.innerHTML = list.length ? list.map(viewM === 'tori' ? tcard : card).join('') : `<p class="empty">${dcF ? '찾는 별이 없어요. 별 번호, 토리 이름, 드림 코드를 다시 확인해 주세요.' : '아직 빛나는 별이 없어요. 첫 번째 꿈을 기다리고 있어요.'}</p>`;
 }
+/* 드림 코드: 꿈 주인마다 하나. 갤러리에서 코드를 넣으면 그 사람 별만 모여요 (회원 정보는 사이트에 없어요) */
+document.getElementById('dcAsk').href = ASK_URL;
+document.addEventListener('click', async e => { const b = e.target.closest('[data-dccopy]'); if(!b) return; e.stopPropagation(); try { await navigator.clipboard.writeText(b.dataset.dccopy); b.textContent = '복사됨'; } catch(err) { b.textContent = b.dataset.dccopy; } setTimeout(() => b.textContent = '복사', 1600); });
+document.getElementById('dcForm').addEventListener('submit', e => { e.preventDefault(); dcF = document.getElementById('dcIn').value.trim(); render(); });
+document.addEventListener('click', e => { if(e.target.id === 'dcClear'){ dcF = ''; document.getElementById('dcIn').value = ''; render(); } });
+document.getElementById('viewSeg').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; viewM = b.dataset.v; e.currentTarget.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); });
+document.getElementById('fl').addEventListener('click', e => { const c = e.target.closest('[data-col]'), s = e.target.closest('[data-st]');
+  if(c){ colF = colF === c.dataset.col ? '' : c.dataset.col; render(); } if(s){ starF = starF === +s.dataset.st ? 0 : +s.dataset.st; render(); } });
 document.getElementById('kindSeg').addEventListener('click', e => {
   const b = e.target.closest('button'); if(!b) return;
   kindF = b.dataset.k;
@@ -1104,6 +1152,7 @@ document.addEventListener('click', e => {
   document.getElementById('viewArt').innerHTML = isBg(cur) ? art(cur,'simg') : `<img src="${esc(cur.img)}" alt="${esc(cur.tori.name)}">`;
   document.getElementById('vNo').innerHTML = '<i></i>' + code(cur) + (isBg(cur) ? ' · 이야기를 기다리는 스토리 별' : (cur.owner ? ' · ' + esc(cur.owner) + '의 드림 별' : ' · 드림 별') + (cur.story ? ` · 스토리 별 S.${String(cur.story).padStart(3,'0')}에서 왔어요` : ''));
   document.getElementById('vTitle').textContent = cur.title;
+  document.getElementById('vCode').hidden = !cur.dc;
   document.getElementById('vLine').textContent = cur.line;
   document.getElementById('vTags').innerHTML = [...cur.tags, isBg(cur) ? '토리는 아직 그림자' : cur.mind + ' 마음'].map(x=>`<span>${esc(x)}</span>`).join('');
   view.showModal();
@@ -1257,6 +1306,7 @@ function openBookFor(d){
 }
 document.getElementById('vBook').onclick = () => openBookFor(cur);
 /* 자세히 보기 → 공유하기: 휴대폰은 공유 창, 안 되는 기기는 링크 복사 */
+document.getElementById('vCode').onclick = async e => { const b = e.currentTarget, c = cur && cur.dc; if(!c) return; try { await navigator.clipboard.writeText(c); b.textContent = '복사됨 · ' + c; } catch(err) { b.textContent = c; } setTimeout(() => b.textContent = '드림 코드 복사', 2200); };
 document.getElementById('vShare').onclick = async () => {
   const d = cur, url = bookLink(d), title = `메타토리 월드 · ${code(d)} ${d.title}`;
   if(navigator.share){
