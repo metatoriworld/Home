@@ -333,7 +333,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 .interp{font-size:15.5px;line-height:1.85}.mline{margin-top:18px!important;padding:14px;border-radius:12px;background:#fff4cf;text-align:center;font-family:"Jua";color:#24306e;font-size:18px}.mline span{display:block;font:14px "Gowun Dodum";color:#6a6890;margin-top:4px}
 .say2{color:#c9792e;font-size:16px;margin-top:4px!important}.mc2{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px;box-shadow:inset 0 0 0 1px #0002}
 .pg img.shd{background:#fffaf0;object-fit:contain;padding:8%}
-.pal2{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}.pal2 span{display:flex;flex-direction:column;align-items:center;gap:4px;font:12px "Jua";color:#5a5470}.pal2 i{width:100%;aspect-ratio:1;border-radius:10px;box-shadow:inset 0 0 0 1px #0002}
+.pal2{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:10px}.pal2 span{display:flex;flex-direction:column;align-items:center;gap:6px;font:12px "Jua";color:#5a5470;white-space:nowrap;text-align:center}.pal2 i{width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 2px #0001,0 3px 8px #0002}
 .mel2{display:flex;gap:14px;align-items:center;margin-bottom:12px}.mel2 img{width:42%;aspect-ratio:1;object-fit:cover;border-radius:8px;box-shadow:0 6px 16px #0003}.mel2 h4{margin:6px 0 2px}
 .ot{font:12px "Jua";color:#fff;background:#3fbf7f;border-radius:4px;padding:2px 7px}
 .md2{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:6px 0 14px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;line-height:1.6}.md2 dt{color:#8a7fb0}.md2 dd{margin:0}
@@ -448,6 +448,9 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 .hang .tag{margin-top:4px;font:12.5px/1.2 "Jua";padding:4px 9px;border-radius:6px;background:#fffaf0;color:var(--ink);box-shadow:0 2px 0 #0003;white-space:nowrap;transform:rotate(-3deg)}
 .hang.bg .tag{background:#fffaf0aa;color:#4b5590}
 .hang:hover svg,.hang:focus-visible svg{transform:scale(1.12)}
+.mpanel .hang{animation:none}.mpanel .hang .si{animation:pin 3.4s ease-in-out infinite;animation-delay:inherit;transform-origin:50% 50%}.mpanel .hang.main .si{animation-name:pinglow}
+@keyframes pin{50%{transform:scale(1.08)}}
+@keyframes pinglow{0%,100%{transform:scale(1);filter:drop-shadow(0 0 6px var(--c)) drop-shadow(0 0 12px var(--c))}50%{transform:scale(1.12);filter:brightness(1.18) drop-shadow(0 0 12px var(--c)) drop-shadow(0 0 28px var(--c))}}
 @keyframes drift{0%,100%{transform:translateX(-50%) translateY(0) rotate(-2deg)}50%{transform:translateX(-50%) translateY(-8px) rotate(2deg)}}
 .legend{display:flex;gap:18px;flex-wrap:wrap;font:13px "Gowun Dodum";color:#aab6e8;margin-bottom:24px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
@@ -650,7 +653,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 .clwrap{text-align:center;margin:-4px 0 18px}.clbtn{font:15px "Jua";color:var(--ink);background:#fff4cf;border:0;border-radius:999px;padding:10px 20px;min-height:44px;cursor:pointer;box-shadow:0 4px 12px #0004}
 #clist{background:#141b47;color:#fff;width:min(720px,96vw)}.clbox{padding:16px 16px 22px}.clhead{display:flex;align-items:center;justify-content:space-between}.clhead h3{margin:0;font:20px "Jua"}.clsub{font:13.5px "Gowun Dodum";color:#c9d3f5;margin:4px 0 14px}
 .clgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.cli{position:relative;border:0;padding:0;background:none;color:#fff;text-align:left;font:inherit}
+.cli{position:relative;border:0;padding:0;background:none;color:#fff;text-align:left;font:inherit;display:flex;flex-direction:column;justify-content:flex-start;align-self:start}
 .cli .pv{position:relative;aspect-ratio:1400/996;border-radius:12px;overflow:hidden;background:url(sky-bg.webp) left bottom/cover no-repeat,#2c4a7c}
 .cli svg{position:absolute;inset:0;width:100%;height:100%}.cli line{stroke:#fff4cf;stroke-opacity:.25;stroke-width:1.2;stroke-dasharray:3 4;vector-effect:non-scaling-stroke}.cli line.on{stroke-opacity:.7}
 .cli circle{fill:#fff4cf;opacity:.45}.cli circle.on{fill:#ffc93c;opacity:1}
@@ -1078,6 +1081,7 @@ function openChap(i){
 sky.addEventListener('click', e => { const b = e.target.closest('.chapbtn.open'); if(b) openChap(+b.dataset.chap); });
 /* 별자리 목록: 다 찬 별자리는 이야기를 열고, 채우는 중인 별자리는 모양만, 아직 시작 안 한 별자리는 흐리게 숨겨요 */
 const clDlg = document.getElementById('clist');
+const cx = c => { const xs = c.pts.map(p => p[0]), ys = c.pts.map(p => p[1]); return `${(50 - (Math.min(...xs) + Math.max(...xs)) / 2).toFixed(1)} ${(42 - (Math.min(...ys) + Math.max(...ys)) / 2).toFixed(1)}`; };
 document.getElementById('clOpen').onclick = () => {
   let lit = dreams.filter(d => d.kind === 'main' && !d.ex).length;
   document.getElementById('clGrid').innerHTML = CONSTELLATIONS.map((c, i) => {
@@ -1089,7 +1093,7 @@ document.getElementById('clOpen').onclick = () => {
     const ln = c.edges.map(([a, b]) => `<line class="${a < got && b < got ? 'on' : ''}" x1="${c.pts[a][0]}" y1="${c.pts[a][1]}" x2="${c.pts[b][0]}" y2="${c.pts[b][1]}"/>`).join('');
     const pt = c.pts.map(([x, y], j) => `<circle class="${j < got ? 'on' : ''}" cx="${x}" cy="${y}" r="${j < got ? 1.4 : 1}"/>`).join('');
     const sub = st === 'done' ? `「${esc(c.title)}」 · 눌러서 이야기 보기` : st === 'now' ? `채우는 중 ${got} / ${c.size} · 이야기는 잠겨 있어요` : `별 ${c.size}개 · 아직 비밀이에요`;
-    return `<button class="cli ${st}" ${st === 'done' ? `data-chap="${i}"` : 'disabled'} type="button"><div class="pv"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${ln}${pt}</svg></div><b>제${i + 1}장 ${st === 'lock' ? '○○' : esc(c.name)}자리</b><small>${sub}</small></button>`;
+    return `<button class="cli ${st}" ${st === 'done' ? `data-chap="${i}"` : 'disabled'} type="button"><div class="pv"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><g transform="translate(${cx(c)})">${ln}${pt}</g></svg></div><b>제${i + 1}장 ${st === 'lock' ? '○○' : esc(c.name)}자리</b><small>${sub}</small></button>`;
   }).join('');
   clDlg.showModal();
 };
