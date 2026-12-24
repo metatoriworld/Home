@@ -601,6 +601,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 .turnbtn:hover{background:var(--sun);color:var(--night)}
 #turn{border:0;padding:0;background:none;max-width:none;max-height:92vh;width:min(980px,94vw)}
 #turn::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
+#turn .tport{max-height:calc(100dvh - 120px);overflow:auto;padding:10px;-webkit-overflow-scrolling:touch}#turn .tport img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 4px 18px #0003}#turn .tfull{display:block;margin:10px auto 2px;width:max-content;padding:10px 18px;border-radius:999px;background:#141b47;color:#fff;font:15px "Jua";text-decoration:none}
 #turn .tk{background:linear-gradient(180deg,#eef3ff,#dfe6fb);border-radius:22px;overflow:hidden;box-shadow:0 20px 60px #0009}
 #turn .bhead{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#141b47;color:#fff}
 #turn .bhead h3{margin:0;font:18px "Jua"}#turn .x{background:none;border:0;color:#fff;font-size:28px;min-width:44px;min-height:44px;cursor:pointer}
@@ -928,7 +929,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 <dialog id="turn" aria-label="메타토리 펼쳐보기">
   <div class="tk">
     <div class="bhead"><h3>메타토리 펼쳐보기</h3><button class="x" id="turnClose" aria-label="닫기">×</button></div>
-    <div class="tgrid" id="tpages"></div>
+    <div class="tport" id="tpages"><picture><source media="(min-width:760px)" srcset="portfolio-wide.webp"><img src="portfolio-a4.webp" alt="메타토리 캐릭터 포트폴리오: 소개, 다섯 방향 모습, 여섯 가지 포즈, 색" loading="lazy"></picture><a class="tfull" href="portfolio-a4.webp" target="_blank" rel="noopener">크게 보기</a></div>
   </div>
 </dialog>
 <dialog id="book" aria-label="드림북">
@@ -1635,7 +1636,7 @@ setInterval(() => {  /* 두 모습이 겹치며 천천히 바뀌어요 */
   turnImgs[turnI].classList.add('on');
 }, 4500);
 const turnDlg = document.getElementById('turn'), tpages = document.getElementById('tpages'), tdots = document.getElementById('tdots');
-tpages.innerHTML = TURN.map(([f, n]) => `<figure><img src="${f}" alt="메타토리 ${n}" loading="lazy"><figcaption>${n}</figcaption></figure>`).join('');
+document.querySelector('#tpages .tfull').href = matchMedia('(min-width:760px)').matches ? 'portfolio-wide.webp' : 'portfolio-a4.webp';
 document.getElementById('turnOpen').onclick = () => turnDlg.showModal();
 document.getElementById('turnClose').onclick = () => turnDlg.close();
 turnDlg.addEventListener('click', e => { if(e.target === turnDlg) turnDlg.close(); });
