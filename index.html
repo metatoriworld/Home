@@ -448,7 +448,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 .hang .tag{margin-top:4px;font:12.5px/1.2 "Jua";padding:4px 9px;border-radius:6px;background:#fffaf0;color:var(--ink);box-shadow:0 2px 0 #0003;white-space:nowrap;transform:rotate(-3deg)}
 .hang.bg .tag{background:#fffaf0aa;color:#4b5590}
 .hang:hover svg,.hang:focus-visible svg{transform:scale(1.12)}
-.mpanel .hang{animation:none}.mpanel .hang .si{animation:pin 3.4s ease-in-out infinite;animation-delay:inherit;transform-origin:50% 50%}.mpanel .hang.main .si{animation-name:pinglow}
+.mpanel .hang,.mpanel.many .hang.main,.mpanel.many .hang.bg{animation:none;margin:0!important;padding:0!important;transform:translate(-50%,-50%)!important;display:block;line-height:0}.mpanel .hang .tag{position:absolute;left:50%;top:100%;margin-top:3px!important;line-height:1.2;translate:-50% 0}.mpanel .hang .th{display:none}.mpanel .hang .si{animation:pin 3.4s ease-in-out infinite;animation-delay:inherit;transform-origin:50% 50%}.mpanel .hang.main .si{animation-name:pinglow}
 @keyframes pin{50%{transform:scale(1.08)}}
 @keyframes pinglow{0%,100%{transform:scale(1);filter:drop-shadow(0 0 6px var(--c)) drop-shadow(0 0 12px var(--c))}50%{transform:scale(1.12);filter:brightness(1.18) drop-shadow(0 0 12px var(--c)) drop-shadow(0 0 28px var(--c))}}
 @keyframes drift{0%,100%{transform:translateX(-50%) translateY(0) rotate(-2deg)}50%{transform:translateX(-50%) translateY(-8px) rotate(2deg)}}
