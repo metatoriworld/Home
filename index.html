@@ -700,7 +700,7 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
     <p class="drop">사람은 누구나 마음속에 꿈을 품고 살아갑니다.</p>
     <p class="drop">하지만 시간이 흐르면서<br>우리는 많은 꿈을 잊고 살아갑니다.</p>
     <p class="drop">그렇다면 우리가 잊어버린 꿈들은<br>어디로 가는 걸까요?</p>
-    <p class="tw" id="itw" aria-label="밤하늘 너머에는 아주 특별한 세계가 있습니다. 그곳에 도착한 꿈은 하나의 별이 되고, 우리는 그 별에서 전해오는 이야기를 드림북에 담습니다.">밤하늘 너머에는 아주 특별한 세계가 있습니다.<br>그곳에 도착한 꿈은 하나의 별이 되고,<br>우리는 그 별에서 전해오는 이야기를 드림북에 담습니다.</p>
+    <p class="tw" id="itw" aria-label="밤하늘 너머에는 아주 특별한 세계가 있습니다. 그곳에 도착한 꿈은 하나의 별이 되고, 우리는 그 별에서 전해 오는 이야기를 드림북에 담습니다.">밤하늘 너머에는 아주 특별한 세계가 있습니다.<br>그곳에 도착한 꿈은 하나의 별이 되고,<br>우리는 그 별에서 전해오는 이야기를 드림북에 담습니다.</p>
     <p class="hl rise">그곳의 이름은 메타토리 월드.</p>
   </div>
   <button class="btn y" id="iStart">이야기 시작</button>
@@ -1342,7 +1342,7 @@ function pagesOf(d){
   p.push(`<div class="pg center artpg"><div class="k">작품</div><div class="frame2">${bg ? `<div class="sbox"><img src="${SHADOW}" alt=""></div>` : `<img src="${esc(d.img)}" alt="${esc(art.title)}">`}</div>
     <div class="label"><h4>${esc(art.title)}</h4>
       <p class="lmeta">METATORI WORLD · ${esc((d.date||'').slice(0,4) || '')}<br>디지털 드로잉, 색연필과 파스텔 질감</p>
-      <p class="ldesc">${bg ? '이 별에 불이 켜지는 날, 작품이 공개돼요.' : esc(art.note)}</p>
+      <p class="ldesc">${bg ? '꿈 주인을 다시 만나는 날, 작품이 공개돼요.' : esc(art.note)}</p>
       <p class="lfoot">${bg ? '스토리 별' : '드림 별'} ${code(d)} · 「${esc(d.title)}」 · ${esc(d.mind)} 마음</p></div></div>`);
   }
   if(bg){
