@@ -891,7 +891,7 @@ body.idle .isky .st{animation:seqtw var(--cy,12s) ease-in-out infinite;animation
 .idlecatch{position:fixed;inset:0;z-index:70;display:none}
 body.idle .idlecatch,body.waking .idlecatch{display:block}
 @media (max-width:760px){.isky{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(5,1fr);padding:4vh 4vw}.isky .nm{font-size:11px}}
-@media (prefers-reduced-motion:reduce){body.idle .isky .st{animation:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 /* 장 넘기기: 한 번에 한 장씩, 책장이 넘어가듯 (컴퓨터·휴대폰 같아요) */
 html{scroll-behavior:auto}
 .m2>.sec{display:none;margin-top:0;min-height:calc(100vh - 96px);padding-bottom:30px}
@@ -1231,24 +1231,106 @@ body{background:radial-gradient(90% 60% at 50% 0,#33449c 0,#24317f 30%,#18205c 6
 }
 @media (max-width:760px){.g2{grid-template-columns:1fr 1fr!important;gap:14px}}
 @media (min-width:761px){.g2{grid-template-columns:repeat(auto-fill,minmax(180px,210px))}}
-/* 화면보호기: 별자리 하나씩, 밤하늘 가운데 크게 떠올라 별이 차례로 켜지고 다음 별자리로 */
-.isky{display:block!important;padding:0!important}
-.isky .ic{position:absolute;inset:0;display:flex!important;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity 1.6s ease;overflow:visible}
+/* ===== 화면보호기: 별자리를 올려다보는 깊은 밤하늘 =====
+   모인 별은 제 토리 색 그대로 빛나고, 빈 자리는 회색 별 + 작은 빛.
+   원경 별빛 · 유성 · 토리 안대의 초승달과 작은 별이 함께 떠요 */
+.isky{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0;transition:opacity 2s ease;display:block!important;padding:0!important;overflow:hidden;
+  background:
+    radial-gradient(115% 78% at 50% 108%, rgba(52,78,176,.40) 0%, rgba(24,38,112,.18) 38%, transparent 66%),
+    radial-gradient(92% 72% at 50% 42%, #17235f 0%, #0d1544 46%, #080d2c 80%, #05081f 100%);
+}
+body.idle .isky{opacity:1}
+.isky::before{content:"";position:absolute;inset:-12%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(34% 20% at 20% 30%, rgba(122,146,255,.15), transparent 70%),
+    radial-gradient(28% 16% at 76% 32%, rgba(170,138,255,.09), transparent 70%),
+    radial-gradient(48% 22% at 48% 78%, rgba(78,116,228,.12), transparent 72%),
+    radial-gradient(30% 16% at 84% 70%, rgba(96,168,230,.07), transparent 72%);
+  filter:blur(8px);
+}
+.isky::after{content:"";position:absolute;left:-18%;top:4%;width:136%;height:44%;z-index:0;pointer-events:none;border-radius:50%;
+  background:linear-gradient(180deg, transparent 0%, rgba(150,170,255,.05) 32%, rgba(196,198,255,.08) 50%, rgba(150,170,255,.04) 68%, transparent 100%);
+  transform:rotate(-14deg);filter:blur(18px);
+}
+.isky .skyfar{position:absolute;inset:0;z-index:1;pointer-events:none}
+.isky .skyfar i{position:absolute;border-radius:50%;opacity:var(--o,.6);box-shadow:0 0 5px var(--c,#fff);animation:ksFar var(--dur,6s) ease-in-out var(--del,0s) infinite}
+@keyframes ksFar{0%,100%{opacity:var(--o,.6);transform:scale(1)}50%{opacity:calc(var(--o,.6) * .32);transform:scale(.8)}}
+.isky .skyfar b{position:absolute;pointer-events:none;background:radial-gradient(circle,#fff 0 16%,#cfe0ff 40%,rgba(190,214,255,0) 72%);
+  clip-path:polygon(50% 0,57% 42%,100% 50%,57% 58%,50% 100%,43% 58%,0 50%,43% 42%);
+  opacity:var(--o,.8);animation:ksGlint var(--dur,6s) ease-in-out var(--del,0s) infinite}
+@keyframes ksGlint{0%,100%{opacity:var(--o,.8);transform:scale(1) rotate(0deg)}50%{opacity:calc(var(--o,.8) * .35);transform:scale(.7) rotate(14deg)}}
+/* 아주 가끔 조용히 스쳐 지나가는 유성 하나 */
+.isky .meteor{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.isky .meteor i{position:absolute;left:82%;top:3%;width:clamp(96px,11vw,170px);height:1.6px;border-radius:99px;
+  background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(170,195,255,.22) 42%,rgba(214,228,255,.72) 78%,#fff 100%);
+  opacity:0;transform-origin:50% 50%;transform:rotate(150deg);
+  box-shadow:0 0 6px rgba(200,220,255,.75);animation:ksShoot 19s linear 6s infinite}
+@keyframes ksShoot{
+  0%,84%{opacity:0;transform:translate3d(0,0,0) rotate(150deg)}
+  85%{opacity:0}
+  86%{opacity:.95}
+  91%{opacity:.7}
+  94%,100%{opacity:0;transform:translate3d(-44vw,25.4vw,0) rotate(150deg)}
+}
+/* 토리 안대 속 초승달과 작은 별 (상단 우측, 별자리와 겹치지 않는 하늘 여백에) */
+.isky .maskmoon{position:absolute;z-index:4;top:clamp(18px,6vh,62px);right:clamp(18px,6vw,86px);width:clamp(112px,11vw,164px);pointer-events:none;opacity:.9;
+  filter:drop-shadow(0 0 9px rgba(250,212,79,.42)) drop-shadow(0 0 28px rgba(250,212,79,.2));
+  animation:ksMoon 7.5s ease-in-out infinite}
+.isky .maskmoon svg{display:block;width:100%;height:auto;overflow:visible}
+@keyframes ksMoon{0%,100%{opacity:.84;transform:scale(1)}50%{opacity:1;transform:scale(1.035)}}
+/* 별자리 한 개씩, 밤하늘 가운데 크게 떠올라 별이 차례로 켜지고 다음 별자리로 */
+.isky .ic{position:absolute;inset:0;z-index:2;display:flex!important;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity 1.6s ease;overflow:visible;min-height:0;padding:0 0 1vh}
 .isky .ic.cur{opacity:1}
-.isky .ic svg{width:min(72vw,64vh);height:auto;max-height:62vh}
-.isky line{opacity:0!important;transition:opacity 1.2s ease}
-.isky .ic.cur line{opacity:.3!important;transition-delay:var(--nd)}
-.isky .ic.cur line.on{opacity:.75!important}
-.isky .st{animation:none}
-body.idle .isky .ic.cur .st{animation:litSeq 1.1s ease forwards var(--d),tw 4s ease-in-out infinite calc(var(--d) + 1.2s)!important}
-@keyframes litSeq{0%{opacity:0;transform:scale(.5)}45%{opacity:1;transform:scale(1.3)}100%{opacity:var(--o);transform:scale(1)}}
-.isky .nm{margin-top:18px;font:600 18px "Gowun Batang",serif;letter-spacing:.2em;color:#f3e8c8;opacity:0;transition:opacity 1s ease .3s;text-align:center}
-.isky .ic.cur .nm{opacity:.9}
-.isky .nm small{display:block;margin-top:6px;font:13px "Gowun Dodum";letter-spacing:.1em;color:#c3cbef}
-@media (max-width:760px){.isky .ic svg{width:80vw;max-height:52vh}.isky .nm{font-size:16px}.isky .ic:nth-child(n+13){display:flex!important}}
-.isky .st,.isky .st.lit{opacity:0}
-body.idle .isky .ic.cur .st{animation:litSeq 1.1s ease forwards var(--d),twk 3.6s ease-in-out infinite calc(var(--d) + 1.2s)!important}
-@keyframes twk{0%,100%{opacity:var(--o);transform:scale(1)}50%{opacity:calc(var(--o) * .5);transform:scale(.92)}}
+.isky .ic svg{display:block;width:min(72vw,64vh);height:auto;max-height:62vh;overflow:visible;flex:none}
+/* 별자리 선: 빈 자리로 이어진 선은 은은한 남회색 점선, 모인 별끼리는 제 색이 물든 빛줄기 */
+.isky line.ln{fill:none;stroke:#93a6e0;stroke-opacity:.34;stroke-width:1.05px;stroke-dasharray:1.5 5;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:0;transition:opacity 1.4s ease}
+.isky .ic.cur line.ln{opacity:1;transition-delay:var(--nd,0s)}
+.isky line.ln.core{stroke-opacity:1;stroke-dasharray:none;stroke-width:1.45px;stroke-linecap:round;filter:drop-shadow(0 0 2.5px rgba(255,240,205,.95)) drop-shadow(0 0 7px rgba(255,214,140,.5))}
+.isky line.ln.glow{stroke-opacity:.28;stroke-dasharray:none;stroke-width:7px;stroke-linecap:round;filter:blur(3px);animation:ksLine 5.5s ease-in-out infinite}
+@keyframes ksLine{0%,100%{stroke-opacity:.18}50%{stroke-opacity:.36}}
+/* 별: 모인 별은 제 색 광채 + 후광이 숨 쉬며 반짝이고, 빈 자리는 회색 별 + 작은 빛 */
+.isky .st{opacity:0;transform-box:fill-box;transform-origin:center}
+body.idle .isky .st{animation:none}
+body.idle .isky .ic.cur .st.lit{animation:ksIn 1s cubic-bezier(.2,.75,.3,1) forwards var(--d,0s),ksLit var(--cy,5s) ease-in-out calc(var(--d,0s) + 1.1s) infinite}
+@keyframes ksIn{0%{opacity:0;transform:scale(.45)}55%{opacity:1;transform:scale(1.22)}100%{opacity:1;transform:scale(1)}}
+@keyframes ksLit{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.86;transform:scale(1.055)}}
+.isky .st.lit .sglow{filter:drop-shadow(0 0 3px var(--hx,#ffe6a8)) drop-shadow(0 0 10px var(--hx,#ffe6a8))}
+body.idle .isky .st.lit .halo{transform-box:fill-box;transform-origin:center;opacity:.7;animation:ksHalo var(--cyh,4.6s) ease-in-out calc(var(--d,0s) + .9s) infinite}
+@keyframes ksHalo{0%,100%{opacity:.5;transform:scale(.9)}50%{opacity:1;transform:scale(1.12)}}
+.isky .st.emp{opacity:1}
+.isky .st.emp .eimg{filter:grayscale(1) brightness(.72) contrast(.95);opacity:.5}
+body.idle .isky .dot{transform-box:fill-box;transform-origin:center;animation:ksSpark var(--cy,3.6s) ease-in-out var(--dl,0s) infinite}
+@keyframes ksSpark{0%,100%{opacity:.26;transform:scale(.7)}45%{opacity:1;transform:scale(1.18)}}
+/* 별자리 이름: 모인 별이 있는 별자리는 살짝 밝게, 아직 빈 별자리는 은은한 회색빛 */
+.isky .nm{margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:5px;font:600 19px "Gowun Batang",serif;letter-spacing:.22em;color:#f5ecd3;opacity:0;transition:opacity 1s ease .35s;text-align:center;text-shadow:0 0 16px rgba(210,222,255,.35)}
+.isky .ic.cur .nm{opacity:1}
+.isky .ic.empty .nm{color:#9fabe0;opacity:0}
+.isky .ic.empty.cur .nm{opacity:.62}
+.isky .ic.has-lit .nm{color:#fbf2d8;text-shadow:0 0 18px rgba(255,228,160,.4)}
+.isky .nm small{font:500 13px "Gowun Dodum";letter-spacing:.14em;color:#c3cbef;opacity:.9;text-shadow:none}
+/* 깨우기 안내: 아주 은은하게 */
+.idlecatch::after{content:"화면을 누르거나 움직이면 돌아가요";position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);font:13px "Gowun Dodum";letter-spacing:.16em;color:#cdd7ff;opacity:.42;white-space:nowrap;pointer-events:none;text-shadow:0 0 10px rgba(120,150,255,.35)}
+@media (max-width:760px){
+  .isky .ic svg{width:80vw;max-height:52vh}
+  .isky .nm{margin-top:10px;font-size:16px;letter-spacing:.18em}
+  .isky .nm small{font-size:11.5px}
+  .isky .maskmoon{top:calc(16px + env(safe-area-inset-top));right:14px;width:clamp(84px,22vw,108px)}
+  .idlecatch::after{bottom:calc(18px + env(safe-area-inset-bottom));font-size:11.5px;letter-spacing:.12em}
+}
+/* 동작 줄이기 기기에서도 화면보호기 밤하늘은 똑같이 살아 숨 쉬게 */
+@media (prefers-reduced-motion:reduce){
+  .isky{transition:opacity 1.2s ease!important}
+  .isky .ic{transition:opacity 1.2s ease!important}
+  .isky line.ln{transition:opacity 1.1s ease!important}
+  body.idle .isky .ic.cur .st.lit{animation:ksIn 1s cubic-bezier(.2,.75,.3,1) forwards var(--d,0s),ksLit var(--cy,5s) ease-in-out calc(var(--d,0s) + 1.1s) infinite!important}
+  body.idle .isky .st.lit .halo{animation:ksHalo var(--cyh,4.6s) ease-in-out calc(var(--d,0s) + .9s) infinite!important}
+  body.idle .isky .dot{animation:ksSpark var(--cy,3.6s) ease-in-out var(--dl,0s) infinite!important}
+  body.idle .isky line.ln.glow{animation:ksLine 5.5s ease-in-out infinite!important}
+  body.idle .isky .skyfar i{animation:ksFar var(--dur,6s) ease-in-out var(--del,0s) infinite!important}
+  body.idle .isky .skyfar b{animation:ksGlint var(--dur,6s) ease-in-out var(--del,0s) infinite!important}
+  body.idle .isky .meteor i{animation:ksShoot 19s linear 6s infinite!important}
+  body.idle .isky .maskmoon{animation:ksMoon 7.5s ease-in-out infinite!important}
+}
 /* ===== 세계관 그림이 주인공: 칸마다 0화 그림 한 장, 글은 짧게 거들기 ===== */
 .hero-art{margin:0;position:relative;justify-self:center;width:100%;max-width:540px}
 .hero-art img{display:block;width:100%;height:auto;-webkit-mask-image:radial-gradient(ellipse 60% 56% at 50% 50%,#000 50%,transparent 100%);mask-image:radial-gradient(ellipse 60% 56% at 50% 50%,#000 50%,transparent 100%)}
@@ -2549,21 +2631,102 @@ function armIdle(){ clearTimeout(idleT); idleT = setTimeout(() => { if(!intro.hi
 function wake(){ const b = document.body; if(b.classList.contains('idle')){ b.classList.remove('idle'); b.classList.add('waking'); clearTimeout(wakeT); wakeT = setTimeout(() => b.classList.remove('waking'), 450); } armIdle(); }
 ['pointermove','pointerdown','keydown','wheel','touchstart','scroll'].forEach(ev => window.addEventListener(ev, wake, {passive:true}));
 armIdle();
-/* 화면보호기 별자리: 시즌 1 별자리 10개를 우리 별 그림으로. 별이 차례로 반짝여요 (켜진 드림 별은 금빛, 아직 빈 자리는 잠든 별) */
-{ let lit = dreams.filter(d => d.kind === 'main' && !d.ex).length, k = 0;
-  const total = CONSTELLATIONS.reduce((a, c) => a + c.size, 0), step = .32, cy = (total * step + 3).toFixed(1);
-  document.getElementById('isky').innerHTML = CONSTELLATIONS.map(c => {
-    const xs = c.pts.map(p => p[0]), ys = c.pts.map(p => p[1]), x0 = Math.min(...xs) - 6, y0 = Math.min(...ys) - 6, w = Math.max(...xs) - x0 + 6, h = Math.max(...ys) - y0 + 6;
-    const got = Math.max(0, Math.min(c.size, lit)); lit -= c.size;
-    const ln = c.edges.map(([a, b]) => `<line class="${a < got && b < got ? 'on' : ''}" x1="${c.pts[a][0]}" y1="${c.pts[a][1]}" x2="${c.pts[b][0]}" y2="${c.pts[b][1]}"/>`).join('');
-    const r = Math.max(w, h) * .085;
-    const st = c.pts.map(([x, y], j) => { const on = j < got; const el = `<image class="st${on ? ' lit' : ''}" href="${on ? 'star-dream.png' : 'star-story.png'}" x="${x - r}" y="${y - r}" width="${r * 2}" height="${r * 2}" style="--d:${(j * .32 + .4).toFixed(2)}s;--o:${on ? .95 : .4}"/>`; k++; return el; }).join('');
-    return `<div class="ic" style="--nd:${(c.pts.length * .32 + .6).toFixed(2)}s"><svg viewBox="${x0} ${y0} ${w} ${h}" preserveAspectRatio="xMidYMid meet">${ln}${st}</svg><span class="nm">${esc(c.name)}자리<small>${got >= c.size ? '완성된 별자리' : got ? `별 ${got} / ${c.size}` : `별 ${c.size}개 · 아직 잠든 별자리`}</small></span></div>`;
+/* 화면보호기 별자리: 시즌 1 별자리 10개를 '별자리를 올려다보는 밤하늘'로.
+   모인 별은 제 토리 색 그대로 빛나고, 빈 자리는 회색 별 + 작은 빛. 토리 안대의 초승달과 작은 별, 유성이 함께 떠요 */
+{ const iskyEl = document.getElementById('isky');
+  const litList = dreams.filter(d => d.kind === 'main' && !d.ex);   /* D 번호 순서 */
+  const hexRef = d => (d.tori && d.tori.hex) || hexOf(d) || '#ffc93c';
+  const DR = {w:256, h:254, cx:166.5, cy:167.5};   /* star-dream-base.png: 별의 보이는 중심 (bbox 79..254, 83..252) */
+  const ST = {w:256, h:250, cx:159.0, cy:157.5};   /* star-story.png: 별의 보이는 중심 (bbox 63..255, 67..248) */
+  /* 그림 상자(전체 그림 폭 size)를 놓아 '보이는 별의 중심'을 정확히 (x, y)에 맞춰요 */
+  const placeStar = (x, y, S, size) => { const h = size * S.h / S.w; return {x: x - size * S.cx / S.w, y: y - h * S.cy / S.h, w: size, h}; };
+  const STAR5 = 'M0,-10 L2.94,-3.24 L10,-2.36 L4.72,2.18 L6.18,9.24 L0,5.46 L-6.18,9.24 L-4.72,2.18 L-10,-2.36 L-2.94,-3.24 Z';
+  const STAR4 = 'M0,-10 Q1.5,-1.5 10,0 Q1.5,1.5 0,10 Q-1.5,1.5 -10,0 Q-1.5,-1.5 0,-10 Z';
+
+  /* 원경 별빛 + 반짝이는 별 + 유성 + 토리 안대 초승달 (한 번만 그림) */
+  const rnd = seedRand('isky-sky-v2');
+  let far = '';
+  for(let i = 0; i < 110; i++){
+    const s = +(0.9 + rnd() * 1.5).toFixed(2), dur = +(4.6 + rnd() * 6.4).toFixed(2);
+    const c = rnd() < .24 ? '#cfe0ff' : rnd() < .3 ? '#ffeccb' : '#ffffff';
+    far += `<i style="left:${(rnd() * 100).toFixed(2)}%;top:${(rnd() * 100).toFixed(2)}%;width:${s}px;height:${s}px;background:${c};--c:${c};--o:${(.24 + rnd() * .55).toFixed(2)};--dur:${dur}s;--del:${(-dur * rnd()).toFixed(2)}s"></i>`;
+  }
+  let glints = '';
+  for(let i = 0; i < 8; i++){
+    const s = +(8 + rnd() * 8).toFixed(1), dur = +(5 + rnd() * 5.5).toFixed(2);
+    glints += `<b style="left:${(5 + rnd() * 90).toFixed(2)}%;top:${(4 + rnd() * 84).toFixed(2)}%;width:${s}px;height:${s}px;--o:${(.55 + rnd() * .35).toFixed(2)};--dur:${dur}s;--del:${(-dur * rnd()).toFixed(2)}s"></b>`;
+  }
+  const maskMoon = `<div class="maskmoon"><svg viewBox="0 0 150 104" aria-hidden="true">
+    <defs>
+      <radialGradient id="mnHalo"><stop offset="0" stop-color="#FAD44F" stop-opacity=".34"/><stop offset=".55" stop-color="#FAD44F" stop-opacity=".12"/><stop offset="1" stop-color="#FAD44F" stop-opacity="0"/></radialGradient>
+      <linearGradient id="mnGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFEFAE"/><stop offset=".5" stop-color="#FAD44F"/><stop offset="1" stop-color="#EDB63A"/></linearGradient>
+      <mask id="mnCut"><rect width="150" height="104" fill="#fff"/><circle cx="72" cy="41" r="28" fill="#000"/></mask>
+    </defs>
+    <circle cx="52" cy="56" r="47" fill="url(#mnHalo)"/>
+    <circle cx="52" cy="56" r="33" fill="url(#mnGold)" mask="url(#mnCut)"/>
+    <g fill="url(#mnGold)">
+      <path d="${STAR5}" transform="translate(105 25) scale(1.15)"/>
+      <path d="${STAR4}" transform="translate(129 45) scale(.85)"/>
+      <path d="${STAR5}" transform="translate(113 58) scale(.62)"/>
+      <path d="${STAR4}" transform="translate(137 70) scale(.5)"/>
+    </g>
+  </svg></div>`;
+  const shootStar = `<div class="meteor"><i></i></div>`;
+
+  let done = 0;
+  const ics = CONSTELLATIONS.map((c, ci) => {
+    const xs = c.pts.map(p => p[0]), ys = c.pts.map(p => p[1]);
+    const x0 = Math.min(...xs) - 6, y0 = Math.min(...ys) - 6, w = Math.max(...xs) - x0 + 6, h = Math.max(...ys) - y0 + 6;
+    const M = Math.max(w, h);
+    const got = Math.max(0, Math.min(c.size, litList.length - done));
+    const members = litList.slice(done, done + got); done += got;
+    const cols = members.map(d => { const hex = hexRef(d); return {hex, tint: pastel(hex, .38)}; });
+
+    const defs = [], lines = [], stars = [];
+    /* 별자리 선: 모인 별끼리는 제 색이 물든 빛줄기, 빈 자리로 이어진 선은 은은한 남회색 점선 */
+    c.edges.forEach(([a, b], ei) => {
+      const A = c.pts[a], B = c.pts[b], on = a < got && b < got;
+      if(on){
+        defs.push(`<linearGradient id="ilg-${ci}-${ei}" gradientUnits="userSpaceOnUse" x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}"><stop offset="0" stop-color="${cols[a].tint}"/><stop offset=".5" stop-color="#fff3d6"/><stop offset="1" stop-color="${cols[b].tint}"/></linearGradient>`);
+        lines.push(`<line class="ln on glow" x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" style="stroke:url(#ilg-${ci}-${ei})"/>`);
+        lines.push(`<line class="ln on core" x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" style="stroke:url(#ilg-${ci}-${ei})"/>`);
+      } else {
+        lines.push(`<line class="ln dim" x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}"/>`);
+      }
+    });
+
+    c.pts.forEach(([x, y], j) => {
+      const key = `${ci}-${j}`;
+      if(j < got){
+        const col = cols[j];
+        const sz = M * .20, r = placeStar(x, y, DR, sz);
+        const srnd = seedRand('sky-lit-' + keyOf(members[j]));
+        const d = (.55 + j * .42).toFixed(2) + 's';
+        const cy = (4.4 + srnd() * 2.4).toFixed(2) + 's', cyh = (3.4 + srnd() * 2.2).toFixed(2) + 's';
+        defs.push(`<radialGradient id="ih-${key}"><stop offset="0" stop-color="${col.hex}" stop-opacity=".78"/><stop offset=".4" stop-color="${col.hex}" stop-opacity=".34"/><stop offset="1" stop-color="${col.hex}" stop-opacity="0"/></radialGradient>`);
+        defs.push(`<filter id="itf-${key}" color-interpolation-filters="sRGB"><feFlood flood-color="${col.tint}"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in2="SourceGraphic" mode="multiply"/></filter>`);
+        stars.push(`<g class="st lit" style="--d:${d};--cy:${cy};--cyh:${cyh};--hx:${col.hex}cc"><circle class="halo" cx="${x}" cy="${y}" r="${(sz * .8).toFixed(2)}" fill="url(#ih-${key})"/><g class="sglow"><image href="star-dream-base.png" x="${r.x.toFixed(4)}" y="${r.y.toFixed(4)}" width="${r.w.toFixed(4)}" height="${r.h.toFixed(4)}" filter="url(#itf-${key})"/></g></g>`);
+      } else {
+        const sz = M * .118, r = placeStar(x, y, ST, sz);
+        const drnd = seedRand('sky-emp-' + key);
+        const cyN = 2.9 + drnd() * 2.3, cy = cyN.toFixed(2) + 's', dl = (-cyN * drnd()).toFixed(2) + 's';
+        defs.push(`<radialGradient id="id-${key}"><stop offset="0" stop-color="#ffffff" stop-opacity=".98"/><stop offset=".32" stop-color="#d7e5ff" stop-opacity=".62"/><stop offset="1" stop-color="#9bbdff" stop-opacity="0"/></radialGradient>`);
+        stars.push(`<g class="st emp"><image class="eimg" href="star-story.png" x="${r.x.toFixed(4)}" y="${r.y.toFixed(4)}" width="${r.w.toFixed(4)}" height="${r.h.toFixed(4)}"/><circle class="dot" cx="${x}" cy="${y}" r="${(M * .019).toFixed(2)}" fill="url(#id-${key})" style="--cy:${cy};--dl:${dl}"/></g>`);
+      }
+    });
+
+    const nd = (.5 + c.pts.length * .05).toFixed(2);
+    const hasLit = got > 0, full = got >= c.size;
+    const sub = full ? `${got} / ${c.size} · 완성` : hasLit ? `${got} / ${c.size}` : `잠든 별자리 · 별 ${c.size}개`;
+    return `<div class="ic ${hasLit ? 'has-lit' : 'empty'}" style="--nd:${nd}s"><svg viewBox="${x0} ${y0} ${w.toFixed(4)} ${h.toFixed(4)}" preserveAspectRatio="xMidYMid meet"><defs>${defs.join('')}</defs>${lines.join('')}${stars.join('')}</svg><span class="nm">${esc(c.name)}자리<small>${sub}</small></span></div>`;
   }).join('');
-  /* 하나씩: 별자리 한 개가 밤하늘 가운데 떠오르고, 별이 차례로 켜졌다가, 다음 별자리로 */
-  const ics = [...document.querySelectorAll('#isky .ic')]; let icI = -1, icT = null;
-  const nextIc = () => { if(icI >= 0) ics[icI].classList.remove('cur'); icI = (icI + 1) % ics.length; ics[icI].classList.add('cur'); };
-  new MutationObserver(() => { if(document.body.classList.contains('idle')){ if(!icT){ icI = -1; nextIc(); icT = setInterval(nextIc, 7500); } } else if(icT){ clearInterval(icT); icT = null; ics.forEach(x => x.classList.remove('cur')); } }).observe(document.body, {attributes: true, attributeFilter: ['class']}); }
+
+  iskyEl.innerHTML = `<div class="skyfar" aria-hidden="true">${far}${glints}</div>${shootStar}${maskMoon}${ics}`;
+  /* 하나씩: 별자리 한 개가 밤하늘 가운데 떠오르고, 모인 별이 차례로 켜졌다가 다음 별자리로 */
+  const icEls = [...iskyEl.querySelectorAll('.ic')]; let icI = -1, icT = null;
+  const nextIc = () => { if(icI >= 0) icEls[icI].classList.remove('cur'); icI = (icI + 1) % icEls.length; icEls[icI].classList.add('cur'); };
+  new MutationObserver(() => { if(document.body.classList.contains('idle')){ if(!icT){ icI = -1; nextIc(); icT = setInterval(nextIc, 7500); } } else if(icT){ clearInterval(icT); icT = null; icEls.forEach(x => x.classList.remove('cur')); } }).observe(document.body, {attributes: true, attributeFilter: ['class']});
+}
 
 route();
 
