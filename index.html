@@ -366,36 +366,16 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 
 
 /* 드림북 펼침면(가로 2:1 그림책) 뷰어 */
-#book.spread{width:min(94vw,1120px,calc((92dvh - 176px) * 2 + 36px));background:linear-gradient(180deg,#232f73,#1a2459);border-radius:18px;overflow:clip;overflow-clip-margin:64px}
+#book.spread{width:min(94vw,1120px,calc((92dvh - 176px) * 2 + 36px));background:linear-gradient(180deg,#232f73,#1a2459);border-radius:18px}
 #book.spread .bhead{background:transparent}
 #book.spread .pages{gap:16px;align-items:center;padding:2px 0;overscroll-behavior-x:contain}
-/* 3D 책장 넘김: 펼침면(2:1)을 왼쪽 절반·오른쪽 절반으로 나눠, 책등을 축으로 종이 한 장이 넘어가요 */
-#book.spread .pages.flipon{display:block;overflow:visible;scroll-snap-type:none;gap:0}
-#book.spread .flipbook{--fb-r:12px;position:relative;width:100%;aspect-ratio:2/1;border-radius:var(--fb-r);overflow:visible;background:transparent;box-shadow:0 18px 38px #060a20a6,0 3px 8px #060a2066,0 0 0 1px #ffffff24;cursor:pointer;touch-action:pan-y;isolation:isolate;-webkit-tap-highlight-color:transparent}
-#book.spread .fb-stage{position:absolute;inset:0;perspective:clamp(900px,140vw,1800px);perspective-origin:50% 50%;transform:translateZ(0)}
-#book.spread .fb-side{position:absolute;top:0;width:50%;height:100%;overflow:hidden;background:#0e1436;z-index:1;transform:translateZ(0);backface-visibility:hidden;-webkit-backface-visibility:hidden}
-#book.spread .fb-l{left:0;border-radius:var(--fb-r) 0 0 var(--fb-r)}#book.spread .fb-r{left:50%;border-radius:0 var(--fb-r) var(--fb-r) 0}
-#book.spread .fb-side img,#book.spread .fb-face img{position:absolute;top:0;left:0;width:200%;height:100%;max-width:none;display:block;margin:0;border-radius:0;pointer-events:none;user-select:none;-webkit-user-drag:none}
-#book.spread .fb-side img{opacity:0}#book.spread .fb-side img.fb-on{opacity:1}
-#book.spread .half-r img{left:-100%}
-#book.spread .fb-cast{position:absolute;inset:0;pointer-events:none;opacity:0}
-#book.spread .fb-l .fb-cast{background:linear-gradient(to left,#04081ecc,#04081e66 32%,#04081e00 82%)}
-#book.spread .fb-r .fb-cast{background:linear-gradient(to right,#04081ecc,#04081e66 32%,#04081e00 82%)}
-#book.spread .fb-gloss{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px #ffffff1a,inset 0 0 24px #0000001c;background:linear-gradient(90deg,#0000 0%,#00000012 2%,#0000 5.5%,#0000 43%,#0000000f 47.5%,#0000003b 50%,#0000000f 52.5%,#0000 57%,#0000 94.5%,#00000012 98%,#0000 100%),linear-gradient(180deg,#0000001f 0%,#0000 3%,#0000 97%,#0000001f 100%)}
-#book.spread .fb-stage>.fb-gloss{z-index:4}
-#book.spread .fb-leaf{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;will-change:transform;pointer-events:none;z-index:3}
-#book.spread .fb-leaf.rev{left:0;transform-origin:right center}
-#book.spread .fb-face{position:absolute;inset:0;overflow:hidden;background:#0e1436;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-#book.spread .fb-face.half-r{border-radius:0 var(--fb-r) var(--fb-r) 0}
-#book.spread .fb-face.half-l{border-radius:var(--fb-r) 0 0 var(--fb-r)}
-#book.spread .fb-front{transform:rotateY(0deg) translateZ(1px)}
-#book.spread .fb-back{transform:rotateY(180deg) translateZ(1px)}
-#book.spread .fb-sh{position:absolute;inset:0;pointer-events:none;opacity:0;will-change:opacity}
-#book.spread .fb-front .fb-sh{background:linear-gradient(to right,#04081ea6,#04081e3d 32%,#04081e00 66%)}
-#book.spread .fb-back .fb-sh{background:linear-gradient(to left,#04081ea6,#04081e3d 32%,#04081e00 66%)}
+#book.spread .pages .pg.spreadpg{position:relative;flex:0 0 100%;height:auto;min-height:0;max-height:none;aspect-ratio:2/1;padding:0;margin:0;display:block;overflow:hidden;background:#0e1436;border-radius:12px;box-shadow:0 18px 38px #060a20a6,0 3px 8px #060a2066,0 0 0 1px #ffffff24;touch-action:pan-x pan-y;cursor:pointer}
+#book.spread .pages .pg.spreadpg img{display:block;width:100%;height:100%;aspect-ratio:2/1;object-fit:contain;margin:0;border-radius:0;background:#0e1436;box-shadow:none;user-select:none;-webkit-user-drag:none}
+#book.spread .pages .pg.spreadpg::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(90deg,#0000 0%,#00000012 2%,#0000 5.5%,#0000 43%,#0000000f 47.5%,#0000003b 50%,#0000000f 52.5%,#0000 57%,#0000 94.5%,#00000012 98%,#0000 100%),linear-gradient(180deg,#0000001f 0%,#0000 3%,#0000 97%,#0000001f 100%)}
+#book.spread .pages .pg.spreadpg::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff1a,inset 0 0 24px #0000001c}
 #book.spread .bnav{margin-top:14px}
 #book.spread .bnav button{transition:background .2s}#book.spread .bnav button:hover{background:#ffffff3d}
-@media(max-width:560px){#book.spread{width:96vw}#book.spread .bk{padding:12px 8px}#book.spread .flipbook{--fb-r:8px}#book.spread .bnav button{padding:0 14px}}
+@media(max-width:560px){#book.spread{width:96vw}#book.spread .bk{padding:12px 8px}#book.spread .pages .pg.spreadpg{border-radius:8px}#book.spread .bnav button{padding:0 14px}}
 
 /* 인트로 */
 .intro{position:fixed;inset:0;z-index:60;overflow-y:auto;background:linear-gradient(180deg,#0b10304d 0%,#0b103099 35%,#0b103099 62%,#0b103033 85%,#0b10301a 100%),url(bg-intro.webp) center bottom/cover no-repeat,#0b1030;color:#eef2ff;display:flex;flex-direction:column;align-items:center;justify-content:safe center;padding:64px 26px calc(40px + env(safe-area-inset-bottom));text-align:center}
@@ -495,7 +475,6 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 @keyframes skySlotTwx{0%,100%{opacity:.42;transform:translate(-12.1%,-13%) scale(1);filter:drop-shadow(0 0 0 #dbe4ff00)}42%{opacity:1;transform:translate(-12.1%,-13%) scale(1.22);filter:drop-shadow(0 0 10px #dbe4ff)}}
 @keyframes skySpecks{0%,100%{opacity:.55}50%{opacity:1}}
 .cpanel .sky::after{animation:skySpecks 5.5s ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){.mpanel .hang .si,.cpanel .slot,.mpanel .hang.twx,.mpanel .slot.twx,.cpanel .sky::after{animation:none!important}}
 @keyframes pin{50%{transform:scale(1.08)}}
 @keyframes pinglow{0%,100%{transform:scale(1);filter:drop-shadow(0 0 6px var(--c)) drop-shadow(0 0 12px var(--c))}50%{transform:scale(1.12);filter:brightness(1.18) drop-shadow(0 0 12px var(--c)) drop-shadow(0 0 28px var(--c))}}
 @keyframes drift{0%,100%{transform:translateX(-50%) translateY(0) rotate(-2deg)}50%{transform:translateX(-50%) translateY(-8px) rotate(2deg)}}
@@ -565,6 +544,17 @@ dialog::backdrop{background:#0b1030cc;backdrop-filter:blur(4px)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* 별 소식 띠는 '동작 줄이기'를 켠 휴대폰에서도 천천히 흘러요 */
 @media(prefers-reduced-motion:reduce){.tick .tk-track{animation:tk calc(var(--tkd,24s) * 1.6) linear infinite!important}}
+/* 밤하늘 별 반짝임도 '동작 줄이기'를 켠 기기에서도 살아 숨 쉬게 */
+@media(prefers-reduced-motion:reduce){
+  .mpanel .hang .si{animation:pin var(--tw-dur,4.2s) ease-in-out infinite!important;animation-delay:var(--tw-del,0s)!important}
+  .mpanel .hang.main .si{animation-name:pinglow!important}
+  .mpanel .hang.twx,.mpanel.many .hang.main.twx,.mpanel.many .hang.bg.twx{animation:skyTwx 1.5s ease-in-out!important}
+  .mpanel .hang.twx .si{animation:skyTwxSi 1.5s ease-in-out,pin var(--tw-dur,4.2s) ease-in-out var(--tw-del,0s) infinite!important}
+  .mpanel .hang.main.twx .si{animation:skyTwxSi 1.5s ease-in-out,pinglow var(--tw-dur,4.2s) ease-in-out var(--tw-del,0s) infinite!important}
+  .mpanel .slot.twx{animation:skySlotTwx 1.6s ease-in-out!important}
+  .cpanel .slot{animation:tw var(--tw-dur,4s) ease-in-out var(--tw-del,0s) infinite!important}
+  .cpanel .sky::after{animation:skySpecks 5.5s ease-in-out infinite!important}
+}
 
 /* 휴대폰: 장을 옆으로 이어 붙여 드림북처럼 밀어서 넘김 */
 @media(max-width:760px){
@@ -1836,7 +1826,6 @@ function drawSky(){
 let skyTwT = null;
 function skyTwinkle(){
   clearTimeout(skyTwT);
-  if(typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const els = [...document.querySelectorAll('#sky .mpanel .hang, #sky .mpanel .slot, #skyBg .mpanel .hang')];
   if(!els.length) return;
   let order = [], k = 0;
@@ -2113,128 +2102,17 @@ function pagesOf(d){
     <ol class="toc2">${toc.map(([l,i]) => `<li><button data-go="${i}"><span>${l}</span><em>${i+1}</em></button></li>`).join('')}</ol></div>`;
   return p;
 }
-/* 펼침면 그림책(가로 2:1): d.bookSpreads 장을 book/s01~s08.webp 로, 책등을 축으로 3D 책장 넘김 */
-let spreadIdx = 0, flipCount = 0, flipBase = '', flipAnim = null, flipPending = null, flipSeq = 0;
-const spreadImgs = new Map();  /* 미리 받아 디코드해 둔 펼침면 이미지(전역 캐시): new Image() 참조를 놓지 않아 모바일이 디코드 결과를 버리지 않아요 */
-function spreadUrl(i){ return flipBase + 's' + String(i + 1).padStart(2, '0') + '.webp'; }
-function preloadSpread(u){
-  let e = spreadImgs.get(u); if(e) return e.ready;
-  const img = new Image(); img.decoding = 'async';
-  e = { img, ready: null };
-  e.ready = new Promise(res => { let done = false; const fin = () => { if(!done){ done = true; res(img); } };
-    img.onload = () => { (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(fin, fin); };
-    img.onerror = fin; img.src = u; });
-  spreadImgs.set(u, e); return e.ready;
-}
-function trimSpreadCache(){ for(const k of [...spreadImgs.keys()]) if(!k.startsWith(flipBase)) spreadImgs.delete(k); }
-/* DOM 이미지 하나에 src를 넣고 디코드가 끝날 때까지 기다려요 */
-function decodeImg(im, u){
-  if(im.dataset.u === u && im.complete && im.naturalWidth) return im.decode ? im.decode().catch(() => {}) : Promise.resolve();
-  im.dataset.u = u; im.src = u;
-  return im.decode ? im.decode().catch(() => {}) : new Promise(res => { if(im.complete) res(); else { im.onload = res; im.onerror = res; } });
-}
-/* 바닥 반쪽(.fb-l/.fb-r)은 이미지 두 장을 겹쳐 두고 opacity(.fb-on)로만 바꿔요: src 교체·재래스터 없이 컴포지터가 한 프레임에 처리 */
-function halfShow(half, u){
-  const ims = half.querySelectorAll('img');
-  const cur = half.querySelector('img.fb-on') || ims[0];
-  if(cur && (cur.dataset.u === u || (!cur.dataset.u && cur.getAttribute('src') === u))) return;  /* 이미 그 장을 보여주고 있으면 그대로 둬요 */
-  const nxt = ims[0] === cur ? ims[1] : ims[0];
-  if(nxt.dataset.u !== u){ nxt.dataset.u = u; nxt.src = u; }
-  if(cur && nxt !== cur){ nxt.classList.add('fb-on'); cur.classList.remove('fb-on'); }
-}
-function halfPrepare(half, u){
-  const ims = half.querySelectorAll('img');
-  const cur = half.querySelector('img.fb-on') || ims[0], nxt = ims[0] === cur ? ims[1] : ims[0];
-  return decodeImg(nxt, u);
-}
-function flipbookHTML(d){ const u = esc(spreadUrl(0)); return `<div class="flipbook"><div class="fb-stage"><div class="fb-side fb-l half-l"><img class="fb-on" src="${u}" alt="${esc(d.title)} 1번째 펼침면 왼쪽" draggable="false"><img alt="" draggable="false"><i class="fb-cast"></i></div><div class="fb-side fb-r half-r"><img class="fb-on" src="${u}" alt="" draggable="false"><img alt="" draggable="false"><i class="fb-cast"></i></div><div class="fb-gloss"></div></div></div>`; }
-function flipEase(){  /* 부드러운 cubic-bezier(.36,.06,.24,1): 빠르게 들렸다가 천천히 내려앉아요 */
-  const x1 = .36, y1 = .06, x2 = .24, y2 = 1, cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
-  const sx = t => ((ax * t + bx) * t + cx) * t, sy = t => ((ay * t + by) * t + cy) * t;
-  return x => { let t = x; for(let i = 0; i < 6; i++){ const d = (3 * ax * t + 2 * bx) * t + cx; if(Math.abs(d) < 1e-6) break; t -= (sx(t) - x) / d; } return sy(Math.max(0, Math.min(1, t))); };
-}
-const FLIP_EASE = flipEase(), FLIP_MS = 580;
-const REDUCED = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-function setSpread(i){
-  spreadIdx = i; upd();
-  const token = ++flipSeq, fb = pages.querySelector('.flipbook'); if(!fb) return;
-  const u = spreadUrl(i), halves = [fb.querySelector('.fb-l'), fb.querySelector('.fb-r')];
-  Promise.all([preloadSpread(u), ...halves.map(h => halfPrepare(h, u))]).then(() => {
-    if(token !== flipSeq) return;
-    halves.forEach(h => halfShow(h, u));
-    fb.querySelectorAll('.fb-cast').forEach(c => c.style.opacity = 0); upd();
+/* 펼침면 그림책(가로 2:1): d.bookSpreads 장을 book/s01~s08.webp 로 한 장씩 넘겨요 */
+function spreadsOf(d){
+  const dir = d.pics + 'book/';
+  return Array.from({length: d.bookSpreads}, (_, i) => {
+    const n = String(i + 1).padStart(2, '0');
+    return `<div class="pg spreadpg"><img src="${esc(dir)}s${n}.webp" alt="${esc(d.title)} ${i + 1}번째 펼침면" width="1800" height="900"${i < 2 ? '' : ' loading="lazy"'} decoding="async" draggable="false"></div>`;
   });
 }
-function hideSwipe(){ const sh = document.getElementById('swipeHint'); if(sh.hidden) return; sh.hidden = true; try { localStorage.setItem('mt-swiped', '1'); } catch(e) {} }
-function commitPending(){  /* 디코드 대기 중에 다음 요청이 오면, 대기 중이던 장으로 바닥을 먼저 맞춰요 */
-  if(!flipPending) return; flipPending = null; flipSeq++;
-  const fb = pages.querySelector('.flipbook'); if(!fb) return;
-  const u = spreadUrl(spreadIdx);
-  ['l', 'r'].forEach(k => { const h = fb.querySelector('.fb-' + k); halfShow(h, u); h.querySelector('.fb-cast').style.opacity = 0; });
-  upd();
-}
-function finishFlip(){
-  const a = flipAnim; if(!a) return; flipAnim = null; cancelAnimationFrame(a.raf);
-  const fb = pages.querySelector('.flipbook');
-  if(fb){
-    const u = spreadUrl(spreadIdx);
-    /* 착지한 종이 아래 바닥을 교체하고 종이를 떼는 일을 같은 태스크에서 해 한 프레임에 함께 반영해요 */
-    halfShow(fb.querySelector('.fb-l'), u); halfShow(fb.querySelector('.fb-r'), u);
-    fb.querySelectorAll('.fb-cast').forEach(c => c.style.opacity = 0);
-  }
-  a.leaf.remove();
-  upd();
-}
-async function startFlip(fb, from, to){
-  const token = ++flipSeq, dir = to > from ? 1 : -1;
-  const fromU = spreadUrl(from), toU = spreadUrl(to);
-  const originEl = fb.querySelector(dir > 0 ? '.fb-r' : '.fb-l');  /* 종이가 들려 올라가는 반쪽 */
-  const landEl = fb.querySelector(dir > 0 ? '.fb-l' : '.fb-r');    /* 종이가 내려앉는 반쪽 */
-  flipPending = { token };
-  const leaf = document.createElement('div');
-  leaf.className = 'fb-leaf' + (dir < 0 ? ' rev' : '');
-  leaf.innerHTML = `<div class="fb-face fb-front half-${dir > 0 ? 'r' : 'l'}"><img alt="" draggable="false"><i class="fb-sh"></i></div><div class="fb-face fb-back half-${dir > 0 ? 'l' : 'r'}"><img alt="" draggable="false"><i class="fb-sh"></i></div>`;
-  const fImg = leaf.querySelector('.fb-front img'), bImg = leaf.querySelector('.fb-back img');
-  leaf.style.transform = 'rotateY(0deg)';
-  /* 이미지 프리로드·디코드가 끝난 뒤에만 전환을 시작해요(대기 중엔 이전 장을 그대로 유지 → 번쩍임 0) */
-  await Promise.all([preloadSpread(fromU), preloadSpread(toU), halfPrepare(originEl, toU), halfPrepare(landEl, toU), decodeImg(fImg, fromU), decodeImg(bImg, toU)]);
-  if(token !== flipSeq || !flipPending || flipPending.token !== token) return;
-  flipPending = null;
-  fb.querySelector('.fb-stage').appendChild(leaf);
-  const a = flipAnim = { leaf, raf: 0, token, fSh: leaf.querySelector('.fb-front .fb-sh'), bSh: leaf.querySelector('.fb-back .fb-sh'), castL: fb.querySelector('.fb-l .fb-cast'), castR: fb.querySelector('.fb-r .fb-cast') };
-  /* 종이가 실제 텍스처로 두 프레임 그려진 뒤에야 바닥을 바꾸고 회전을 시작해요 */
-  a.raf = requestAnimationFrame(() => {
-    a.raf = requestAnimationFrame(() => {
-      a.raf = 0; if(flipAnim !== a) return;
-      halfShow(originEl, toU);  /* 종이에 가려진 동안에만 들려 올라가는 반쪽 바닥을 다음 장으로 교체 */
-      const t0 = performance.now(), deg1 = dir > 0 ? -180 : 180;
-      const tick = now => {
-        if(flipAnim !== a) return;
-        const p = Math.min(1, Math.max(0, (now - t0) / FLIP_MS)), deg = deg1 * FLIP_EASE(p), s = Math.sin(Math.abs(deg) * Math.PI / 180), c = Math.sin(p * Math.PI) * .62;
-        a.leaf.style.transform = `rotateY(${deg.toFixed(2)}deg)`;
-        a.fSh.style.opacity = (s * .6).toFixed(3); a.bSh.style.opacity = (s * .55).toFixed(3);
-        a.castL.style.opacity = c.toFixed(3); a.castR.style.opacity = c.toFixed(3);
-        if(p < 1) a.raf = requestAnimationFrame(tick); else { a.raf = 0; finishFlip(); }
-      };
-      a.raf = requestAnimationFrame(tick);
-    });
-  });
-}
-function flipTo(n){
-  if(!flipCount) return;
-  n = Math.max(0, Math.min(flipCount - 1, n));
-  if(flipAnim) finishFlip();  /* 넘기는 중이면 지금 것을 바로 마무리하고 이어서 다음 장을 넘겨요 */
-  else if(flipPending) commitPending();
-  if(n === spreadIdx) return;
-  const fb = pages.querySelector('.flipbook');
-  if(!fb || Math.abs(n - spreadIdx) !== 1 || REDUCED.matches){ setSpread(n); return; }  /* 먼 이동·모션 줄이기는 바로 전환 */
-  const from = spreadIdx, to = n;
-  spreadIdx = to; upd(); hideSwipe();
-  startFlip(fb, from, to);
-}
-function pageIndex(){ return flipCount ? spreadIdx : Math.round(pages.scrollLeft / (pages.clientWidth + 16)); }
-function upd(){ pno.textContent = `${pageIndex()+1} / ${flipCount || pages.children.length}`; }
-function go(n){ if(flipCount){ flipTo(n); return; } const el = pages.children[Math.max(0, Math.min(pages.children.length-1, n))]; if(el) pages.scrollTo({left: el.offsetLeft - pages.offsetLeft, behavior:'smooth'}); }
+function pageIndex(){ return Math.round(pages.scrollLeft / (pages.clientWidth + 16)); }
+function upd(){ pno.textContent = `${pageIndex()+1} / ${pages.children.length}`; }
+function go(n){ const el = pages.children[Math.max(0, Math.min(pages.children.length-1, n))]; if(el) pages.scrollTo({left: el.offsetLeft - pages.offsetLeft, behavior:'smooth'}); }
 /* 드림북 바로가기 링크: 사이트주소/#book-D001 (스토리 별은 #book-S001) */
 const SITE_URL = 'https://metatoriworld.github.io/Home/';
 const linkCode = d => (d.kind === 'bg' ? 'S' : 'D') + String(d.no).padStart(3,'0');
@@ -2243,14 +2121,10 @@ function openBookFor(d, sec){
   cur = d;
   if(view.open){ popping = true; view.close(); popping = false; reuseEntry = true; }
   document.getElementById('bTitle').textContent = '드림북 · ' + d.title;
-  flipSeq++; flipPending = null; if(flipAnim){ cancelAnimationFrame(flipAnim.raf); flipAnim = null; }
   book.classList.toggle('spread', !!d.bookSpreads);
-  spreadIdx = 0; flipCount = d.bookSpreads || 0; flipBase = d.pics ? d.pics + 'book/' : '';
-  pages.classList.toggle('flipon', !!d.bookSpreads);
-  pages.innerHTML = d.bookSpreads ? flipbookHTML(d) : (d.book === 2 ? pagesOf2(d) : pagesOf(d)).join('');
+  pages.innerHTML = d.bookSpreads ? spreadsOf(d).join('') : (d.book === 2 ? pagesOf2(d) : pagesOf(d)).join('');
   if(!book.open) book.showModal();
   pages.scrollLeft = 0; book.scrollTop = 0; upd(); pages.focus({preventScroll:true});
-  if(d.bookSpreads){ trimSpreadCache(); for(let i = 0; i < d.bookSpreads; i++) preloadSpread(spreadUrl(i)); }  /* 넘기기 전에 8펼침면을 미리 받아 디코드해 둬요 */
   if(sec && sec !== 'story'){ const sel = {ost:'.melpg', emo:'.emo2', goods:'.goods2', art:'.artpg'}[sec]; const hit = sel && pages.querySelector(sel); const el = hit && hit.closest('.pg');
     if(el) requestAnimationFrame(() => { pages.scrollLeft = el.offsetLeft - pages.offsetLeft; upd(); }); }
   /* 손가락 안내: 한 번 넘겨 보기 전까지 책을 열 때마다 잠깐 보여요 */
@@ -2296,13 +2170,8 @@ document.getElementById('next').onclick = () => go(pageIndex()+1);
 book.addEventListener('keydown', e => { if(e.key==='ArrowRight'){e.preventDefault();go(pageIndex()+1)} if(e.key==='ArrowLeft'){e.preventDefault();go(pageIndex()-1)} });
 document.getElementById('bClose').onclick = () => book.close();
 pages.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if(g){ go(+g.dataset.go); return; } });
-/* 펼침면 그림책: 왼쪽 절반을 누르면 이전 장, 오른쪽 절반을 누르면 다음 장 (버튼·키보드와 같은 3D 책장 넘김) */
-let lastSwipe = -1e9;
-pages.addEventListener('click', e => { const fb = e.target.closest('.flipbook'); if(!fb) return; if(Date.now() - lastSwipe < 500) return; const r = fb.getBoundingClientRect(); go(spreadIdx + (e.clientX - r.left < r.width / 2 ? -1 : 1)); });
-/* 휴대폰: 왼쪽으로 밀면 다음 장, 오른쪽으로 밀면 이전 장 */
-let fbx = null, fby = null;
-pages.addEventListener('touchstart', e => { if(!flipCount || e.touches.length !== 1){ fbx = null; return; } fbx = e.touches[0].clientX; fby = e.touches[0].clientY; }, {passive:true});
-pages.addEventListener('touchend', e => { if(fbx === null || !flipCount) return; const dx = e.changedTouches[0].clientX - fbx, dy = e.changedTouches[0].clientY - fby; fbx = null; if(Math.abs(dx) < 36 || Math.abs(dx) < Math.abs(dy) * 1.4) return; lastSwipe = Date.now(); go(spreadIdx + (dx < 0 ? 1 : -1)); }, {passive:true});
+/* 펼침면 그림책: 왼쪽을 누르면 이전 장, 오른쪽을 누르면 다음 장 */
+pages.addEventListener('click', e => { const sp = e.target.closest('.spreadpg'); if(!sp) return; const r = sp.getBoundingClientRect(); go(pageIndex() + (e.clientX - r.left < r.width / 2 ? -1 : 1)); });
 pages.addEventListener('click', e => { const a = e.target.closest('[data-adopt]'); if(!a) return; e.preventDefault(); openAdopt(a.dataset.adopt); });
 
 /* OST 플레이어 */
